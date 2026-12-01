@@ -10,7 +10,7 @@ export default function ProtectedRoute({ roles, children }) {
   }
 
   if (roles && !roles.includes(role)) {
-    return <Navigate to={role === "kasir" ? "/pos" : "/dashboard"} replace />;
+    return <Navigate to="/pos" replace />;
   }
 
   return children;

@@ -1,3 +1,8 @@
+import api from "./api";
+import { USE_MOCK } from "../config";
+import { delay, normalizeAdvisor } from "./helpers";
+import { mockAdvisor } from "../data/mockData";
+
 export async function getRekomendasi() {
   if (USE_MOCK) {
     await delay(1500);
@@ -6,8 +11,8 @@ export async function getRekomendasi() {
     if (localStorage.getItem("advisor_gagal") === "1") {
       throw new Error("Layanan AI sedang tidak tersedia");
     }
-    return mockAdvisor;
+    return normalizeAdvisor(mockAdvisor);
   }
   const response = await api.post("/advisor/rekomendasi");
-  return response.data;
+  return normalizeAdvisor(response.data);
 }

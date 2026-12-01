@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "./routes/ProtectedRoute";
+import { ToastProvider } from "./components/Toast";
 
 import Login from "./pages/Login";
 import POS from "./pages/POS";
@@ -14,21 +15,24 @@ const PEMILIK = ["pemilik"];
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/login" element={<Login />} />
+    <ToastProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/login" element={<Login />} />
 
-        <Route path="/pos" element={<ProtectedRoute roles={SEMUA}><POS /></ProtectedRoute>} />
-        <Route path="/riwayat" element={<ProtectedRoute roles={PEMILIK}><Riwayat /></ProtectedRoute>} />
-        <Route path="/stok" element={<ProtectedRoute roles={PEMILIK}><Stok /></ProtectedRoute>} />
-        <Route path="/dashboard" element={<ProtectedRoute roles={PEMILIK}><Dashboard /></ProtectedRoute>} />
-        <Route path="/omzet" element={<ProtectedRoute roles={PEMILIK}><Omzet /></ProtectedRoute>} />
-        <Route path="/stock-advisor" element={<ProtectedRoute roles={PEMILIK}><StockAdvisor /></ProtectedRoute>} />
+          {/* Halaman utama / beranda adalah Kasir agar pemilik langsung mudah memakainya */}
+          <Route path="/pos" element={<ProtectedRoute roles={SEMUA}><POS /></ProtectedRoute>} />
+          <Route path="/dashboard" element={<ProtectedRoute roles={PEMILIK}><Dashboard /></ProtectedRoute>} />
+          <Route path="/riwayat" element={<ProtectedRoute roles={PEMILIK}><Riwayat /></ProtectedRoute>} />
+          <Route path="/stok" element={<ProtectedRoute roles={PEMILIK}><Stok /></ProtectedRoute>} />
+          <Route path="/omzet" element={<ProtectedRoute roles={PEMILIK}><Omzet /></ProtectedRoute>} />
+          <Route path="/stock-advisor" element={<ProtectedRoute roles={PEMILIK}><StockAdvisor /></ProtectedRoute>} />
 
-        {/* Alamat kosong atau tidak dikenal -> ke login */}
-        <Route path="/" element={<Navigate to="/login" replace />} />
-        <Route path="*" element={<Navigate to="/login" replace />} />
-      </Routes>
-    </BrowserRouter>
+          {/* Alamat kosong atau tidak dikenal -> langsung ke Kasir (atau login jika belum masuk) */}
+          <Route path="/" element={<Navigate to="/pos" replace />} />
+          <Route path="*" element={<Navigate to="/pos" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </ToastProvider>
   );
 }

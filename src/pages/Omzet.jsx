@@ -7,6 +7,12 @@ import { getOmzet } from "../services/transaksi.js";
 import { ambilPesanError } from "../services/helpers.js";
 import { formatRupiah, formatTanggalPendek } from "../utils/format.js";
 
+const PILIHAN_PERIODE = [
+  { id: "harian", label: "Harian" },
+  { id: "mingguan", label: "Mingguan" },
+  { id: "bulanan", label: "Bulanan" },
+];
+
 export default function Omzet() {
   const [periode, setPeriode] = useState("harian");
   const [omzet, setOmzet] = useState(null);
@@ -23,22 +29,36 @@ export default function Omzet() {
       .finally(() => setLoading(false));
   }, [periode]);
 
-  function gantiPeriode(e) {
+  function gantiPeriode(nextPeriode) {
+    if (nextPeriode === periode) return;
     setLoading(true);
-    setPeriode(e.target.value);
+    setPeriode(nextPeriode);
   }
 
+  const listData = omzet?.data || [];
+  const totalHistoris = listData
+    .filter((d) => d.tipe === "historis")
+    .reduce((acc, d) => acc + d.omzet, 0);
+  const totalPrediksi = listData
+    .filter((d) => d.tipe === "prediksi")
+    .reduce((acc, d) => acc + d.omzet, 0);
+
   return (
-    <Layout title="Laporan Omzet">
-      <div className="form-baris">
-        <label>
-          Periode:{" "}
-          <select value={periode} onChange={gantiPeriode}>
-            <option value="harian">Harian</option>
-            <option value="mingguan">Mingguan</option>
-            <option value="bulanan">Bulanan</option>
-          </select>
-        </label>
+    <Layout
+      title="Laporan Omzet"
+      subtitle="Pantau pemasukan historis dan estimasi periode berikutnya"
+    >
+      <div className="chip-bar" role="tablist" aria-label="Filter periode omzet">
+        {PILIHAN_PERIODE.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            className={`chip ${periode === p.id ? "active" : ""}`}
+            onClick={() => gantiPeriode(p.id)}
+          >
+            {p.label}
+          </button>
+        ))}
       </div>
 
       {loading && <Skeleton baris={4} />}
@@ -47,23 +67,51 @@ export default function Omzet() {
       {!loading && !error && omzet && (
         <>
           {omzet.is_simulasi && <SimulasiBadge />}
-          <OmzetChart data={omzet.data} />
 
-          <h2>Ringkasan</h2>
-          <table>
-            <thead>
-              <tr><th>Tanggal</th><th>Omzet</th><th>Jenis</th></tr>
-            </thead>
-            <tbody>
-              {omzet.data.map((d) => (
-                <tr key={d.tanggal}>
-                  <td>{formatTanggalPendek(d.tanggal)}</td>
-                  <td>{formatRupiah(d.omzet)}</td>
-                  <td>{d.tipe === "prediksi" ? "Prediksi" : "Historis"}</td>
+          <div className="kartu-baris">
+            <div className="kartu kartu-sand">
+              <h3>Total Historis ({periode})</h3>
+              <p className="nilai">{formatRupiah(totalHistoris)}</p>
+            </div>
+            <div className="kartu">
+              <h3>Estimasi Prediksi</h3>
+              <p className="nilai">{formatRupiah(totalPrediksi)}</p>
+            </div>
+          </div>
+
+          <div className="kartu">
+            <h2>Grafik Tren Omzet</h2>
+            <OmzetChart data={listData} />
+          </div>
+
+          <div className="section-head">
+            <h2>Ringkasan per Tanggal</h2>
+          </div>
+
+          <div className="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Omzet</th>
+                  <th>Jenis</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {listData.map((d) => (
+                  <tr key={d.tanggal}>
+                    <td>{formatTanggalPendek(d.tanggal)}</td>
+                    <td style={{ fontWeight: 600 }}>{formatRupiah(d.omzet)}</td>
+                    <td>
+                      <span className={d.tipe === "prediksi" ? "badge badge-kuning" : "badge badge-hijau"}>
+                        {d.tipe === "prediksi" ? "Prediksi" : "Historis"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
     </Layout>
