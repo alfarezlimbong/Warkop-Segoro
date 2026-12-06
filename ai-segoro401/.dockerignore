@@ -1,0 +1,12 @@
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.env
+.git
+tests
+training
+reference_ds
+docs
+scripts
+data/simulasi_agregasi_harian_ae_warkop_segoro401.csv

@@ -10,5 +10,12 @@ export function formatTanggal(iso) {
 }
 
 export function formatTanggalPendek(iso) {
+  if (typeof iso === "string" && /^\d{4}-\d{2}$/.test(iso)) {
+    const [year, month] = iso.split("-");
+    return new Date(Number(year), Number(month) - 1, 1).toLocaleDateString("id-ID", {
+      month: "short",
+      year: "numeric",
+    });
+  }
   return new Date(iso).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
 }

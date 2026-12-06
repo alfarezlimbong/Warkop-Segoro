@@ -7,23 +7,17 @@ const getOmzetReport = async (req, res) => {
         const periode = req.query.periode || 'harian';
 
         let query;
-        let jumlahPeriode;
-
         if (periode === 'harian') {
-            jumlahPeriode = 7;
-
             query = `
                 SELECT
                     DATE_FORMAT(created_at, '%Y-%m-%d') AS tanggal,
                     SUM(total) AS omzet
                 FROM transactions
                 WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 6 DAY)
-                GROUP BY DATE(created_at)
-                ORDER BY DATE(created_at) ASC
+                GROUP BY tanggal
+                ORDER BY tanggal ASC
             `;
         } else if (periode === 'mingguan') {
-            jumlahPeriode = 8;
-
             query = `
                 SELECT
                     DATE_FORMAT(
@@ -36,12 +30,10 @@ const getOmzetReport = async (req, res) => {
                     SUM(total) AS omzet
                 FROM transactions
                 WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 7 WEEK)
-                GROUP BY YEARWEEK(created_at, 1)
-                ORDER BY YEARWEEK(created_at, 1) ASC
+                GROUP BY tanggal
+                ORDER BY tanggal ASC
             `;
         } else if (periode === 'bulanan') {
-            jumlahPeriode = 6;
-
             query = `
                 SELECT
                     DATE_FORMAT(created_at, '%Y-%m') AS tanggal,
@@ -51,8 +43,8 @@ const getOmzetReport = async (req, res) => {
                     DATE_FORMAT(CURDATE(), '%Y-%m-01'),
                     INTERVAL 5 MONTH
                 )
-                GROUP BY DATE_FORMAT(created_at, '%Y-%m')
-                ORDER BY DATE_FORMAT(created_at, '%Y-%m') ASC
+                GROUP BY tanggal
+                ORDER BY tanggal ASC
             `;
         } else {
             return res.status(400).json({
@@ -66,7 +58,7 @@ const getOmzetReport = async (req, res) => {
         const data = hasil.map(item => ({
             tanggal: item.tanggal,
             omzet: Number(item.omzet),
-            tipe: 'aktual'
+            tipe: 'historis'
         }));
 
         res.status(200).json({

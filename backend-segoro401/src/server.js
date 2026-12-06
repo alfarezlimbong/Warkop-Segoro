@@ -1,32 +1,32 @@
 
 require('dotenv').config();
 
-const advisorRoutes = require('./routes/advisorRoutes');
-
-const reportRoutes = require('./routes/reportRoutes');
-
-const transactionRoutes = require('./routes/transactionRoutes');
-
-const authRoutes = require('./routes/authRoutes');
-
 const express = require('express');
 const cors = require('cors');
 const db = require('./config/db');
 
+const advisorRoutes = require('./routes/advisorRoutes');
+const reportRoutes = require('./routes/reportRoutes');
+const transactionRoutes = require('./routes/transactionRoutes');
+const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
 const stockRoutes = require('./routes/stockRoutes');
 
 const app = express();
 
-// Routes Smart Stock Advisor
-app.use('/api/advisor', advisorRoutes);
+// Middleware harus dipasang SEBELUM seluruh routes
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173,http://127.0.0.1:5173')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
 
-// Routes laporan
-app.use('/api/laporan', reportRoutes);
-
-// Middleware
 app.use(cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173'
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+        return callback(new Error('Origin tidak diizinkan oleh CORS'));
+    }
 }));
 
 app.use(express.json());
@@ -39,8 +39,12 @@ app.use('/api/produk', productRoutes);
 app.use('/api/menus', productRoutes);
 app.use('/api/stok', stockRoutes);
 
-//Routes transaksi
+// Routes transaksi
 app.use('/api/transaksi', transactionRoutes);
+
+// Routes laporan & Smart Stock Advisor
+app.use('/api/laporan', reportRoutes);
+app.use('/api/advisor', advisorRoutes);
 
 // Endpoint untuk mengecek server
 app.get('/api/health', (req, res) => {

@@ -72,6 +72,66 @@ const login = async (req, res) => {
     }
 };
 
+// Login pemilik menggunakan PIN 6 digit
+const loginByPin = async (req, res) => {
+    try {
+        const cleanPin = String(req.body?.pin || '').trim();
+        const expectedPin = String(process.env.OWNER_PIN || '123456').trim();
+
+        if (!cleanPin) {
+            return res.status(400).json({
+                success: false,
+                message: 'Masukkan PIN pemilik terlebih dahulu.'
+            });
+        }
+
+        if (cleanPin !== expectedPin) {
+            return res.status(401).json({
+                success: false,
+                message: 'PIN pemilik salah.'
+            });
+        }
+
+        const [owners] = await db.query(
+            'SELECT id, nama, username, role FROM users WHERE role = ? ORDER BY id ASC LIMIT 1',
+            ['pemilik']
+        );
+
+        if (owners.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Akun pemilik belum tersedia di database.'
+            });
+        }
+
+        const owner = owners[0];
+        const token = jwt.sign(
+            {
+                id: owner.id,
+                username: owner.username,
+                role: owner.role
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: process.env.JWT_EXPIRES_IN || '1d'
+            }
+        );
+
+        res.status(200).json({
+            success: true,
+            token,
+            role: owner.role
+        });
+    } catch (error) {
+        console.error('Login PIN error:', error.message);
+
+        res.status(500).json({
+            success: false,
+            message: 'Terjadi kesalahan pada server.'
+        });
+    }
+};
+
 // Mendapatkan identitas pengguna yang sedang login
 const getMe = async (req, res) => {
     try {
@@ -104,5 +164,6 @@ const getMe = async (req, res) => {
 
 module.exports = {
     login,
+    loginByPin,
     getMe
 };
