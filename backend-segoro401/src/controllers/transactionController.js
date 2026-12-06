@@ -270,7 +270,51 @@ const getTransactions = async (req, res) => {
     }
 };
 
+// Menghapus histori transaksi dengan verifikasi PIN pemilik
+const resetTransactions = async (req, res) => {
+    const cleanPin = String(req.body?.pin || '').trim();
+    const expectedPin = String(process.env.OWNER_PIN || '123456').trim();
+
+    if (!cleanPin) {
+        return res.status(400).json({
+            success: false,
+            message: 'Masukkan PIN pemilik terlebih dahulu.'
+        });
+    }
+
+    if (cleanPin !== expectedPin) {
+        return res.status(401).json({
+            success: false,
+            message: 'PIN pemilik salah.'
+        });
+    }
+
+    const connection = await db.getConnection();
+    try {
+        await connection.beginTransaction();
+        await connection.query('UPDATE stock_movements SET transaction_id = NULL WHERE transaction_id IS NOT NULL');
+        await connection.query('DELETE FROM transaction_details');
+        await connection.query('DELETE FROM transactions');
+        await connection.commit();
+
+        res.status(200).json({
+            status: 'success',
+            message: 'Histori transaksi berhasil direset'
+        });
+    } catch (error) {
+        await connection.rollback();
+        console.error('Reset transactions error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Gagal mereset histori transaksi.'
+        });
+    } finally {
+        connection.release();
+    }
+};
+
 module.exports = {
     createTransaction,
-    getTransactions
+    getTransactions,
+    resetTransactions
 };

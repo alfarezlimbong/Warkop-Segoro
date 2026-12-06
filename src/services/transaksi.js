@@ -74,5 +74,14 @@ export async function getOmzet(periode = "harian") {
     return mockOmzetByPeriode[periode] || mockOmzetByPeriode.harian;
   }
   const response = await api.get("/laporan/omzet", { params: { periode } });
-  return response.data;
+  const payload = response.data || {};
+  return {
+    ...payload,
+    data: Array.isArray(payload.data)
+      ? payload.data.map((d) => ({
+          ...d,
+          tipe: d.tipe === "aktual" ? "historis" : d.tipe || "historis",
+        }))
+      : [],
+  };
 }

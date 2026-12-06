@@ -1,0 +1,20 @@
+# Render Blueprint: layanan AI Warkop Segoro 401 (Docker, instance gratis).
+# Dua rahasia (sync: false) TIDAK ada di repo; isi nilainya di dashboard Render saat Blueprint dibuat.
+services:
+  - type: web
+    name: warkop-segoro401-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: SERVICE_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_TIMEOUT_SECONDS
+        value: "12"
