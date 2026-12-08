@@ -4,6 +4,7 @@ import Skeleton from "../components/Skeleton.jsx";
 import SimulasiBadge from "../components/SimulasiBadge.jsx";
 import OmzetChart from "../components/OmzetChart.jsx";
 import { getOmzet } from "../services/transaksi.js";
+import { getProduk } from "../services/stok.js";
 import { ambilPesanError } from "../services/helpers.js";
 import { formatRupiah, formatTanggalPendek } from "../utils/format.js";
 
@@ -15,24 +16,38 @@ const PILIHAN_PERIODE = [
 
 export default function Omzet() {
   const [periode, setPeriode] = useState("harian");
+  const [menuId, setMenuId] = useState("");
+  const [daftarMenu, setDaftarMenu] = useState([]);
   const [omzet, setOmzet] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    getOmzet(periode)
+    getProduk()
+      .then((items) => setDaftarMenu(items))
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    getOmzet(periode, menuId)
       .then((data) => {
         setOmzet(data);
         setError("");
       })
       .catch((err) => setError(ambilPesanError(err)))
       .finally(() => setLoading(false));
-  }, [periode]);
+  }, [periode, menuId]);
 
   function gantiPeriode(nextPeriode) {
     if (nextPeriode === periode) return;
     setLoading(true);
     setPeriode(nextPeriode);
+  }
+
+  function gantiMenu(nextMenuId) {
+    if (nextMenuId === menuId) return;
+    setLoading(true);
+    setMenuId(nextMenuId);
   }
 
   const listData = omzet?.data || [];
@@ -49,7 +64,7 @@ export default function Omzet() {
       title="Laporan Omzet"
       subtitle="Pantau pemasukan historis dan estimasi periode berikutnya"
     >
-      <div className="chip-bar" role="tablist" aria-label="Filter periode omzet">
+      <div className="chip-bar" role="tablist" aria-label="Filter periode dan menu omzet">
         {PILIHAN_PERIODE.map((p) => (
           <button
             key={p.id}
@@ -60,6 +75,19 @@ export default function Omzet() {
             {p.label}
           </button>
         ))}
+        <select
+          aria-label="Filter menu laporan omzet"
+          value={menuId}
+          onChange={(e) => gantiMenu(e.target.value)}
+          style={{ maxWidth: 230 }}
+        >
+          <option value="">Semua Menu</option>
+          {daftarMenu.map((m) => (
+            <option key={m.menu_id} value={m.menu_id}>
+              {m.menu_name}
+            </option>
+          ))}
+        </select>
       </div>
 
       {loading && <Skeleton baris={4} />}
@@ -67,7 +95,9 @@ export default function Omzet() {
 
       {!loading && !error && omzet && (
         <>
-          {omzet.is_simulasi && <SimulasiBadge />}
+          {omzet.is_simulasi && (
+            <SimulasiBadge catatan="Data historis simulasi (jam 06.00–20.59, belum termasuk HPP). Hanya untuk demo MVP." />
+          )}
 
           <div className="kartu-baris">
             <div className="kartu kartu-sand">

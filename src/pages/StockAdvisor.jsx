@@ -5,6 +5,7 @@ import SimulasiBadge from "../components/SimulasiBadge";
 import { useToast } from "../components/toastContext";
 import { getRekomendasi } from "../services/advisor";
 import { ambilPesanError } from "../services/helpers";
+import { DS_PANDUAN_UMKM } from "../data/dsInsight";
 
 function BadgeRisiko({ status }) {
   if (status === "KRITIS") return <span className="badge badge-merah">KRITIS</span>;
@@ -28,6 +29,7 @@ export default function StockAdvisor() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [filterRisiko, setFilterRisiko] = useState("SEMUA");
+  const [panduanBuka, setPanduanBuka] = useState(false);
   const { showToast } = useToast();
 
   async function handleHitung() {
@@ -60,10 +62,44 @@ export default function StockAdvisor() {
         <p style={{ marginTop: 0 }}>
           Sistem memperkirakan kebutuhan tiap menu berdasarkan data historis dan batas stok aman.
         </p>
-        <button onClick={handleHitung} disabled={loading}>
-          {loading ? "Menghitung rekomendasi..." : "Hitung Rekomendasi Restok"}
-        </button>
+        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+          <button onClick={handleHitung} disabled={loading}>
+            {loading ? "Menghitung rekomendasi..." : "Hitung Rekomendasi Restok"}
+          </button>
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={() => setPanduanBuka((v) => !v)}
+          >
+            {panduanBuka ? "Tutup Panduan UMKM" : "Panduan Membaca Saran Stok"}
+          </button>
+        </div>
       </div>
+
+      {panduanBuka && (
+        <div className="kartu kartu-sand">
+          <h3 style={{ marginTop: 0 }}>{DS_PANDUAN_UMKM.judul}</h3>
+          <p style={{ marginBottom: 8 }}>
+            <strong>Rumus:</strong> <code>{DS_PANDUAN_UMKM.rumus}</code>
+          </p>
+          <div style={{ display: "grid", gap: 6, marginBottom: 10 }}>
+            {DS_PANDUAN_UMKM.artiStatus.map((item) => (
+              <div key={item.status}>
+                <span className={item.badgeClass} style={{ marginRight: 8 }}>{item.status}</span>
+                <span>{item.keterangan}</span>
+              </div>
+            ))}
+          </div>
+          <ul style={{ margin: 0, paddingLeft: 18 }}>
+            {DS_PANDUAN_UMKM.modeSimulasi.map((teks, i) => (
+              <li key={`sim-${i}`}>{teks}</li>
+            ))}
+            {DS_PANDUAN_UMKM.catatanPenting.map((teks, i) => (
+              <li key={`note-${i}`}>{teks}</li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {error && (
         <p className="pesan-error">
@@ -143,6 +179,7 @@ export default function StockAdvisor() {
                     <th>Stok</th>
                     <th>Stok Aman</th>
                     <th>Usulan Restok</th>
+                    <th>Dasar Hitung</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -154,6 +191,7 @@ export default function StockAdvisor() {
                       <td>{item.current_stock} {item.unit}</td>
                       <td>{item.safety_stock} {item.unit}</td>
                       <td><UsulanRestok item={item} /></td>
+                      <td><code>{item.calculation_basis || "-"}</code></td>
                     </tr>
                   ))}
                 </tbody>
