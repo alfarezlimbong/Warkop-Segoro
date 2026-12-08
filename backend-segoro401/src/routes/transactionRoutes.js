@@ -5,7 +5,8 @@ const router = express.Router();
 const {
     createTransaction,
     getTransactions,
-    resetTransactions
+    resetTransactions,
+    deleteTransaction
 } = require('../controllers/transactionController');
 
 const {
@@ -35,6 +36,14 @@ router.post(
     authenticateToken,
     authorizeRole('pemilik'),
     resetTransactions
+);
+
+// Hapus satu transaksi hanya untuk pemilik (dengan PIN)
+router.delete(
+    '/:id',
+    authenticateToken,
+    authorizeRole('pemilik'),
+    deleteTransaction
 );
 
 module.exports = router;

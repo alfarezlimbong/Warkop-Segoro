@@ -68,11 +68,16 @@ export default function Stok() {
   const jumlahHabis = produk.filter((p) => p.current_stock === 0).length;
   const jumlahMenipis = produk.filter((p) => p.current_stock > 0 && p.current_stock < p.safety_stock).length;
   const jumlahAman = produk.length - jumlahHabis - jumlahMenipis;
+  const semuaAman = produk.length > 0 && jumlahHabis === 0 && jumlahMenipis === 0;
+  const kelasMenipis =
+    jumlahMenipis >= 5 ? "kartu-status-tinggi" : jumlahMenipis >= 1 ? "kartu-status-waspada" : "";
+  const kelasHabis =
+    jumlahHabis >= 3 ? "kartu-status-kritis" : jumlahHabis >= 1 ? "kartu-status-bahaya" : "";
 
   return (
     <Layout
       title="Manajemen Stok"
-      subtitle="Catat barang masuk dan pantau persediaan 30 menu Warung Segoro 401"
+      subtitle="Catat barang masuk dan pantau persediaan menu Warung Segoro 401"
     >
       {!loading && !error && (
         <div className="kartu-baris">
@@ -80,19 +85,17 @@ export default function Stok() {
             <h3>Total Menu</h3>
             <p className="nilai">{produk.length}</p>
           </div>
-          <div className="kartu kartu-sand">
+          <div className={`kartu ${semuaAman ? "kartu-status-aman" : ""}`}>
             <h3>Aman</h3>
             <p className="nilai">{jumlahAman}</p>
           </div>
-          <div className="kartu">
+          <div className={`kartu ${kelasMenipis}`}>
             <h3>Menipis</h3>
             <p className="nilai">{jumlahMenipis}</p>
           </div>
-          <div className="kartu">
+          <div className={`kartu ${kelasHabis}`}>
             <h3>Habis</h3>
-            <p className="nilai" style={{ color: jumlahHabis > 0 ? "var(--danger-text)" : undefined }}>
-              {jumlahHabis}
-            </p>
+            <p className="nilai">{jumlahHabis}</p>
           </div>
         </div>
       )}

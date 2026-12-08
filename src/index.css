@@ -1940,3 +1940,344 @@ tbody tr:hover {
     width: 400px;
   }
 }
+
+/* =========================================================
+   TAMBAHAN: HAPUS SATU TRANSAKSI, PROFIL & TAMBAH MENU,
+   PARAMETER RISIKO STOK, DAN LEGENDA VISUALISASI GRAFIK
+   ========================================================= */
+.order-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btn-danger-mini {
+  padding: 5px 10px;
+  min-height: 32px;
+  font-size: 12px;
+  border-radius: 999px;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid #f2b8b5;
+}
+
+.btn-danger-mini:hover:not(:disabled) {
+  background: #fbd0d0;
+}
+
+.dashboard-topbar-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  flex-shrink: 0;
+}
+
+.dashboard-topbar-menu-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.dashboard-topbar-menu-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.hero-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.btn-hero-profile {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 5px 14px 5px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  text-align: left;
+}
+
+.btn-hero-profile:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+.hero-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--sage-deep);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.hero-profile-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.hero-profile-text strong {
+  font-size: 13.5px;
+}
+
+.hero-profile-text small {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.btn-hero-addmenu {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--sage-deep);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(45, 53, 38, 0.14);
+}
+
+.btn-hero-addmenu:hover:not(:disabled) {
+  background: var(--sand-light);
+}
+
+.dashboard-drawer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 12px 4px;
+}
+
+.profile-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.profile-modal-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sage-main);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.modal-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Parameter Warna Indikator Risiko Stok */
+.kartu-sub {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.kartu-status-aman {
+  background: #edf7eb;
+  border-color: #86c98a;
+}
+.kartu-status-aman .nilai,
+.kartu-status-aman .kartu-sub {
+  color: #166534;
+}
+
+.kartu-status-waspada {
+  background: #fef9c3;
+  border-color: #eab308;
+}
+.kartu-status-waspada .nilai,
+.kartu-status-waspada .kartu-sub {
+  color: #854d0e;
+}
+
+.kartu-status-tinggi {
+  background: #ffedd5;
+  border-color: #f97316;
+}
+.kartu-status-tinggi .nilai,
+.kartu-status-tinggi .kartu-sub {
+  color: #9a3412;
+}
+
+.kartu-status-bahaya {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
+.kartu-status-bahaya .nilai,
+.kartu-status-bahaya .kartu-sub {
+  color: #991b1b;
+}
+
+.kartu-status-kritis {
+  background: #fecaca;
+  border-color: #dc2626;
+}
+.kartu-status-kritis .nilai,
+.kartu-status-kritis .kartu-sub {
+  color: #7f1d1d;
+}
+
+.risk-param-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: -6px 0 18px;
+  padding: 10px 12px;
+  background: var(--surface-white);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+}
+
+.risk-param-title {
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.risk-param-chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.risk-param-chip.is-aman {
+  background: #edf7eb;
+  color: #166534;
+  border-color: #bbf7d0;
+}
+
+.risk-param-chip.is-waspada {
+  background: #fef9c3;
+  color: #854d0e;
+  border-color: #fde047;
+}
+
+.risk-param-chip.is-tinggi {
+  background: #ffedd5;
+  color: #9a3412;
+  border-color: #fdba74;
+}
+
+.risk-param-chip.is-bahaya {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+.risk-param-chip.is-kritis {
+  background: #fecaca;
+  color: #7f1d1d;
+  border-color: #ef4444;
+}
+
+/* Legenda Grafik Tren Omzet & Penjualan per Menu */
+.chart-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.chart-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chart-legend-peak,
+.chart-legend-dominant {
+  color: var(--text-primary);
+}
+
+.legend-line {
+  display: inline-block;
+  width: 20px;
+  height: 0;
+  border-top-width: 3px;
+}
+
+.legend-line-real {
+  border-top-style: solid;
+  border-top-color: #15803d;
+}
+
+.legend-line-pred {
+  border-top-style: dashed;
+  border-top-color: #2563eb;
+}
+
+.legend-dot-peak {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #14532d;
+  border: 2.5px solid #f59e0b;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-swatch-dominant {
+  background: #166534;
+}
+
+.legend-swatch-normal {
+  background: #c2ceb0;
+}
+
+.badge-prediksi {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge-puncak {
+  background: #fef3c7;
+  color: #92400e;
+  margin-left: 6px;
+}
+
+.row-tertinggi {
+  background: #f0fdf4;
+}

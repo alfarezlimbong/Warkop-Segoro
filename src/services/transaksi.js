@@ -68,6 +68,33 @@ export async function resetTransaksi(pin) {
   return response.data;
 }
 
+export async function deleteTransaksi(id, pin) {
+  const targetId = String(id || "").trim();
+  const cleanPin = String(pin || "").trim();
+  if (!targetId) {
+    throw new Error("ID transaksi tidak valid");
+  }
+  if (!cleanPin) {
+    throw new Error("Masukkan PIN pemilik terlebih dahulu");
+  }
+  if (USE_MOCK) {
+    await delay(300);
+    if (cleanPin !== MOCK_OWNER_PIN) {
+      throw new Error("PIN pemilik salah");
+    }
+    const idx = mockTransaksi.findIndex((t) => t.id === targetId);
+    if (idx === -1) {
+      throw new Error("Transaksi tidak ditemukan");
+    }
+    mockTransaksi.splice(idx, 1);
+    return { status: "success", message: `Transaksi ${targetId} berhasil dihapus`, deleted_id: targetId };
+  }
+  const response = await api.delete(`/transaksi/${encodeURIComponent(targetId)}`, {
+    data: { pin: cleanPin },
+  });
+  return response.data;
+}
+
 export async function getOmzet(periode = "harian") {
   if (USE_MOCK) {
     await delay();

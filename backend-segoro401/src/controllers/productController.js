@@ -123,6 +123,122 @@ const getProducts = async (req, res) => {
     }
 };
 
+// Menambahkan menu/produk baru oleh pemilik
+const createProduct = async (req, res) => {
+    const nama = String(req.body?.nama ?? req.body?.menu_name ?? '').trim();
+    const kategoriNama = String(req.body?.kategori ?? req.body?.category ?? '').trim();
+    const categoryIdInput = req.body?.category_id;
+    const harga = Number(req.body?.harga ?? req.body?.unit_price);
+    const stok = Number(req.body?.stok ?? req.body?.current_stock ?? 0);
+    const stokAman = Number(req.body?.stok_aman ?? req.body?.safety_stock ?? 5);
+    const satuan = String(req.body?.satuan ?? req.body?.unit ?? 'gelas').trim();
+
+    if (!nama) {
+        return res.status(400).json({
+            success: false,
+            message: 'Nama menu wajib diisi.'
+        });
+    }
+    if (!Number.isFinite(harga) || harga < 0) {
+        return res.status(400).json({
+            success: false,
+            message: 'Harga menu tidak valid.'
+        });
+    }
+    if (!Number.isInteger(stok) || stok < 0) {
+        return res.status(400).json({
+            success: false,
+            message: 'Stok awal harus berupa bilangan bulat >= 0.'
+        });
+    }
+    if (!Number.isInteger(stokAman) || stokAman < 0) {
+        return res.status(400).json({
+            success: false,
+            message: 'Batas stok aman harus berupa bilangan bulat >= 0.'
+        });
+    }
+    if (!satuan) {
+        return res.status(400).json({
+            success: false,
+            message: 'Satuan menu wajib diisi.'
+        });
+    }
+
+    const connection = await db.getConnection();
+    try {
+        await connection.beginTransaction();
+
+        const [existing] = await connection.query(
+            'SELECT id FROM products WHERE LOWER(nama) = LOWER(?) LIMIT 1',
+            [nama]
+        );
+        if (existing.length > 0) {
+            await connection.rollback();
+            return res.status(409).json({
+                success: false,
+                message: `Menu "${nama}" sudah terdaftar.`
+            });
+        }
+
+        let resolvedCategoryId = null;
+        if (Number.isInteger(Number(categoryIdInput)) && Number(categoryIdInput) > 0) {
+            const [cats] = await connection.query('SELECT id FROM categories WHERE id = ? LIMIT 1', [Number(categoryIdInput)]);
+            if (cats.length > 0) resolvedCategoryId = cats[0].id;
+        }
+
+        if (!resolvedCategoryId) {
+            const targetCatName = kategoriNama || 'Lainnya';
+            const [cats] = await connection.query(
+                'SELECT id FROM categories WHERE LOWER(nama) = LOWER(?) LIMIT 1',
+                [targetCatName]
+            );
+            if (cats.length > 0) {
+                resolvedCategoryId = cats[0].id;
+            } else {
+                const [catInsert] = await connection.query('INSERT INTO categories (nama) VALUES (?)', [targetCatName]);
+                resolvedCategoryId = catInsert.insertId;
+            }
+        }
+
+        const [insertRes] = await connection.query(
+            `INSERT INTO products (category_id, nama, harga, stok, stok_aman, satuan)
+             VALUES (?, ?, ?, ?, ?, ?)`,
+            [resolvedCategoryId, nama, harga, stok, stokAman, satuan]
+        );
+
+        const [rows] = await connection.query(`
+            SELECT p.id, p.nama, c.nama AS kategori, p.harga, p.stok, p.stok_aman, p.satuan
+            FROM products p
+            JOIN categories c ON p.category_id = c.id
+            WHERE p.id = ?
+        `, [insertRes.insertId]);
+
+        await connection.commit();
+
+        const p = rows[0];
+        res.status(201).json({
+            success: true,
+            message: 'Menu baru berhasil ditambahkan.',
+            data: {
+                ...p,
+                harga: Number(p.harga),
+                stok: Number(p.stok),
+                stok_aman: Number(p.stok_aman)
+            }
+        });
+    } catch (error) {
+        await connection.rollback();
+        console.error('Gagal menambah produk:', error.message);
+        res.status(500).json({
+            success: false,
+            message: 'Gagal menambahkan menu baru.'
+        });
+    } finally {
+        connection.release();
+    }
+};
+
 module.exports = {
-    getProducts
+    getProducts,
+    createProduct
 };

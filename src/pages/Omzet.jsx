@@ -36,6 +36,7 @@ export default function Omzet() {
   }
 
   const listData = omzet?.data || [];
+  const maxOmzet = listData.reduce((max, d) => Math.max(max, Number(d.omzet) || 0), 0);
   const totalHistoris = listData
     .filter((d) => d.tipe === "historis")
     .reduce((acc, d) => acc + d.omzet, 0);
@@ -98,17 +99,23 @@ export default function Omzet() {
                 </tr>
               </thead>
               <tbody>
-                {listData.map((d) => (
-                  <tr key={d.tanggal}>
-                    <td>{formatTanggalPendek(d.tanggal)}</td>
-                    <td style={{ fontWeight: 600 }}>{formatRupiah(d.omzet)}</td>
-                    <td>
-                      <span className={d.tipe === "prediksi" ? "badge badge-kuning" : "badge badge-hijau"}>
-                        {d.tipe === "prediksi" ? "Prediksi" : "Historis"}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
+                {listData.map((d) => {
+                  const isTertinggi = maxOmzet > 0 && Number(d.omzet) === maxOmzet;
+                  return (
+                    <tr key={d.tanggal} className={isTertinggi ? "row-tertinggi" : undefined}>
+                      <td>{formatTanggalPendek(d.tanggal)}</td>
+                      <td style={{ fontWeight: 700 }}>
+                        {formatRupiah(d.omzet)}{" "}
+                        {isTertinggi && <span className="badge badge-puncak">Tertinggi</span>}
+                      </td>
+                      <td>
+                        <span className={d.tipe === "prediksi" ? "badge badge-prediksi" : "badge badge-hijau"}>
+                          {d.tipe === "prediksi" ? "Prediksi" : "Realitas"}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

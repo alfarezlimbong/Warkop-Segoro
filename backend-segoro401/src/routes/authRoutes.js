@@ -5,7 +5,8 @@ const router = express.Router();
 const {
     login,
     loginByPin,
-    getMe
+    getMe,
+    updateMe
 } = require('../controllers/authController');
 
 const {
@@ -20,5 +21,8 @@ router.post('/login-pin', loginByPin);
 
 // GET /api/auth/me
 router.get('/me', authenticateToken, getMe);
+
+// PUT /api/auth/me
+router.put('/me', authenticateToken, updateMe);
 
 module.exports = router;

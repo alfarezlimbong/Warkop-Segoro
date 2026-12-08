@@ -50,3 +50,51 @@ export function logout() {
   localStorage.removeItem("token");
   localStorage.removeItem("role");
 }
+
+function getMockProfileStorageKey(role) {
+  return `mock_profile_${role || "pemilik"}`;
+}
+
+export async function getProfile() {
+  const role = getRole() || "pemilik";
+  if (USE_MOCK) {
+    await delay(150);
+    const saved = localStorage.getItem(getMockProfileStorageKey(role));
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch {
+        // fallback ke default jika JSON tidak valid
+      }
+    }
+    return {
+      id: role === "pemilik" ? 1 : 2,
+      nama: role === "pemilik" ? "Pemilik Segoro 401" : "Kasir Segoro 401",
+      username: role,
+      role,
+    };
+  }
+  const response = await api.get("/auth/me");
+  return response.data?.data || response.data;
+}
+
+export async function updateProfile({ nama }) {
+  const cleanNama = String(nama || "").trim();
+  if (!cleanNama) {
+    throw new Error("Nama profil tidak boleh kosong");
+  }
+  const role = getRole() || "pemilik";
+  if (USE_MOCK) {
+    await delay(250);
+    const updated = {
+      id: role === "pemilik" ? 1 : 2,
+      nama: cleanNama,
+      username: role,
+      role,
+    };
+    localStorage.setItem(getMockProfileStorageKey(role), JSON.stringify(updated));
+    return updated;
+  }
+  const response = await api.put("/auth/me", { nama: cleanNama });
+  return response.data?.data || response.data;
+}

@@ -4,7 +4,7 @@ import Skeleton from "../components/Skeleton";
 import { useToast } from "../components/toastContext";
 import { USE_MOCK } from "../config";
 import { MOCK_OWNER_PIN } from "../services/auth";
-import { getTransaksi, resetTransaksi } from "../services/transaksi";
+import { deleteTransaksi, getTransaksi, resetTransaksi } from "../services/transaksi";
 import { ambilPesanError } from "../services/helpers";
 import { formatRupiah, formatTanggal } from "../utils/format";
 
@@ -20,6 +20,12 @@ export default function Riwayat() {
   const [pinReset, setPinReset] = useState("");
   const [mereset, setMereset] = useState(false);
   const [errorReset, setErrorReset] = useState("");
+
+  // Modal Hapus Satu Transaksi dengan PIN Pemilik
+  const [targetHapus, setTargetHapus] = useState(null);
+  const [pinHapus, setPinHapus] = useState("");
+  const [menghapus, setMenghapus] = useState(false);
+  const [errorHapus, setErrorHapus] = useState("");
 
   const { showToast } = useToast();
 
@@ -46,6 +52,32 @@ export default function Riwayat() {
       showToast(msg, "error");
     } finally {
       setMereset(false);
+    }
+  }
+
+  function bukaModalHapusSatu(trx) {
+    setTargetHapus(trx);
+    setPinHapus("");
+    setErrorHapus("");
+  }
+
+  async function handleHapusSatu(e) {
+    e.preventDefault();
+    if (!targetHapus) return;
+    setErrorHapus("");
+    setMenghapus(true);
+    try {
+      await deleteTransaksi(targetHapus.id, pinHapus);
+      setTransaksi((prev) => prev.filter((item) => item.id !== targetHapus.id));
+      showToast(`Transaksi ${targetHapus.id} berhasil dihapus.`, "success");
+      setTargetHapus(null);
+      setPinHapus("");
+    } catch (err) {
+      const msg = ambilPesanError(err);
+      setErrorHapus(msg);
+      showToast(msg, "error");
+    } finally {
+      setMenghapus(false);
     }
   }
 
@@ -133,6 +165,13 @@ export default function Riwayat() {
                   >
                     Lihat Struk
                   </button>
+                  <button
+                    type="button"
+                    className="btn-danger-mini"
+                    onClick={() => bukaModalHapusSatu(trx)}
+                  >
+                    Hapus
+                  </button>
                 </div>
               </div>
             </div>
@@ -196,6 +235,69 @@ export default function Riwayat() {
                 disabled={mereset || pinReset.length === 0}
               >
                 {mereset ? "Mereset..." : "Ya, Reset Histori"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+
+      {/* MODAL KONFIRMASI HAPUS SATU TRANSAKSI DENGAN PIN */}
+      {targetHapus && (
+        <div className="modal-backdrop" onClick={() => !menghapus && setTargetHapus(null)}>
+          <form
+            className="modal-card"
+            onSubmit={handleHapusSatu}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 style={{ marginBottom: 6 }}>Hapus Transaksi</h3>
+            <p className="catatan" style={{ marginTop: 0 }}>
+              Anda akan menghapus transaksi <strong>{targetHapus.id}</strong> (
+              {formatRupiah(targetHapus.total)} · {formatTanggal(targetHapus.tanggal)}). Masukkan{" "}
+              <strong>PIN Pemilik</strong> untuk melanjutkan.
+            </p>
+
+            <div className="login-field">
+              <label htmlFor="pin-hapus-satu">PIN Pemilik</label>
+              <input
+                id="pin-hapus-satu"
+                type="password"
+                inputMode="numeric"
+                maxLength={6}
+                placeholder="Masukkan PIN 6 digit"
+                value={pinHapus}
+                onChange={(e) => {
+                  setPinHapus(e.target.value.replace(/\D/g, "").slice(0, 6));
+                  setErrorHapus("");
+                }}
+                autoFocus
+                required
+                style={{ textAlign: "center", letterSpacing: "0.25em", fontWeight: 700 }}
+              />
+            </div>
+
+            {errorHapus && <p className="pesan-error">{errorHapus}</p>}
+
+            {USE_MOCK && (
+              <div className="login-demo-hint" style={{ marginTop: 0, marginBottom: 14 }}>
+                Mode simulasi — PIN Pemilik: <strong>{MOCK_OWNER_PIN}</strong>
+              </div>
+            )}
+
+            <div className="struk-actions">
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={() => setTargetHapus(null)}
+                disabled={menghapus}
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                className="btn-danger"
+                disabled={menghapus || pinHapus.length === 0}
+              >
+                {menghapus ? "Menghapus..." : "Ya, Hapus"}
               </button>
             </div>
           </form>
