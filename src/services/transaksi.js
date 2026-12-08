@@ -3,6 +3,7 @@ import { USE_MOCK } from "../config";
 import { delay, unwrapList } from "./helpers";
 import { MOCK_OWNER_PIN } from "./auth";
 import { mockTransaksi, mockOmzetByPeriode, mockProduk } from "../data/mockData";
+import { DS_INSIGHT_REFERENCE } from "../data/dsInsight";
 
 export async function getTransaksi() {
   if (USE_MOCK) {
@@ -95,12 +96,24 @@ export async function deleteTransaksi(id, pin) {
   return response.data;
 }
 
-export async function getOmzet(periode = "harian") {
+export async function getOmzet(periode = "harian", menuId = "") {
   if (USE_MOCK) {
     await delay();
-    return mockOmzetByPeriode[periode] || mockOmzetByPeriode.harian;
+    const base = mockOmzetByPeriode[periode] || mockOmzetByPeriode.harian;
+    if (!menuId) return base;
+    const produk = mockProduk.find((p) => String(p.menu_id) === String(menuId));
+    const scale = produk ? 0.12 : 0.1;
+    return {
+      ...base,
+      menu_id: menuId,
+      data: (base.data || []).map((d) => ({
+        ...d,
+        omzet: Math.round((Number(d.omzet) || 0) * scale),
+      })),
+    };
   }
-  const response = await api.get("/laporan/omzet", { params: { periode } });
+  const params = menuId ? { periode, menu_id: menuId } : { periode };
+  const response = await api.get("/laporan/omzet", { params });
   const payload = response.data || {};
   return {
     ...payload,
@@ -111,4 +124,13 @@ export async function getOmzet(periode = "harian") {
         }))
       : [],
   };
+}
+
+export async function getAnalitik() {
+  if (USE_MOCK) {
+    await delay(250);
+    return DS_INSIGHT_REFERENCE;
+  }
+  const response = await api.get("/laporan/analitik");
+  return response.data;
 }

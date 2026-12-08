@@ -1,4 +1,40 @@
+const fs = require('fs');
+const path = require('path');
 const db = require('../config/db');
+
+let dsMenuIdMapCache = null;
+
+// Memuat pemetaan nama menu -> menu_id (MNU-001..MNU-030) dari master menu DS
+const getDsMenuIdMap = () => {
+    if (dsMenuIdMapCache) return dsMenuIdMapCache;
+    const map = new Map();
+    try {
+        const csvPath = path.join(
+            __dirname,
+            '../../../ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv'
+        );
+        const content = fs.readFileSync(csvPath, 'utf8').trim();
+        const [headerLine, ...lines] = content.split(/\r?\n/);
+        const cols = headerLine.split(',');
+        const idxId = cols.indexOf('menu_id');
+        const idxName = cols.indexOf('menu_name');
+        if (idxId !== -1 && idxName !== -1) {
+            for (const line of lines) {
+                if (!line.trim()) continue;
+                const parts = line.split(',');
+                const menuId = String(parts[idxId] || '').trim();
+                const menuName = String(parts[idxName] || '').trim().toLowerCase();
+                if (menuId && menuName) {
+                    map.set(menuName, menuId);
+                }
+            }
+        }
+    } catch (err) {
+        console.warn('Pemetaan master menu DS tidak ditemukan, memakai fallback MNU-xxx:', err.message);
+    }
+    dsMenuIdMapCache = map;
+    return map;
+};
 
 // Menambahkan stok produk
 const addStock = async (req, res) => {
@@ -238,7 +274,55 @@ const createProduct = async (req, res) => {
     }
 };
 
+// Endpoint publik read-only sesuai kontrak DS (fs_live_stock_endpoint)
+const getLiveMenusForDS = async (req, res) => {
+    try {
+        const [products] = await db.query(`
+            SELECT
+                p.id,
+                p.nama,
+                c.nama AS kategori,
+                p.harga,
+                p.stok,
+                p.stok_aman,
+                p.satuan
+            FROM products p
+            JOIN categories c ON p.category_id = c.id
+            ORDER BY p.id ASC
+        `);
+
+        const dsMap = getDsMenuIdMap();
+        const data = products.map((product) => {
+            const key = String(product.nama || '').trim().toLowerCase();
+            const fallbackId = `MNU-${String(product.id).padStart(3, '0')}`;
+            return {
+                menu_id: dsMap.get(key) || fallbackId,
+                menu_name: product.nama,
+                category: product.kategori,
+                unit: product.satuan,
+                unit_price: Number(product.harga),
+                current_stock: Number(product.stok),
+                safety_stock: Number(product.stok_aman),
+                data_label: 'simulasi'
+            };
+        });
+
+        res.status(200).json({
+            status: 'success',
+            data_label: 'simulasi',
+            data
+        });
+    } catch (error) {
+        console.error('Gagal mengambil live menus untuk DS:', error.message);
+        res.status(500).json({
+            status: 'error',
+            message: 'Gagal mengambil data stok live menu.'
+        });
+    }
+};
+
 module.exports = {
     getProducts,
-    createProduct
+    createProduct,
+    getLiveMenusForDS
 };

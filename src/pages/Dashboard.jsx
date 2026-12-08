@@ -7,8 +7,9 @@ import SimulasiBadge from "../components/SimulasiBadge.jsx";
 import OmzetChart from "../components/OmzetChart.jsx";
 import { useToast } from "../components/toastContext.js";
 import { getProfile, logout, updateProfile } from "../services/auth.js";
-import { getTransaksi, getOmzet } from "../services/transaksi.js";
+import { getTransaksi, getOmzet, getAnalitik } from "../services/transaksi.js";
 import { createProduk, getProduk } from "../services/stok.js";
+import { DS_INSIGHT_REFERENCE } from "../data/dsInsight.js";
 import { ambilPesanError } from "../services/helpers.js";
 import { formatRupiah, formatTanggal } from "../utils/format.js";
 
@@ -42,11 +43,15 @@ function EyeIcon({ visible }) {
   );
 }
 
-// Menghitung total qty terjual per menu, urut dari terbanyak
-function hitungPerMenu(transaksi) {
+// Menghitung total qty terjual per menu, urut dari terbanyak (opsional filter kategori)
+function hitungPerMenu(transaksi, kategoriFilter = "Semua", kategoriByName = null) {
   const hasil = {};
   transaksi.forEach((trx) => {
     trx.items.forEach((item) => {
+      if (kategoriFilter !== "Semua" && kategoriByName) {
+        const kat = kategoriByName.get(String(item.nama || "").trim().toLowerCase()) || "Lainnya";
+        if (kat !== kategoriFilter) return;
+      }
       hasil[item.nama] = (hasil[item.nama] || 0) + item.qty;
     });
   });
@@ -79,8 +84,11 @@ export default function Dashboard() {
   const [omzetHarian, setOmzetHarian] = useState(null);
   const [omzetBulanan, setOmzetBulanan] = useState(null);
   const [produk, setProduk] = useState([]);
+  const [analitik, setAnalitik] = useState(null);
   const [profile, setProfile] = useState(null);
   const [tampilBulanan, setTampilBulanan] = useState(true);
+  const [filterPeriodeMenu, setFilterPeriodeMenu] = useState("semua");
+  const [filterKategoriMenu, setFilterKategoriMenu] = useState("Semua");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -106,13 +114,21 @@ export default function Dashboard() {
   const { showToast } = useToast();
 
   useEffect(() => {
-    Promise.all([getTransaksi(), getOmzet("harian"), getOmzet("bulanan"), getProduk(), getProfile()])
-      .then(([dataTrx, dataHarian, dataBulanan, dataProduk, dataProfile]) => {
+    Promise.all([
+      getTransaksi(),
+      getOmzet("harian"),
+      getOmzet("bulanan"),
+      getProduk(),
+      getProfile(),
+      getAnalitik().catch(() => null),
+    ])
+      .then(([dataTrx, dataHarian, dataBulanan, dataProduk, dataProfile, dataAnalitik]) => {
         setTransaksi(dataTrx);
         setOmzetHarian(dataHarian);
         setOmzetBulanan(dataBulanan);
         setProduk(dataProduk);
         setProfile(dataProfile);
+        setAnalitik(dataAnalitik || DS_INSIGHT_REFERENCE);
         setNamaProfilInput(dataProfile?.nama || "");
       })
       .catch((err) => setError(ambilPesanError(err)))
@@ -215,10 +231,31 @@ export default function Dashboard() {
   const historisBulanan = (omzetBulanan?.data || []).filter((d) => d.tipe === "historis");
   const pemasukanBulanan = historisBulanan.length > 0 ? historisBulanan[historisBulanan.length - 1].omzet : 0;
 
-  const perMenu = hitungPerMenu(transaksi);
+  const kategoriByName = new Map(
+    produk.map((p) => [String(p.menu_name || "").trim().toLowerCase(), p.category || "Lainnya"])
+  );
+
+  const perMenuSemua = hitungPerMenu(transaksi);
+  const topTerjual = perMenuSemua.slice(0, 4);
+
+  const transaksiTersaring = transaksi.filter((trx) => {
+    if (filterPeriodeMenu === "semua") return true;
+    const tgl = new Date(trx.tanggal);
+    if (Number.isNaN(tgl.getTime())) return true;
+    const batasHari = filterPeriodeMenu === "7h" ? 7 : 30;
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - batasHari);
+    return tgl >= cutoff;
+  });
+
+  const perMenu = hitungPerMenu(transaksiTersaring, filterKategoriMenu, kategoriByName);
   const maxMenuQty = perMenu.reduce((max, item) => Math.max(max, item.qty), 0);
   const menuTerlaris = maxMenuQty > 0 ? perMenu.filter((item) => item.qty === maxMenuQty) : [];
-  const topTerjual = perMenu.slice(0, 4);
+
+  const analitikData = analitik || DS_INSIGHT_REFERENCE;
+  const kategoriChartData = analitikData.kategori_teratas || [];
+  const jamSibukData = analitikData.jam_sibuk_distribusi || [];
+  const maxJamTrx = jamSibukData.reduce((m, d) => Math.max(m, Number(d.jumlah_transaksi) || 0), 0);
 
   const orderanTerbaru = [...transaksi]
     .sort((a, b) => new Date(b.tanggal) - new Date(a.tanggal))
@@ -391,6 +428,35 @@ export default function Dashboard() {
 
         <div className="kartu">
           <h2>Penjualan per Menu</h2>
+          <div className="chip-bar" style={{ marginBottom: 10 }}>
+            {[
+              { id: "semua", label: "Semua Waktu" },
+              { id: "7h", label: "7 Hari" },
+              { id: "30h", label: "30 Hari" },
+            ].map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className={`chip ${filterPeriodeMenu === p.id ? "active" : ""}`}
+                onClick={() => setFilterPeriodeMenu(p.id)}
+              >
+                {p.label}
+              </button>
+            ))}
+            <select
+              aria-label="Filter kategori menu"
+              value={filterKategoriMenu}
+              onChange={(e) => setFilterKategoriMenu(e.target.value)}
+              style={{ maxWidth: 180 }}
+            >
+              <option value="Semua">Semua Kategori</option>
+              {kategoriTersedia.map((kat) => (
+                <option key={kat} value={kat}>
+                  {kat}
+                </option>
+              ))}
+            </select>
+          </div>
           {perMenu.length > 0 && (
             <div className="chart-legend-bar">
               <span className="chart-legend-item chart-legend-dominant">
@@ -422,6 +488,101 @@ export default function Dashboard() {
               </Bar>
             </BarChart>
           </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="section-head">
+        <h2>Analitik Bisnis (Data Science)</h2>
+        <Link to="/omzet" className="section-link">
+          Laporan Omzet →
+        </Link>
+      </div>
+
+      {analitikData.is_simulasi && (
+        <SimulasiBadge
+          catatan={
+            analitikData.pola_waktu?.catatan_keterbatasan_jam ||
+            "Data simulasi cabang terpilih merekam pukul 06:00-20:59 (belum termasuk HPP)."
+          }
+        />
+      )}
+
+      <div className="tablet-grid-2">
+        <div className="kartu">
+          <h2>Kontribusi Omzet per Kategori</h2>
+          <p className="catatan" style={{ marginTop: 0 }}>
+            Sumber: {analitikData.kategori_sumber === "database" ? "Transaksi database" : "Referensi 181 hari simulasi DS"}
+          </p>
+          <ResponsiveContainer width="100%" height={260}>
+            <BarChart data={kategoriChartData} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e1d6" />
+              <XAxis dataKey="category" stroke="#666e60" fontSize={12} />
+              <YAxis stroke="#666e60" fontSize={11} tickFormatter={(v) => `${Math.round(v / 1000)}rb`} />
+              <Tooltip
+                contentStyle={{ borderRadius: 10, borderColor: "#e5e1d6" }}
+                formatter={(value, _name, props) => [
+                  `${formatRupiah(value)} (${props?.payload?.persen_omzet ?? 0}%)`,
+                  "Omzet",
+                ]}
+              />
+              <Bar dataKey="total_omzet" name="Omzet" radius={[6, 6, 0, 0]}>
+                {kategoriChartData.map((entry, idx) => (
+                  <Cell key={entry.category} fill={idx === 0 ? "#166534" : "#c2ceb0"} />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        <div className="kartu">
+          <h2>Pola Jam Sibuk ({analitikData.pola_waktu?.jam_sibuk_simulasi || "10:00"})</h2>
+          <p className="catatan" style={{ marginTop: 0 }}>
+            {analitikData.jam_sibuk_sumber === "database"
+              ? "Berdasarkan jam transaksi aktual di database."
+              : "Pola simulasi DS (06.00–20.59, puncak jam 10.00)."}
+          </p>
+          <ResponsiveContainer width="100%" height={260}>
+            <BarChart data={jamSibukData} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e5e1d6" />
+              <XAxis dataKey="jam" stroke="#666e60" fontSize={11} />
+              <YAxis allowDecimals={false} stroke="#666e60" fontSize={11} />
+              <Tooltip contentStyle={{ borderRadius: 10, borderColor: "#e5e1d6" }} />
+              <Bar dataKey="jumlah_transaksi" name="Transaksi" radius={[6, 6, 0, 0]}>
+                {jamSibukData.map((entry) => (
+                  <Cell
+                    key={entry.jam}
+                    fill={maxJamTrx > 0 && entry.jumlah_transaksi === maxJamTrx ? "#166534" : "#c2ceb0"}
+                  />
+                ))}
+              </Bar>
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      <div className="kartu-baris" style={{ marginTop: 14 }}>
+        <div className="kartu kartu-sand">
+          <h3>Rasio Weekend vs Weekday</h3>
+          <p className="nilai">{analitikData.pola_waktu?.rasio_weekend_vs_weekday ?? 0.98}x</p>
+          <p className="kartu-sub">Perbandingan omzet rata-rata akhir pekan terhadap hari kerja</p>
+        </div>
+        <div className="kartu">
+          <h3>Menu Paling Stabil</h3>
+          <p className="nilai" style={{ fontSize: "1.05rem" }}>
+            {analitikData.stabilitas_permintaan?.paling_stabil?.menu_name || "Mi Goreng Telur"}
+          </p>
+          <p className="kartu-sub">
+            Koefisien variasi (CV): {analitikData.stabilitas_permintaan?.paling_stabil?.cv ?? 0.405}
+          </p>
+        </div>
+        <div className="kartu">
+          <h3>Menu Paling Fluktuatif</h3>
+          <p className="nilai" style={{ fontSize: "1.05rem" }}>
+            {analitikData.stabilitas_permintaan?.paling_fluktuatif?.menu_name || "Drink Beng-Beng"}
+          </p>
+          <p className="kartu-sub">
+            CV: {analitikData.stabilitas_permintaan?.paling_fluktuatif?.cv ?? 0.657} (pantau stok aman lebih ketat)
+          </p>
         </div>
       </div>
 

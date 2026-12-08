@@ -2,7 +2,7 @@
 const express = require('express');
 const router = express.Router();
 
-const { getOmzetReport } = require('../controllers/reportController');
+const { getOmzetReport, getAnalitikReport } = require('../controllers/reportController');
 
 const {
     authenticateToken,
@@ -15,6 +15,14 @@ router.get(
     authenticateToken,
     authorizeRole('pemilik'),
     getOmzetReport
+);
+
+// Ringkasan analitik bisnis DS hanya dapat diakses pemilik
+router.get(
+    '/analitik',
+    authenticateToken,
+    authorizeRole('pemilik'),
+    getAnalitikReport
 );
 
 module.exports = router;

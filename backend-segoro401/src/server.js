@@ -10,6 +10,7 @@ const reportRoutes = require('./routes/reportRoutes');
 const transactionRoutes = require('./routes/transactionRoutes');
 const authRoutes = require('./routes/authRoutes');
 const productRoutes = require('./routes/productRoutes');
+const { getLiveMenusForDS } = require('./controllers/productController');
 const stockRoutes = require('./routes/stockRoutes');
 
 const app = express();
@@ -37,6 +38,7 @@ app.use('/api/auth', authRoutes);
 // Routes produk dan stok
 app.use('/api/produk', productRoutes);
 app.use('/api/menus', productRoutes);
+app.get('/api/v1/menus', getLiveMenusForDS);
 app.use('/api/stok', stockRoutes);
 
 // Routes transaksi
