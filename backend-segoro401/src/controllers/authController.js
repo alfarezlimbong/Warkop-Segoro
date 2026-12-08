@@ -162,8 +162,47 @@ const getMe = async (req, res) => {
     }
 };
 
+// Memperbarui profil pengguna yang sedang login (nama tampilan)
+const updateMe = async (req, res) => {
+    try {
+        const cleanNama = String(req.body?.nama || '').trim();
+        if (!cleanNama) {
+            return res.status(400).json({
+                success: false,
+                message: 'Nama tidak boleh kosong.'
+            });
+        }
+        if (cleanNama.length > 100) {
+            return res.status(400).json({
+                success: false,
+                message: 'Nama maksimal 100 karakter.'
+            });
+        }
+
+        await db.query('UPDATE users SET nama = ? WHERE id = ?', [cleanNama, req.user.id]);
+
+        const [users] = await db.query(
+            'SELECT id, nama, username, role FROM users WHERE id = ?',
+            [req.user.id]
+        );
+
+        res.status(200).json({
+            success: true,
+            message: 'Profil berhasil diperbarui.',
+            data: users[0]
+        });
+    } catch (error) {
+        console.error('Update user error:', error.message);
+        res.status(500).json({
+            success: false,
+            message: 'Gagal memperbarui profil pengguna.'
+        });
+    }
+};
+
 module.exports = {
     login,
     loginByPin,
-    getMe
+    getMe,
+    updateMe
 };

@@ -23,7 +23,7 @@ const MENU_PEMILIK = [
 
 const MENU_KASIR = [{ to: "/pos", label: "Kasir" }];
 
-export default function Layout({ title, subtitle, hero, children }) {
+export default function Layout({ title, subtitle, hero, leftSlot, children }) {
   const navigate = useNavigate();
   const role = getRole();
   const menu = role === "pemilik" ? MENU_PEMILIK : MENU_KASIR;
@@ -39,6 +39,7 @@ export default function Layout({ title, subtitle, hero, children }) {
         <div className="sage-header-inner">
           <div className="sage-topbar">
             <div className="sage-brand-wrap">
+              {leftSlot}
               <span className="sage-brand">Warung Segoro 401</span>
               <span className="sage-role-chip">{role === "pemilik" ? "Pemilik" : "Kasir"}</span>
             </div>

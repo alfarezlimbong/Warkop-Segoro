@@ -3,14 +3,19 @@ const express = require('express');
 const router = express.Router();
 
 const {
-    getProducts
+    getProducts,
+    createProduct
 } = require('../controllers/productController');
 
 const {
-    authenticateToken
+    authenticateToken,
+    authorizeRole
 } = require('../middleware/authMiddleware');
 
 // Produk bisa dilihat pemilik dan kasir
 router.get('/', authenticateToken, getProducts);
+
+// Tambah menu baru hanya untuk pemilik
+router.post('/', authenticateToken, authorizeRole('pemilik'), createProduct);
 
 module.exports = router;

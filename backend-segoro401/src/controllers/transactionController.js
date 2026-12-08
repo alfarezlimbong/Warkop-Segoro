@@ -270,7 +270,7 @@ const getTransactions = async (req, res) => {
     }
 };
 
-// Menghapus histori transaksi dengan verifikasi PIN pemilik
+// Menghapus seluruh histori transaksi dengan verifikasi PIN pemilik
 const resetTransactions = async (req, res) => {
     const cleanPin = String(req.body?.pin || '').trim();
     const expectedPin = String(process.env.OWNER_PIN || '123456').trim();
@@ -313,8 +313,76 @@ const resetTransactions = async (req, res) => {
     }
 };
 
+// Menghapus satu transaksi berdasarkan kode_transaksi atau id dengan verifikasi PIN pemilik
+const deleteTransaction = async (req, res) => {
+    const cleanPin = String(req.body?.pin || '').trim();
+    const expectedPin = String(process.env.OWNER_PIN || '123456').trim();
+    const targetId = String(req.params.id || '').trim();
+
+    if (!targetId) {
+        return res.status(400).json({
+            success: false,
+            message: 'ID transaksi tidak valid.'
+        });
+    }
+
+    if (!cleanPin) {
+        return res.status(400).json({
+            success: false,
+            message: 'Masukkan PIN pemilik terlebih dahulu.'
+        });
+    }
+
+    if (cleanPin !== expectedPin) {
+        return res.status(401).json({
+            success: false,
+            message: 'PIN pemilik salah.'
+        });
+    }
+
+    const connection = await db.getConnection();
+    try {
+        await connection.beginTransaction();
+
+        const [found] = await connection.query(
+            'SELECT id, kode_transaksi FROM transactions WHERE kode_transaksi = ? OR id = ? LIMIT 1 FOR UPDATE',
+            [targetId, /^\d+$/.test(targetId) ? Number(targetId) : -1]
+        );
+
+        if (found.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({
+                success: false,
+                message: 'Transaksi tidak ditemukan.'
+            });
+        }
+
+        const trx = found[0];
+        await connection.query('UPDATE stock_movements SET transaction_id = NULL WHERE transaction_id = ?', [trx.id]);
+        await connection.query('DELETE FROM transaction_details WHERE transaction_id = ?', [trx.id]);
+        await connection.query('DELETE FROM transactions WHERE id = ?', [trx.id]);
+        await connection.commit();
+
+        res.status(200).json({
+            status: 'success',
+            message: `Transaksi ${trx.kode_transaksi} berhasil dihapus.`,
+            deleted_id: trx.kode_transaksi
+        });
+    } catch (error) {
+        await connection.rollback();
+        console.error('Delete transaction error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Gagal menghapus transaksi.'
+        });
+    } finally {
+        connection.release();
+    }
+};
+
 module.exports = {
     createTransaction,
     getTransactions,
-    resetTransactions
+    resetTransactions,
+    deleteTransaction
 };
