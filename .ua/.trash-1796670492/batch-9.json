@@ -1,0 +1,47 @@
+{
+  "nodes": [
+    {
+      "id": "config:ai-segoro401/tests/fixtures/ae_edge_cases.json",
+      "type": "config",
+      "name": "ae_edge_cases.json",
+      "filePath": "ai-segoro401/tests/fixtures/ae_edge_cases.json",
+      "summary": "Data fixture pengujian berisi kumpulan skenario edge-case logika restock dan payload API tidak valid untuk validasi penanganan error pada layanan AI Engine.",
+      "tags": [
+        "fixture",
+        "edge-case",
+        "pengujian-api",
+        "logika-restock"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:ai-segoro401/tests/fixtures/mock_ae_response.json",
+      "type": "config",
+      "name": "mock_ae_response.json",
+      "filePath": "ai-segoro401/tests/fixtures/mock_ae_response.json",
+      "summary": "Respons mock JSON pra-integrasi yang mensimulasikan output endpoint rekomendasi restock FastAPI AI Engine menggunakan baseline Moving Average 7 hari untuk 30 menu.",
+      "tags": [
+        "fixture",
+        "mock-api",
+        "prediksi-stok",
+        "rekomendasi-restock"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "type": "config",
+      "name": "ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "filePath": "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "summary": "Data fixture ringkasan insight dan KPI utama simulasi Warung Kopi Segoro 401 selama 181 hari, mencakup kategori teratas, top 5 menu omzet, pola waktu, dan stabilitas permintaan.",
+      "tags": [
+        "fixture",
+        "ringkasan-insight",
+        "kpi",
+        "data-simulasi"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": []
+}

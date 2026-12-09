@@ -1,81 +1,61 @@
-import { NavLink, useNavigate } from "react-router-dom";
-import { getRole, logout } from "../services/auth";
+import { getRole } from "../services/auth";
 import BottomNav from "./BottomNav";
 
-function IconLogout() {
+function CoffeeBrandIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-      <polyline points="16 17 21 12 16 7" />
-      <line x1="21" y1="12" x2="9" y2="12" />
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+      <line x1="6" y1="2" x2="6" y2="4" />
+      <line x1="10" y1="2" x2="10" y2="4" />
+      <line x1="14" y1="2" x2="14" y2="4" />
     </svg>
   );
 }
 
-const MENU_PEMILIK = [
-  { to: "/pos", label: "Kasir" },
-  { to: "/dashboard", label: "Ringkasan" },
-  { to: "/riwayat", label: "Orderan" },
-  { to: "/stok", label: "Stok" },
-  { to: "/omzet", label: "Omzet" },
-  { to: "/stock-advisor", label: "Advisor" },
-];
-
-const MENU_KASIR = [{ to: "/pos", label: "Kasir" }];
-
-export default function Layout({ title, subtitle, hero, leftSlot, children }) {
-  const navigate = useNavigate();
+export default function Layout({ title, subtitle, headerRight, children }) {
   const role = getRole();
-  const menu = role === "pemilik" ? MENU_PEMILIK : MENU_KASIR;
-
-  function handleLogout() {
-    logout();
-    navigate("/login");
-  }
 
   return (
     <div className="app-shell">
-      <header className="sage-header">
-        <div className="sage-header-inner">
-          <div className="sage-topbar">
-            <div className="sage-brand-wrap">
-              {leftSlot}
-              <span className="sage-brand">Warung Segoro 401</span>
-              <span className="sage-role-chip">{role === "pemilik" ? "Pemilik" : "Kasir"}</span>
+      <header className="compact-header">
+        <div className="compact-header-inner">
+          <div className="compact-brand-group">
+            <div className="compact-brand-logo" aria-hidden="true">
+              <CoffeeBrandIcon />
             </div>
-
-            <nav className="desktop-nav" aria-label="Navigasi utama">
-              {menu.map((m) => (
-                <NavLink key={m.to} to={m.to} className="desktop-nav-link">
-                  {m.label}
-                </NavLink>
-              ))}
-            </nav>
-
-            <button
-              type="button"
-              className="btn-logout-icon"
-              onClick={handleLogout}
-              title="Keluar"
-              aria-label="Keluar"
-            >
-              <IconLogout />
-              <span className="logout-text">Keluar</span>
-            </button>
+            <div className="compact-brand-meta">
+              <div className="compact-brand-row">
+                <span className="compact-brand-name">Warung Segoro 401</span>
+                <span className="compact-role-pill">
+                  {role === "pemilik" ? "Pemilik" : "Kasir"}
+                </span>
+              </div>
+              <p className="compact-brand-sub">Kasir Pintar &amp; Analitik UMKM</p>
+            </div>
           </div>
-
-          {hero ? (
-            <div className="sage-hero-slot">{hero}</div>
-          ) : (
-            <div className="sage-page-heading">
-              <h1>{title}</h1>
-              {subtitle && <p className="sage-page-subtitle">{subtitle}</p>}
-            </div>
-          )}
         </div>
       </header>
 
-      <main className="konten">{children}</main>
+      <main className="konten">
+        {(title || subtitle || headerRight) && (
+          <div className="page-heading-bar">
+            <div className="page-heading-text">
+              {title && <h1 className="page-heading-title">{title}</h1>}
+              {subtitle && <p className="page-heading-sub">{subtitle}</p>}
+            </div>
+            {headerRight && <div className="page-heading-right">{headerRight}</div>}
+          </div>
+        )}
+        {children}
+      </main>
 
       <BottomNav />
     </div>

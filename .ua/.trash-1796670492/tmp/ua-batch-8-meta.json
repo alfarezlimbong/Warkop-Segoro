@@ -1,0 +1,35 @@
+{
+  "batchImportData": {
+    "ai-segoro401/reference_ds/ae_edge_cases.json": [],
+    "ai-segoro401/reference_ds/data_contract_summary.json": [],
+    "ai-segoro401/reference_ds/mock_ae_response.json": [],
+    "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json": []
+  },
+  "neighborMap": {},
+  "files": [
+    {
+      "path": "ai-segoro401/reference_ds/ae_edge_cases.json",
+      "language": "json",
+      "sizeLines": 123,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/reference_ds/data_contract_summary.json",
+      "language": "json",
+      "sizeLines": 305,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/reference_ds/mock_ae_response.json",
+      "language": "json",
+      "sizeLines": 865,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "language": "json",
+      "sizeLines": 100,
+      "fileCategory": "config"
+    }
+  ]
+}

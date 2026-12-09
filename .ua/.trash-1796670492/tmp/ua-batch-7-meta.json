@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "path": "ai-segoro401/docs/API_CONTRACT.md",
+      "language": "markdown",
+      "sizeLines": 107,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/docs/DEPLOY.md",
+      "language": "markdown",
+      "sizeLines": 43,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/docs/PANDUAN_FS.md",
+      "language": "markdown",
+      "sizeLines": 105,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/docs/laporan_pengujian.md",
+      "language": "markdown",
+      "sizeLines": 50,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/docs/model_report.md",
+      "language": "markdown",
+      "sizeLines": 41,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "ai-segoro401/docs/API_CONTRACT.md": [],
+    "ai-segoro401/docs/DEPLOY.md": [],
+    "ai-segoro401/docs/PANDUAN_FS.md": [],
+    "ai-segoro401/docs/laporan_pengujian.md": [],
+    "ai-segoro401/docs/model_report.md": []
+  },
+  "neighborMap": {}
+}

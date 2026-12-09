@@ -1,0 +1,2007 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "file:src/App.jsx",
+      "type": "file",
+      "score": 6,
+      "name": "App.jsx",
+      "filePath": "src/App.jsx",
+      "summary": "Komponen root aplikasi React yang mengatur ToastProvider, BrowserRouter, dan seluruh definisi rute halaman dengan proteksi peran pengguna."
+    },
+    {
+      "id": "file:backend-segoro401/src/server.js",
+      "type": "file",
+      "score": 5,
+      "name": "server.js",
+      "filePath": "backend-segoro401/src/server.js",
+      "summary": "Entry point utama backend Express yang mengonfigurasi CORS, parser JSON, seluruh route API, serta endpoint health check server dan database."
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "score": 5,
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Dokumentasi template React + Vite yang menjelaskan setup HMR, opsi plugin React (Oxc/SWC), React Compiler, dan perluasan konfigurasi Oxlint."
+    },
+    {
+      "id": "file:src/main.jsx",
+      "type": "file",
+      "score": 4,
+      "name": "main.jsx",
+      "filePath": "src/main.jsx",
+      "summary": "Titik masuk utama (entry-point) bundler Vite yang me-render komponen App ke elemen DOM root dan memuat stylesheet global."
+    },
+    {
+      "id": "file:ai-segoro401/app/main.py",
+      "type": "file",
+      "score": 4,
+      "name": "main.py",
+      "filePath": "ai-segoro401/app/main.py",
+      "summary": "Titik masuk utama aplikasi FastAPI yang menginisialisasi dependensi, middleware CORS, autentikasi API key, dan endpoint prediksi, rekomendasi, serta insight."
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "class:ai-segoro401/app/schemas.py:_StrictModel",
+      "fanIn": 16,
+      "name": "_StrictModel"
+    },
+    {
+      "id": "function:src/services/helpers.js:delay",
+      "fanIn": 15,
+      "name": "delay"
+    },
+    {
+      "id": "file:src/services/helpers.js",
+      "fanIn": 11,
+      "name": "helpers.js"
+    },
+    {
+      "id": "file:src/services/auth.js",
+      "fanIn": 9,
+      "name": "auth.js"
+    },
+    {
+      "id": "file:ai-segoro401/app/main.py",
+      "fanIn": 9,
+      "name": "main.py"
+    },
+    {
+      "id": "file:backend-segoro401/src/config/db.js",
+      "fanIn": 9,
+      "name": "db.js"
+    },
+    {
+      "id": "function:src/components/toastContext.js:useToast",
+      "fanIn": 8,
+      "name": "useToast"
+    },
+    {
+      "id": "function:backend-segoro401/src/middleware/authMiddleware.js:authenticateToken",
+      "fanIn": 8,
+      "name": "authenticateToken"
+    },
+    {
+      "id": "file:src/components/toastContext.js",
+      "fanIn": 7,
+      "name": "toastContext.js"
+    },
+    {
+      "id": "file:src/config.js",
+      "fanIn": 7,
+      "name": "config.js"
+    },
+    {
+      "id": "function:src/services/helpers.js:ambilPesanError",
+      "fanIn": 7,
+      "name": "ambilPesanError"
+    },
+    {
+      "id": "function:src/utils/format.js:formatRupiah",
+      "fanIn": 7,
+      "name": "formatRupiah"
+    },
+    {
+      "id": "file:src/components/Skeleton.jsx",
+      "fanIn": 6,
+      "name": "Skeleton.jsx"
+    },
+    {
+      "id": "function:src/services/auth.js:getRole",
+      "fanIn": 6,
+      "name": "getRole"
+    },
+    {
+      "id": "file:ai-segoro401/app/features.py",
+      "fanIn": 6,
+      "name": "features.py"
+    },
+    {
+      "id": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "fanIn": 6,
+      "name": "authMiddleware.js"
+    },
+    {
+      "id": "file:src/components/layout.jsx",
+      "fanIn": 5,
+      "name": "layout.jsx"
+    },
+    {
+      "id": "function:src/services/helpers.js:normalizeProduk",
+      "fanIn": 5,
+      "name": "normalizeProduk"
+    },
+    {
+      "id": "function:src/services/stok.js:getProduk",
+      "fanIn": 5,
+      "name": "getProduk"
+    },
+    {
+      "id": "file:src/utils/format.js",
+      "fanIn": 5,
+      "name": "format.js"
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:ai-segoro401/app/schemas.py",
+      "fanOut": 36,
+      "name": "schemas.py"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/facts.py",
+      "fanOut": 21,
+      "name": "facts.py"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/validator.py",
+      "fanOut": 21,
+      "name": "validator.py"
+    },
+    {
+      "id": "file:ai-segoro401/app/main.py",
+      "fanOut": 20,
+      "name": "main.py"
+    },
+    {
+      "id": "file:src/services/auth.js",
+      "fanOut": 19,
+      "name": "auth.js"
+    },
+    {
+      "id": "file:ai-segoro401/training/train.py",
+      "fanOut": 17,
+      "name": "train.py"
+    },
+    {
+      "id": "file:src/services/transaksi.js",
+      "fanOut": 15,
+      "name": "transaksi.js"
+    },
+    {
+      "id": "file:src/pages/Dashboard.jsx",
+      "fanOut": 14,
+      "name": "Dashboard.jsx"
+    },
+    {
+      "id": "file:ai-segoro401/app/features.py",
+      "fanOut": 12,
+      "name": "features.py"
+    },
+    {
+      "id": "file:src/App.jsx",
+      "fanOut": 11,
+      "name": "App.jsx"
+    },
+    {
+      "id": "file:src/pages/POS.jsx",
+      "fanOut": 11,
+      "name": "POS.jsx"
+    },
+    {
+      "id": "file:ai-segoro401/app/forecaster.py",
+      "fanOut": 11,
+      "name": "forecaster.py"
+    },
+    {
+      "id": "file:src/pages/Riwayat.jsx",
+      "fanOut": 10,
+      "name": "Riwayat.jsx"
+    },
+    {
+      "id": "file:src/services/helpers.js",
+      "fanOut": 10,
+      "name": "helpers.js"
+    },
+    {
+      "id": "file:src/services/stok.js",
+      "fanOut": 10,
+      "name": "stok.js"
+    },
+    {
+      "id": "file:ai-segoro401/app/config.py",
+      "fanOut": 10,
+      "name": "config.py"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/service.py",
+      "fanOut": 10,
+      "name": "service.py"
+    },
+    {
+      "id": "file:ai-segoro401/tests/test_insight.py",
+      "fanOut": 10,
+      "name": "test_insight.py"
+    },
+    {
+      "id": "file:src/pages/Omzet.jsx",
+      "fanOut": 9,
+      "name": "Omzet.jsx"
+    },
+    {
+      "id": "file:ai-segoro401/app/advisor.py",
+      "fanOut": 9,
+      "name": "advisor.py"
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:src/App.jsx",
+    "order": [
+      "file:src/App.jsx",
+      "file:src/components/Toast.jsx",
+      "file:src/pages/Dashboard.jsx",
+      "file:src/pages/Login.jsx",
+      "file:src/pages/Omzet.jsx",
+      "file:src/pages/POS.jsx",
+      "file:src/pages/Riwayat.jsx",
+      "file:src/pages/StockAdvisor.jsx",
+      "file:src/pages/Stok.jsx",
+      "file:src/routes/ProtectedRoute.jsx",
+      "file:src/components/toastContext.js",
+      "file:src/components/OmzetChart.jsx",
+      "file:src/components/SimulasiBadge.jsx",
+      "file:src/components/Skeleton.jsx",
+      "file:src/components/layout.jsx",
+      "file:src/services/auth.js",
+      "file:src/services/helpers.js",
+      "file:src/services/stok.js",
+      "file:src/services/transaksi.js",
+      "file:src/utils/format.js",
+      "file:src/config.js",
+      "file:src/components/BottomNav.jsx",
+      "file:src/components/MenuIllustration.jsx",
+      "file:src/services/advisor.js",
+      "file:src/services/api.js",
+      "file:src/data/mockData.js"
+    ],
+    "depthMap": {
+      "file:src/App.jsx": 0,
+      "file:src/components/Toast.jsx": 1,
+      "file:src/pages/Dashboard.jsx": 1,
+      "file:src/pages/Login.jsx": 1,
+      "file:src/pages/Omzet.jsx": 1,
+      "file:src/pages/POS.jsx": 1,
+      "file:src/pages/Riwayat.jsx": 1,
+      "file:src/pages/StockAdvisor.jsx": 1,
+      "file:src/pages/Stok.jsx": 1,
+      "file:src/routes/ProtectedRoute.jsx": 1,
+      "file:src/components/toastContext.js": 2,
+      "file:src/components/OmzetChart.jsx": 2,
+      "file:src/components/SimulasiBadge.jsx": 2,
+      "file:src/components/Skeleton.jsx": 2,
+      "file:src/components/layout.jsx": 2,
+      "file:src/services/auth.js": 2,
+      "file:src/services/helpers.js": 2,
+      "file:src/services/stok.js": 2,
+      "file:src/services/transaksi.js": 2,
+      "file:src/utils/format.js": 2,
+      "file:src/config.js": 2,
+      "file:src/components/BottomNav.jsx": 2,
+      "file:src/components/MenuIllustration.jsx": 2,
+      "file:src/services/advisor.js": 2,
+      "file:src/services/api.js": 3,
+      "file:src/data/mockData.js": 3
+    },
+    "byDepth": {
+      "0": [
+        "file:src/App.jsx"
+      ],
+      "1": [
+        "file:src/components/Toast.jsx",
+        "file:src/pages/Dashboard.jsx",
+        "file:src/pages/Login.jsx",
+        "file:src/pages/Omzet.jsx",
+        "file:src/pages/POS.jsx",
+        "file:src/pages/Riwayat.jsx",
+        "file:src/pages/StockAdvisor.jsx",
+        "file:src/pages/Stok.jsx",
+        "file:src/routes/ProtectedRoute.jsx"
+      ],
+      "2": [
+        "file:src/components/toastContext.js",
+        "file:src/components/OmzetChart.jsx",
+        "file:src/components/SimulasiBadge.jsx",
+        "file:src/components/Skeleton.jsx",
+        "file:src/components/layout.jsx",
+        "file:src/services/auth.js",
+        "file:src/services/helpers.js",
+        "file:src/services/stok.js",
+        "file:src/services/transaksi.js",
+        "file:src/utils/format.js",
+        "file:src/config.js",
+        "file:src/components/BottomNav.jsx",
+        "file:src/components/MenuIllustration.jsx",
+        "file:src/services/advisor.js"
+      ],
+      "3": [
+        "file:src/services/api.js",
+        "file:src/data/mockData.js"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Dokumentasi template React + Vite yang menjelaskan setup HMR, opsi plugin React (Oxc/SWC), React Compiler, dan perluasan konfigurasi Oxlint."
+      },
+      {
+        "id": "document:ai-segoro401/README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Dokumentasi teknis utama modul Layanan AI Warkop Segoro 401 yang menjelaskan arsitektur FastAPI, pipeline rekayasa fitur dan evaluasi model LightGBM, aturan Smart Stock Advisor, validasi insight generatif, serta panduan menjalankan dan menguji layanan."
+      },
+      {
+        "id": "document:ai-segoro401/docs/API_CONTRACT.md",
+        "name": "API_CONTRACT.md",
+        "type": "document",
+        "summary": "Dokumen kontrak API antara modul AI Engine (AE) dan Full-Stack (FS) untuk layanan AI Warkop Segoro 401, mencakup prinsip integrasi, autentikasi, skema endpoint (/recommend, /predict, /insight), format error seragam, dan pemetaan skenario edge case."
+      },
+      {
+        "id": "document:ai-segoro401/docs/DEPLOY.md",
+        "name": "DEPLOY.md",
+        "type": "document",
+        "summary": "Panduan deployment layanan AI menggunakan Docker di Render atau demo lokal sementara, lengkap dengan daftar variabel lingkungan dan catatan operasional."
+      },
+      {
+        "id": "document:ai-segoro401/docs/PANDUAN_FS.md",
+        "name": "PANDUAN_FS.md",
+        "type": "document",
+        "summary": "Panduan praktis bagi tim Full-Stack untuk men-deploy dan mengintegrasikan layanan AI dari backend, termasuk contoh pemanggilan endpoint /recommend dan /insight, penanganan error, serta troubleshooting masalah umum."
+      },
+      {
+        "id": "document:ai-segoro401/docs/laporan_pengujian.md",
+        "name": "laporan_pengujian.md",
+        "type": "document",
+        "summary": "Laporan hasil pengujian modul AI yang merangkum pemetaan rencana pengujian, evaluasi kualitas model dan keamanan, cakupan yang belum diuji, serta hasil uji live Gemini menggunakan demo_client.py."
+      },
+      {
+        "id": "document:ai-segoro401/docs/model_report.md",
+        "name": "model_report.md",
+        "type": "document",
+        "summary": "Laporan evaluasi performa model machine learning yang dihasilkan secara otomatis oleh skrip training/train.py."
+      },
+      {
+        "id": "document:LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+        "name": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+        "type": "document",
+        "summary": "Dokumen logbook kegiatan program ASAH 2026 milik Kiel Alfarez Limbong dalam format Microsoft Word."
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "service:ai-segoro401/.dockerignore",
+        "name": ".dockerignore",
+        "type": "service",
+        "summary": "Menentukan daftar file dan direktori yang dikecualikan dari konteks build Docker untuk layanan AI Segoro401, termasuk virtual environment, cache Python, pengujian, pelatihan, dokumentasi, dan dataset agregasi."
+      },
+      {
+        "id": "service:ai-segoro401/Dockerfile",
+        "name": "Dockerfile",
+        "type": "service",
+        "summary": "Konfigurasi build image Docker berbasis python:3.12-slim untuk layanan AI Segoro401 yang menginstal runtime OpenMP untuk LightGBM, dependensi Python, kode FastAPI, model ML, dan data menu master, lalu menjalankan uvicorn pada port 7860."
+      },
+      {
+        "id": "service:ai-segoro401/Dockerfile:python",
+        "name": "python",
+        "type": "service",
+        "summary": "Tahap layanan container utama berbasis image python:3.12-slim yang mengekspos port 7860 dan menjalankan server ASGI uvicorn untuk aplikasi FastAPI ai-segoro401."
+      }
+    ],
+    "data": [
+      {
+        "id": "table:ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+        "name": "simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+        "type": "table",
+        "summary": "Dataset simulasi agregasi penjualan harian per menu (5.430 baris) lengkap dengan fitur lag, rolling mean, dan target permintaan 3 hari ke depan untuk pelatihan serta evaluasi model."
+      },
+      {
+        "id": "table:ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+        "name": "simulasi_master_menu_warkop_segoro401.csv",
+        "type": "table",
+        "summary": "Tabel data master menu simulasi Warung Kopi Segoro 401 berisi daftar menu, kategori, harga satuan, rata-rata penjualan harian, safety stock, dan stok awal."
+      },
+      {
+        "id": "table:backend-segoro401/database/schema.sql",
+        "name": "schema.sql",
+        "type": "table",
+        "summary": "Skema database MySQL untuk aplikasi kasir dan inventaris Warung Kopi Segoro 401 yang mendefinisikan 6 tabel inti beserta relasi foreign key."
+      },
+      {
+        "id": "table:backend-segoro401/database/schema.sql:users",
+        "name": "users",
+        "type": "table",
+        "summary": "Tabel pengguna sistem kasir (owner dan kasir) yang menyimpan nama, username, password ter-hash, role, dan waktu pembuatan."
+      },
+      {
+        "id": "table:backend-segoro401/database/schema.sql:categories",
+        "name": "categories",
+        "type": "table",
+        "summary": "Tabel kategori produk menu untuk pengelompokan item pada aplikasi kasir dan inventaris."
+      },
+      {
+        "id": "table:backend-segoro401/database/schema.sql:products",
+        "name": "products",
+        "type": "table",
+        "summary": "Tabel master produk yang menyimpan relasi kategori, nama, harga, stok saat ini, batas stok aman, dan satuan."
+      },
+      {
+        "id": "table:backend-segoro401/database/schema.sql:transactions",
+        "name": "transactions",
+        "type": "table",
+        "summary": "Tabel header transaksi penjualan kasir yang mencatat kode transaksi, kasir, total, pembayaran, kembalian, dan metode pembayaran."
+      },
+      {
+        "id": "table:backend-segoro401/database/schema.sql:transaction_details",
+        "name": "transaction_details",
+        "type": "table",
+        "summary": "Tabel detail item per transaksi yang menyimpan referensi transaksi, produk, jumlah beli, harga satuan, dan subtotal."
+      },
+      {
+        "id": "table:backend-segoro401/database/schema.sql:stock_movements",
+        "name": "stock_movements",
+        "type": "table",
+        "summary": "Tabel riwayat pergerakan stok (masuk/keluar) yang mencatat produk, pengguna, transaksi terkait, tipe, jumlah, dan keterangan."
+      }
+    ],
+    "config": [
+      {
+        "id": "config:.oxlintrc.json",
+        "name": ".oxlintrc.json",
+        "type": "config",
+        "summary": "Konfigurasi linter Oxlint yang mengaktifkan plugin react dan oxc serta aturan react/rules-of-hooks dan react/only-export-components."
+      },
+      {
+        "id": "config:package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Manifes paket proyek frontend-segoro yang mendefinisikan skrip Vite/Oxlint serta dependensi React 19, React Router, Axios, dan Recharts."
+      },
+      {
+        "id": "config:ai-segoro401/.env.example",
+        "name": ".env.example",
+        "type": "config",
+        "summary": "Templat konfigurasi variabel lingkungan untuk layanan AI FastAPI, mencakup kunci API layanan, penyedia serta model Gemini, batas waktu LLM, cache TTL, circuit breaker, dan origin CORS."
+      },
+      {
+        "id": "config:ai-segoro401/render.yaml",
+        "name": "render.yaml",
+        "type": "config",
+        "summary": "Konfigurasi Render Blueprint untuk men-deploy layanan web AI Warkop Segoro 401 menggunakan runtime Docker pada instance gratis dengan health check /health dan variabel lingkungan Gemini."
+      },
+      {
+        "id": "config:ai-segoro401/requirements-dev.txt",
+        "name": "requirements-dev.txt",
+        "type": "config",
+        "summary": "Daftar dependensi pengembangan dan pengujian Python untuk layanan AI yang mewarisi requirements.txt serta menambahkan pytest 8.4.1."
+      },
+      {
+        "id": "config:ai-segoro401/requirements.txt",
+        "name": "requirements.txt",
+        "type": "config",
+        "summary": "Daftar dependensi runtime Python yang dipin untuk layanan AI, meliputi FastAPI, Uvicorn, Pydantic, httpx, NumPy, Pandas, scikit-learn, LightGBM, dan joblib."
+      },
+      {
+        "id": "config:ai-segoro401/reference_ds/ae_edge_cases.json",
+        "name": "ae_edge_cases.json",
+        "type": "config",
+        "summary": "Mendefinisikan kumpulan skenario edge-case dan penanganan galat untuk pengujian logika restok serta validasi payload API pada layanan AI Engine (AE)."
+      },
+      {
+        "id": "config:ai-segoro401/reference_ds/data_contract_summary.json",
+        "name": "data_contract_summary.json",
+        "type": "config",
+        "summary": "Menetapkan kontrak data referensi Warkop Segoro 401 termasuk kebijakan pemisahan data kronologis 80/20, spesifikasi fitur AI Engine, contoh skema transaksi, dan spesifikasi endpoint stok langsung."
+      },
+      {
+        "id": "config:ai-segoro401/reference_ds/mock_ae_response.json",
+        "name": "mock_ae_response.json",
+        "type": "config",
+        "summary": "Menyediakan contoh respons JSON tiruan (mock) dari model baseline moving average 7 hari yang berisi ringkasan status stok dan rekomendasi restok 3 hari untuk 30 menu sebelum integrasi FastAPI AE."
+      },
+      {
+        "id": "config:ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+        "name": "ringkasan_insight_visualisasi_warkop_segoro401.json",
+        "type": "config",
+        "summary": "Menyimpan ringkasan metrik KPI utama, kategori teratas, 5 menu dengan omzet tertinggi, pola waktu, dan stabilitas permintaan dari data simulasi periode Januari hingga Juni 2023 untuk kebutuhan visualisasi."
+      },
+      {
+        "id": "config:ai-segoro401/tests/fixtures/ae_edge_cases.json",
+        "name": "ae_edge_cases.json",
+        "type": "config",
+        "summary": "Data fixture pengujian berisi kumpulan skenario edge-case logika restock dan payload API tidak valid untuk validasi penanganan error pada layanan AI Engine."
+      },
+      {
+        "id": "config:ai-segoro401/tests/fixtures/mock_ae_response.json",
+        "name": "mock_ae_response.json",
+        "type": "config",
+        "summary": "Respons mock JSON pra-integrasi yang mensimulasikan output endpoint rekomendasi restock FastAPI AI Engine menggunakan baseline Moving Average 7 hari untuk 30 menu."
+      },
+      {
+        "id": "config:ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json",
+        "name": "ringkasan_insight_visualisasi_warkop_segoro401.json",
+        "type": "config",
+        "summary": "Data fixture ringkasan insight dan KPI utama simulasi Warung Kopi Segoro 401 selama 181 hari, mencakup kategori teratas, top 5 menu omzet, pola waktu, dan stabilitas permintaan."
+      },
+      {
+        "id": "config:.ua/config.json",
+        "name": "config.json",
+        "type": "config",
+        "summary": "Konfigurasi bahasa output untuk alat analisis kode Understand-Anything yang menetapkan bahasa Indonesia (id)."
+      },
+      {
+        "id": "config:ai-segoro401/models/metrics.json",
+        "name": "metrics.json",
+        "type": "config",
+        "summary": "Metadata hasil evaluasi dan seleksi model prediksi permintaan (v1.0.0), mencakup metrik cross-validation, perbandingan baseline, kalibrasi interval, dan feature importance."
+      },
+      {
+        "id": "config:backend-segoro401/.env.example",
+        "name": ".env.example",
+        "type": "config",
+        "summary": "Templat variabel lingkungan untuk backend Express Segoro 401 yang mencakup konfigurasi port, CORS, database MySQL, JWT, kredensial awal, serta koneksi layanan AI."
+      },
+      {
+        "id": "config:backend-segoro401/package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Manifes paket Node.js untuk backend aplikasi kasir Warung Kopi Segoro 401 yang mendefinisikan skrip start/dev serta dependensi Express, MySQL2, JWT, dan bcryptjs."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "nodes": [
+        "file:src/config.js",
+        "file:src/services/advisor.js",
+        "file:src/services/api.js",
+        "file:src/services/auth.js",
+        "file:src/services/transaksi.js"
+      ],
+      "edgeCount": 9
+    }
+  ],
+  "layers": {
+    "count": 9,
+    "list": [
+      {
+        "id": "layer:ui",
+        "name": "Antarmuka Frontend (UI & Halaman)",
+        "description": "Halaman aplikasi React, komponen UI yang dapat digunakan ulang, tata letak, dan perutean terproteksi untuk sistem kasir dan manajemen Warkop Segoro."
+      },
+      {
+        "id": "layer:frontend-services",
+        "name": "Layanan & Utilitas Frontend",
+        "description": "Klien HTTP untuk komunikasi dengan backend API, autentikasi sisi klien, data simulasi, konfigurasi endpoint, dan fungsi utilitas pemformatan."
+      },
+      {
+        "id": "layer:backend-api",
+        "name": "Backend REST API & Kontroler",
+        "description": "Server Node.js/Express yang menangani routing REST API, autentikasi JWT melalui middleware, kontroler bisnis, dan koneksi ke basis data."
+      },
+      {
+        "id": "layer:ai-service",
+        "name": "Layanan AI & Machine Learning",
+        "description": "Layanan FastAPI berbasis Python untuk peramalan permintaan stok, rekomendasi penasihat stok, generasi insight berbasis LLM/fallback, serta pelatihan model."
+      },
+      {
+        "id": "layer:data",
+        "name": "Basis Data & Skema",
+        "description": "Definisi skema tabel SQL untuk transaksi dan inventaris backend, skrip pengisian data demo, serta dataset simulasi CSV untuk layanan AI."
+      },
+      {
+        "id": "layer:test",
+        "name": "Pengujian & Fixture",
+        "description": "Rangkaian pengujian unit dan integrasi pytest untuk API, peramal permintaan, penasihat stok, dan modul insight beserta data fixture JSON."
+      },
+      {
+        "id": "layer:infrastructure",
+        "name": "Infrastruktur & Deployment",
+        "description": "Definisi kontainer Docker dan konfigurasi layanan cloud Render untuk membangun serta men-deploy layanan AI FastAPI."
+      },
+      {
+        "id": "layer:config",
+        "name": "Konfigurasi Proyek",
+        "description": "Berkas konfigurasi build Vite, manifes dependensi npm dan pip, linter, variabel lingkungan, metrik model, serta kontrak data referensi."
+      },
+      {
+        "id": "layer:documentation",
+        "name": "Dokumentasi",
+        "description": "Dokumentasi proyek, kontrak API, panduan integrasi full-stack, laporan pengujian, laporan model ML, panduan deployment, dan logbook."
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "file:src/App.jsx": {
+      "name": "App.jsx",
+      "type": "file",
+      "summary": "Komponen root aplikasi React yang mengatur ToastProvider, BrowserRouter, dan seluruh definisi rute halaman dengan proteksi peran pengguna."
+    },
+    "function:src/App.jsx:App": {
+      "name": "App",
+      "type": "function",
+      "summary": "Komponen root yang membungkus rute aplikasi dengan ToastProvider dan BrowserRouter serta memetakan rute berdasarkan peran."
+    },
+    "file:src/components/BottomNav.jsx": {
+      "name": "BottomNav.jsx",
+      "type": "file",
+      "summary": "Komponen navigasi bawah (bottom navigation bar) responsif untuk perangkat mobile yang menampilkan menu sesuai peran kasir atau pemilik."
+    },
+    "function:src/components/BottomNav.jsx:BottomNav": {
+      "name": "BottomNav",
+      "type": "function",
+      "summary": "Komponen React yang merender bar navigasi bawah sesuai daftar menu yang diizinkan oleh peran pengguna saat ini."
+    },
+    "file:src/components/MenuIllustration.jsx": {
+      "name": "MenuIllustration.jsx",
+      "type": "file",
+      "summary": "Komponen ilustrasi SVG dan gaya visual kartu menu berdasarkan ID dan kategori produk makanan atau minuman."
+    },
+    "function:src/components/MenuIllustration.jsx:getStyle": {
+      "name": "getStyle",
+      "type": "function",
+      "summary": "Fungsi pembantu yang menentukan palet warna dan gaya visual berdasarkan ID menu atau kategori produk."
+    },
+    "function:src/components/MenuIllustration.jsx:MenuIllustration": {
+      "name": "MenuIllustration",
+      "type": "function",
+      "summary": "Komponen React yang merender ilustrasi SVG dekoratif untuk kartu menu produk."
+    },
+    "file:src/components/OmzetChart.jsx": {
+      "name": "OmzetChart.jsx",
+      "type": "file",
+      "summary": "Komponen grafik SVG interaktif untuk memvisualisasikan tren omzet historis dan prediksi omzet masa depan."
+    },
+    "function:src/components/OmzetChart.jsx:renderTitikHistoris": {
+      "name": "renderTitikHistoris",
+      "type": "function",
+      "summary": "Fungsi pembantu untuk merender titik-titik data historis pada grafik garis SVG OmzetChart."
+    },
+    "function:src/components/OmzetChart.jsx:renderTitikPrediksi": {
+      "name": "renderTitikPrediksi",
+      "type": "function",
+      "summary": "Fungsi pembantu untuk merender titik-titik data prediksi pada grafik garis SVG OmzetChart."
+    },
+    "function:src/components/OmzetChart.jsx:OmzetChart": {
+      "name": "OmzetChart",
+      "type": "function",
+      "summary": "Komponen React yang menghitung skala grafik dan merender visualisasi tren omzet historis serta prediksi."
+    },
+    "file:src/components/SimulasiBadge.jsx": {
+      "name": "SimulasiBadge.jsx",
+      "type": "file",
+      "summary": "Komponen badge penanda visual yang menunjukkan bahwa data atau mode aplikasi sedang berjalan dalam mode simulasi/mock."
+    },
+    "function:src/components/SimulasiBadge.jsx:SimulasiBadge": {
+      "name": "SimulasiBadge",
+      "type": "function",
+      "summary": "Komponen React yang menampilkan lencana indikator mode simulasi."
+    },
+    "file:src/components/Skeleton.jsx": {
+      "name": "Skeleton.jsx",
+      "type": "file",
+      "summary": "Komponen loading placeholder (skeleton screen) yang merender baris animasi saat data sedang dimuat."
+    },
+    "function:src/components/Skeleton.jsx:Skeleton": {
+      "name": "Skeleton",
+      "type": "function",
+      "summary": "Komponen React yang merender elemen placeholder animasi sesuai jumlah baris yang diminta."
+    },
+    "file:src/components/Toast.jsx": {
+      "name": "Toast.jsx",
+      "type": "file",
+      "summary": "Provider notifikasi toast yang mengelola antrean pesan notifikasi sementara dan menampilkannya di antarmuka pengguna."
+    },
+    "function:src/components/Toast.jsx:ToastProvider": {
+      "name": "ToastProvider",
+      "type": "function",
+      "summary": "Komponen provider React yang mengelola state daftar toast, penjadwalan auto-dismiss, dan rendering notifikasi."
+    },
+    "file:src/components/layout.jsx": {
+      "name": "layout.jsx",
+      "type": "file",
+      "summary": "Komponen tata letak utama aplikasi yang menyatukan sidebar navigasi desktop, BottomNav mobile, dan tombol logout."
+    },
+    "function:src/components/layout.jsx:Layout": {
+      "name": "Layout",
+      "type": "function",
+      "summary": "Komponen tata letak utama yang menampilkan sidebar navigasi, header, konten anak, dan BottomNav."
+    },
+    "file:src/components/toastContext.js": {
+      "name": "toastContext.js",
+      "type": "file",
+      "summary": "Definisi React Context dan custom hook useToast untuk memicu notifikasi toast dari komponen mana pun."
+    },
+    "function:src/components/toastContext.js:useToast": {
+      "name": "useToast",
+      "type": "function",
+      "summary": "Custom hook React untuk mengakses fungsi notifikasi dari ToastContext."
+    },
+    "file:src/config.js": {
+      "name": "config.js",
+      "type": "file",
+      "summary": "Konfigurasi runtime frontend yang membaca environment variable Vite untuk mode mock (USE_MOCK) dan URL dasar backend (API_URL)."
+    },
+    "file:src/data/mockData.js": {
+      "name": "mockData.js",
+      "type": "file",
+      "summary": "Kumpulan data tiruan (mock) untuk produk, transaksi, omzet per periode, dan rekomendasi stok untuk mode simulasi tanpa backend."
+    },
+    "file:src/main.jsx": {
+      "name": "main.jsx",
+      "type": "file",
+      "summary": "Titik masuk utama (entry-point) bundler Vite yang me-render komponen App ke elemen DOM root dan memuat stylesheet global."
+    },
+    "file:src/pages/Dashboard.jsx": {
+      "name": "Dashboard.jsx",
+      "type": "file",
+      "summary": "Halaman dashboard pemilik yang menampilkan ringkasan omzet, grafik pendapatan, produk terlaris, serta peringatan stok menipis dan habis."
+    },
+    "function:src/pages/Dashboard.jsx:EyeIcon": {
+      "name": "EyeIcon",
+      "type": "function",
+      "summary": "Komponen ikon SVG mata untuk fitur tampil/sembunyikan nominal sensitif pada dashboard."
+    },
+    "function:src/pages/Dashboard.jsx:hitungPerMenu": {
+      "name": "hitungPerMenu",
+      "type": "function",
+      "summary": "Fungsi agregasi untuk menghitung total kuantitas terjual per nama menu dari daftar transaksi."
+    },
+    "function:src/pages/Dashboard.jsx:Dashboard": {
+      "name": "Dashboard",
+      "type": "function",
+      "summary": "Komponen halaman Dashboard yang memuat data produk, transaksi, dan omzet serta menampilkan ringkasan bisnis."
+    },
+    "file:src/pages/Login.jsx": {
+      "name": "Login.jsx",
+      "type": "file",
+      "summary": "Halaman autentikasi yang mendukung login kasir menggunakan username/password dan login pemilik menggunakan PIN."
+    },
+    "function:src/pages/Login.jsx:Login": {
+      "name": "Login",
+      "type": "function",
+      "summary": "Komponen halaman Login yang menangani formulir autentikasi kasir dan PIN pemilik beserta pengalihan rute."
+    },
+    "file:src/pages/Omzet.jsx": {
+      "name": "Omzet.jsx",
+      "type": "file",
+      "summary": "Halaman laporan omzet yang menampilkan metrik pendapatan dan grafik perbandingan omzet historis serta prediksi per periode."
+    },
+    "function:src/pages/Omzet.jsx:Omzet": {
+      "name": "Omzet",
+      "type": "function",
+      "summary": "Komponen halaman Omzet yang memuat dan memvisualisasikan data pendapatan historis dan prediksi per periode."
+    },
+    "file:src/pages/POS.jsx": {
+      "name": "POS.jsx",
+      "type": "file",
+      "summary": "Halaman Point of Sale (kasir) untuk memilih menu, mengelola keranjang belanja, menghitung total pembayaran, dan mencatat transaksi baru."
+    },
+    "function:src/pages/POS.jsx:POS": {
+      "name": "POS",
+      "type": "function",
+      "summary": "Komponen halaman kasir (POS) yang mengelola katalog produk, keranjang pesanan, pembayaran, dan pencatatan transaksi."
+    },
+    "file:src/pages/Riwayat.jsx": {
+      "name": "Riwayat.jsx",
+      "type": "file",
+      "summary": "Halaman riwayat transaksi untuk melihat daftar penjualan, memfilter riwayat, menghapus transaksi tertentu, atau mereset riwayat dengan PIN."
+    },
+    "function:src/pages/Riwayat.jsx:Riwayat": {
+      "name": "Riwayat",
+      "type": "function",
+      "summary": "Komponen halaman Riwayat yang menampilkan daftar transaksi serta fitur hapus dan reset transaksi terproteksi PIN."
+    },
+    "file:src/pages/StockAdvisor.jsx": {
+      "name": "StockAdvisor.jsx",
+      "type": "file",
+      "summary": "Halaman penasihat stok berbasis AI yang menampilkan tingkat risiko kehabisan stok dan usulan jumlah restok produk."
+    },
+    "function:src/pages/StockAdvisor.jsx:StockAdvisor": {
+      "name": "StockAdvisor",
+      "type": "function",
+      "summary": "Komponen halaman StockAdvisor yang mengambil rekomendasi restok AI dan menampilkannya beserta status risiko."
+    },
+    "file:src/pages/Stok.jsx": {
+      "name": "Stok.jsx",
+      "type": "file",
+      "summary": "Halaman manajemen inventaris stok untuk memantau status ketersediaan bahan/produk, menambah stok, dan membuat produk baru."
+    },
+    "function:src/pages/Stok.jsx:Stok": {
+      "name": "Stok",
+      "type": "function",
+      "summary": "Komponen halaman Stok yang menampilkan daftar inventaris serta formulir penambahan stok dan produk baru."
+    },
+    "file:src/routes/ProtectedRoute.jsx": {
+      "name": "ProtectedRoute.jsx",
+      "type": "file",
+      "summary": "Komponen pembungkus rute (route guard) yang memverifikasi token autentikasi dan hak akses peran sebelum merender halaman."
+    },
+    "function:src/routes/ProtectedRoute.jsx:ProtectedRoute": {
+      "name": "ProtectedRoute",
+      "type": "function",
+      "summary": "Komponen React yang memeriksa token dan peran pengguna sebelum mengizinkan akses ke rute anak."
+    },
+    "file:src/services/advisor.js": {
+      "name": "advisor.js",
+      "type": "file",
+      "summary": "Layanan API frontend untuk mengambil dan menormalisasi rekomendasi stok cerdas dari backend atau data mock."
+    },
+    "function:src/services/advisor.js:getRekomendasi": {
+      "name": "getRekomendasi",
+      "type": "function",
+      "summary": "Fungsi async untuk mengambil data rekomendasi stok dari endpoint advisor atau mockAdvisor dengan normalisasi."
+    },
+    "file:src/services/api.js": {
+      "name": "api.js",
+      "type": "file",
+      "summary": "Instance Axios terpusat dengan interceptor request untuk menyisipkan token Bearer dan interceptor response untuk menangani error 401."
+    },
+    "file:src/services/auth.js": {
+      "name": "auth.js",
+      "type": "file",
+      "summary": "Layanan autentikasi dan manajemen sesi pengguna meliputi login, login PIN pemilik, penyimpanan token/peran, logout, dan profil pengguna."
+    },
+    "function:src/services/auth.js:login": {
+      "name": "login",
+      "type": "function",
+      "summary": "Fungsi async untuk autentikasi pengguna menggunakan username dan password."
+    },
+    "function:src/services/auth.js:loginPemilikPin": {
+      "name": "loginPemilikPin",
+      "type": "function",
+      "summary": "Fungsi async untuk autentikasi pemilik menggunakan PIN."
+    },
+    "function:src/services/auth.js:saveSession": {
+      "name": "saveSession",
+      "type": "function",
+      "summary": "Menyimpan token dan peran pengguna hasil login ke localStorage."
+    },
+    "function:src/services/auth.js:getToken": {
+      "name": "getToken",
+      "type": "function",
+      "summary": "Mengambil token autentikasi yang tersimpan di localStorage."
+    },
+    "function:src/services/auth.js:getRole": {
+      "name": "getRole",
+      "type": "function",
+      "summary": "Mengambil peran (role) pengguna yang tersimpan di localStorage."
+    },
+    "function:src/services/auth.js:logout": {
+      "name": "logout",
+      "type": "function",
+      "summary": "Menghapus data sesi pengguna dari localStorage saat keluar."
+    },
+    "function:src/services/auth.js:getProfile": {
+      "name": "getProfile",
+      "type": "function",
+      "summary": "Fungsi async untuk mengambil profil pengguna dari API atau penyimpanan lokal mode mock."
+    },
+    "function:src/services/auth.js:updateProfile": {
+      "name": "updateProfile",
+      "type": "function",
+      "summary": "Fungsi async untuk memperbarui profil pengguna melalui API atau penyimpanan lokal mode mock."
+    },
+    "file:src/services/helpers.js": {
+      "name": "helpers.js",
+      "type": "file",
+      "summary": "Kumpulan fungsi pembantu layanan API untuk simulasi delay, ekstraksi pesan error, unwrapping respons list, serta normalisasi data produk dan advisor."
+    },
+    "function:src/services/helpers.js:delay": {
+      "name": "delay",
+      "type": "function",
+      "summary": "Fungsi utilitas yang mengembalikan Promise dengan jeda waktu tertentu untuk simulasi latensi jaringan."
+    },
+    "function:src/services/helpers.js:ambilPesanError": {
+      "name": "ambilPesanError",
+      "type": "function",
+      "summary": "Mengekstrak pesan error yang mudah dibaca dari objek error Axios atau Error standar."
+    },
+    "function:src/services/helpers.js:unwrapList": {
+      "name": "unwrapList",
+      "type": "function",
+      "summary": "Mengekstrak array data dari berbagai bentuk payload respons API (array langsung, data, atau items)."
+    },
+    "function:src/services/helpers.js:normalizeProduk": {
+      "name": "normalizeProduk",
+      "type": "function",
+      "summary": "Menormalisasi struktur objek produk dari backend atau mock agar memiliki properti yang konsisten."
+    },
+    "function:src/services/helpers.js:normalizeAdvisor": {
+      "name": "normalizeAdvisor",
+      "type": "function",
+      "summary": "Menormalisasi payload rekomendasi stok AI menjadi format standar yang siap ditampilkan oleh UI."
+    },
+    "file:src/services/stok.js": {
+      "name": "stok.js",
+      "type": "file",
+      "summary": "Layanan API manajemen stok untuk mengambil daftar produk, menambah jumlah stok menu, dan membuat produk baru."
+    },
+    "function:src/services/stok.js:getProduk": {
+      "name": "getProduk",
+      "type": "function",
+      "summary": "Fungsi async untuk mengambil daftar produk dari API atau data mockProduk."
+    },
+    "function:src/services/stok.js:tambahStok": {
+      "name": "tambahStok",
+      "type": "function",
+      "summary": "Fungsi async untuk menambahkan jumlah stok pada menu tertentu melalui API atau mock."
+    },
+    "function:src/services/stok.js:createProduk": {
+      "name": "createProduk",
+      "type": "function",
+      "summary": "Fungsi async untuk membuat item produk baru melalui API atau data mock."
+    },
+    "file:src/services/transaksi.js": {
+      "name": "transaksi.js",
+      "type": "file",
+      "summary": "Layanan API transaksi untuk mengambil riwayat, mencatat transaksi baru, menghapus atau mereset transaksi, serta mengambil data omzet."
+    },
+    "function:src/services/transaksi.js:getTransaksi": {
+      "name": "getTransaksi",
+      "type": "function",
+      "summary": "Fungsi async untuk mengambil daftar riwayat transaksi dari API atau data mockTransaksi."
+    },
+    "function:src/services/transaksi.js:createTransaksi": {
+      "name": "createTransaksi",
+      "type": "function",
+      "summary": "Fungsi async untuk menyimpan transaksi penjualan baru dan memperbarui stok pada mode mock."
+    },
+    "function:src/services/transaksi.js:resetTransaksi": {
+      "name": "resetTransaksi",
+      "type": "function",
+      "summary": "Fungsi async untuk mereset seluruh riwayat transaksi dengan verifikasi PIN pemilik."
+    },
+    "function:src/services/transaksi.js:deleteTransaksi": {
+      "name": "deleteTransaksi",
+      "type": "function",
+      "summary": "Fungsi async untuk menghapus satu transaksi berdasarkan ID dengan verifikasi PIN pemilik."
+    },
+    "function:src/services/transaksi.js:getOmzet": {
+      "name": "getOmzet",
+      "type": "function",
+      "summary": "Fungsi async untuk mengambil data omzet historis dan prediksi berdasarkan periode waktu."
+    },
+    "file:src/utils/format.js": {
+      "name": "format.js",
+      "type": "file",
+      "summary": "Utilitas pemformatan nilai mata uang Rupiah serta tanggal dan waktu sesuai standar lokal Indonesia (id-ID)."
+    },
+    "function:src/utils/format.js:formatRupiah": {
+      "name": "formatRupiah",
+      "type": "function",
+      "summary": "Memformat angka menjadi string mata uang Rupiah dengan pemisah ribuan lokal Indonesia."
+    },
+    "function:src/utils/format.js:formatTanggal": {
+      "name": "formatTanggal",
+      "type": "function",
+      "summary": "Memformat string tanggal ISO menjadi format tanggal dan waktu lokal Indonesia."
+    },
+    "function:src/utils/format.js:formatTanggalPendek": {
+      "name": "formatTanggalPendek",
+      "type": "function",
+      "summary": "Memformat string tanggal ISO atau YYYY-MM menjadi format tanggal ringkas lokal Indonesia."
+    },
+    "file:ai-segoro401/app/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "Penanda paket Python untuk modul utama aplikasi AI Segoro 401."
+    },
+    "file:ai-segoro401/app/advisor.py": {
+      "name": "advisor.py",
+      "type": "file",
+      "summary": "Modul Smart Stock Advisor deterministik yang menghitung jumlah restok dan mengklasifikasikan status risiko stok (KRITIS, WASPADA, AMAN)."
+    },
+    "function:ai-segoro401/app/advisor.py:ceil_pred": {
+      "name": "ceil_pred",
+      "type": "function",
+      "summary": "Membulatkan ke atas nilai prediksi 3 hari yang telah dibulatkan 1 desimal."
+    },
+    "function:ai-segoro401/app/advisor.py:restock_qty": {
+      "name": "restock_qty",
+      "type": "function",
+      "summary": "Menghitung jumlah unit restok yang disarankan berdasarkan prediksi 3 hari, safety stock, dan stok saat ini."
+    },
+    "function:ai-segoro401/app/advisor.py:classify_risk": {
+      "name": "classify_risk",
+      "type": "function",
+      "summary": "Mengklasifikasikan risiko persediaan menjadi KRITIS, WASPADA, atau AMAN."
+    },
+    "function:ai-segoro401/app/advisor.py:calculation_basis": {
+      "name": "calculation_basis",
+      "type": "function",
+      "summary": "Menyusun teks penjelasan rumus perhitungan restok yang mudah ditelusuri pengguna."
+    },
+    "file:ai-segoro401/app/catalog.py": {
+      "name": "catalog.py",
+      "type": "file",
+      "summary": "Pengelola katalog master menu yang memuat data item menu, harga satuan, dan safety stock dari berkas CSV."
+    },
+    "class:ai-segoro401/app/catalog.py:MenuItem": {
+      "name": "MenuItem",
+      "type": "class",
+      "summary": "Dataclass immutable yang merepresentasikan atribut satu item menu dalam katalog."
+    },
+    "class:ai-segoro401/app/catalog.py:Catalog": {
+      "name": "Catalog",
+      "type": "class",
+      "summary": "Kelas pengelola kumpulan MenuItem dengan pemuatan dari berkas CSV dan pencarian berdasarkan menu_id."
+    },
+    "file:ai-segoro401/app/config.py": {
+      "name": "config.py",
+      "type": "file",
+      "summary": "Pemuat konfigurasi layanan berbasis environment variable dan berkas .env untuk path model, API key, CORS, serta parameter LLM Gemini."
+    },
+    "function:ai-segoro401/app/config.py:_load_dotenv": {
+      "name": "_load_dotenv",
+      "type": "function",
+      "summary": "Membaca berkas .env secara lokal dan mengisi environment variable yang belum diset."
+    },
+    "function:ai-segoro401/app/config.py:_float": {
+      "name": "_float",
+      "type": "function",
+      "summary": "Mengambil environment variable bertipe float dengan nilai default aman."
+    },
+    "function:ai-segoro401/app/config.py:_int": {
+      "name": "_int",
+      "type": "function",
+      "summary": "Mengambil environment variable bertipe integer dengan nilai default aman."
+    },
+    "function:ai-segoro401/app/config.py:load_settings": {
+      "name": "load_settings",
+      "type": "function",
+      "summary": "Memuat berkas .env lalu membangun instance Settings dari environment variable."
+    },
+    "class:ai-segoro401/app/config.py:Settings": {
+      "name": "Settings",
+      "type": "class",
+      "summary": "Dataclass konfigurasi utama layanan meliputi path artefak, API key, CORS, dan pengaturan LLM."
+    },
+    "file:ai-segoro401/app/errors.py": {
+      "name": "errors.py",
+      "type": "file",
+      "summary": "Definisi kelas ApiError dan handler pengecualian FastAPI untuk menghasilkan amplop respons error berbahasa Indonesia yang seragam."
+    },
+    "function:ai-segoro401/app/errors.py:error_body": {
+      "name": "error_body",
+      "type": "function",
+      "summary": "Membentuk struktur payload JSON standar untuk respons error API."
+    },
+    "function:ai-segoro401/app/errors.py:_clean_msg": {
+      "name": "_clean_msg",
+      "type": "function",
+      "summary": "Membersihkan awalan pesan error bawaan Pydantic agar lebih ringkas."
+    },
+    "function:ai-segoro401/app/errors.py:install_error_handlers": {
+      "name": "install_error_handlers",
+      "type": "function",
+      "summary": "Mendaftarkan seluruh handler pengecualian (ApiError, validasi, HTTP, dan tak terduga) pada aplikasi FastAPI."
+    },
+    "class:ai-segoro401/app/errors.py:ApiError": {
+      "name": "ApiError",
+      "type": "class",
+      "summary": "Exception khusus API yang membawa status HTTP, kode error, pesan, dan detail validasi."
+    },
+    "file:ai-segoro401/app/features.py": {
+      "name": "features.py",
+      "type": "file",
+      "summary": "Pipeline feature engineering bersama untuk training dan inferensi guna mencegah train/serve skew pada prediksi permintaan 3 hari."
+    },
+    "function:ai-segoro401/app/features.py:_add_store_features": {
+      "name": "_add_store_features",
+      "type": "function",
+      "summary": "Menambahkan fitur agregat tingkat toko (rata-rata penjualan seluruh menu) pada dataframe fitur."
+    },
+    "function:ai-segoro401/app/features.py:_grouped_rolling": {
+      "name": "_grouped_rolling",
+      "type": "function",
+      "summary": "Menghitung statistik rolling window terkelompok per menu secara kausal."
+    },
+    "function:ai-segoro401/app/features.py:build_features": {
+      "name": "build_features",
+      "type": "function",
+      "summary": "Membangun matriks fitur lengkap per menu-hari untuk kebutuhan training maupun inferensi."
+    },
+    "function:ai-segoro401/app/features.py:add_targets": {
+      "name": "add_targets",
+      "type": "function",
+      "summary": "Menambahkan kolom target total penjualan 3 hari ke depan (t+1 s.d. t+3) dan rasio relatifnya."
+    },
+    "function:ai-segoro401/app/features.py:history_to_frame": {
+      "name": "history_to_frame",
+      "type": "function",
+      "summary": "Mengonversi daftar kuantitas riwayat harian menjadi DataFrame terurut yang siap diekstrak fiturnya."
+    },
+    "file:ai-segoro401/app/forecaster.py": {
+      "name": "forecaster.py",
+      "type": "file",
+      "summary": "Mesin inferensi prediksi permintaan 3 hari yang memilih tier model (LightGBM sadar-toko, model tunggal, atau moving average) sesuai kelengkapan riwayat."
+    },
+    "function:ai-segoro401/app/forecaster.py:split_daily": {
+      "name": "split_daily",
+      "type": "function",
+      "summary": "Membagi total prediksi 3 hari menjadi 3 nilai harian secara proporsional."
+    },
+    "class:ai-segoro401/app/forecaster.py:InsufficientHistory": {
+      "name": "InsufficientHistory",
+      "type": "class",
+      "summary": "Exception yang dilempar saat panjang riwayat penjualan kurang dari batas minimum 7 hari."
+    },
+    "class:ai-segoro401/app/forecaster.py:Forecast": {
+      "name": "Forecast",
+      "type": "class",
+      "summary": "Dataclass hasil prediksi permintaan 3 hari beserta rincian harian, interval, dan metrik tren."
+    },
+    "class:ai-segoro401/app/forecaster.py:Forecaster": {
+      "name": "Forecaster",
+      "type": "class",
+      "summary": "Kelas utama inferensi yang memuat artefak model joblib dan menjalankan prediksi Tier 1, Tier 2, atau Tier 3."
+    },
+    "file:ai-segoro401/app/insight/facts.py": {
+      "name": "facts.py",
+      "type": "file",
+      "summary": "Pembangun objek FAKTA terverifikasi dari hasil rekomendasi dan ringkasan KPI sebagai sumber kebenaran tunggal bagi narasi AI."
+    },
+    "function:ai-segoro401/app/insight/facts.py:_clean_str": {
+      "name": "_clean_str",
+      "type": "function",
+      "summary": "Membersihkan dan membatasi panjang string agar aman dari karakter kontrol atau payload berlebih."
+    },
+    "function:ai-segoro401/app/insight/facts.py:_augment_kpi": {
+      "name": "_augment_kpi",
+      "type": "function",
+      "summary": "Menghitung metrik turunan KPI terverifikasi seperti persentase dan rasio jika tersedia."
+    },
+    "function:ai-segoro401/app/insight/facts.py:build_facts": {
+      "name": "build_facts",
+      "type": "function",
+      "summary": "Menyusun struktur JSON FAKTA terverifikasi berisi ringkasan stok, top prioritas restok, dan KPI."
+    },
+    "function:ai-segoro401/app/insight/facts.py:allowed_numbers": {
+      "name": "allowed_numbers",
+      "type": "function",
+      "summary": "Mengumpulkan himpunan angka yang diizinkan muncul dalam narasi berdasarkan FAKTA."
+    },
+    "function:ai-segoro401/app/insight/facts.py:mask_terms": {
+      "name": "mask_terms",
+      "type": "function",
+      "summary": "Mengumpulkan daftar istilah (seperti nama menu) yang perlu dimasking sebelum pengecekan angka."
+    },
+    "function:ai-segoro401/app/insight/facts.py:allowed_menu_ids": {
+      "name": "allowed_menu_ids",
+      "type": "function",
+      "summary": "Mengambil daftar menu_id valid yang boleh dirujuk oleh narasi prioritas restok."
+    },
+    "function:ai-segoro401/app/insight/facts.py:facts_json": {
+      "name": "facts_json",
+      "type": "function",
+      "summary": "Menserialisasi objek FAKTA menjadi string JSON ringkas untuk disisipkan ke prompt."
+    },
+    "function:ai-segoro401/app/insight/facts.py:as_date_str": {
+      "name": "as_date_str",
+      "type": "function",
+      "summary": "Mengonversi objek tanggal atau string menjadi format tanggal ISO YYYY-MM-DD."
+    },
+    "class:ai-segoro401/app/insight/facts.py:InsightInputError": {
+      "name": "InsightInputError",
+      "type": "class",
+      "summary": "Exception validasi ketika input rekomendasi dan KPI tidak konsisten atau tidak lengkap."
+    },
+    "file:ai-segoro401/app/insight/fallback.py": {
+      "name": "fallback.py",
+      "type": "file",
+      "summary": "Generator narasi bisnis deterministik tanpa LLM sebagai cadangan saat layanan AI tidak tersedia, timeout, atau gagal validasi."
+    },
+    "function:ai-segoro401/app/insight/fallback.py:_kpi_sentence": {
+      "name": "_kpi_sentence",
+      "type": "function",
+      "summary": "Menyusun kalimat ringkasan KPI penjualan historis dari data FAKTA."
+    },
+    "function:ai-segoro401/app/insight/fallback.py:_reason": {
+      "name": "_reason",
+      "type": "function",
+      "summary": "Menghasilkan kalimat alasan berbasis data untuk satu item prioritas restok."
+    },
+    "function:ai-segoro401/app/insight/fallback.py:generate_fallback": {
+      "name": "generate_fallback",
+      "type": "function",
+      "summary": "Menghasilkan objek insight terstruktur secara deterministik tanpa memanggil LLM."
+    },
+    "file:ai-segoro401/app/insight/llm.py": {
+      "name": "llm.py",
+      "type": "file",
+      "summary": "Klien REST asinkron untuk Gemini API dengan pengelolaan header otentikasi aman dan klasifikasi error untuk mekanisme circuit breaker."
+    },
+    "class:ai-segoro401/app/insight/llm.py:LLMError": {
+      "name": "LLMError",
+      "type": "class",
+      "summary": "Exception yang mengklasifikasikan kegagalan pemanggilan LLM (timeout, quota, auth, http, network, blocked, empty)."
+    },
+    "class:ai-segoro401/app/insight/llm.py:LLMClient": {
+      "name": "LLMClient",
+      "type": "class",
+      "summary": "Protokol antarmuka abstrak bagi klien LLM yang menyediakan metode asinkron generate_json."
+    },
+    "class:ai-segoro401/app/insight/llm.py:GeminiClient": {
+      "name": "GeminiClient",
+      "type": "class",
+      "summary": "Implementasi klien REST Gemini menggunakan httpx dengan pengiriman API key lewat header."
+    },
+    "file:ai-segoro401/app/insight/prompt.py": {
+      "name": "prompt.py",
+      "type": "file",
+      "summary": "Definisi system prompt dan pembangun user prompt terstruktur berbahasa Indonesia dengan aturan ketat anti-halusinasi angka."
+    },
+    "function:ai-segoro401/app/insight/prompt.py:build_user_prompt": {
+      "name": "build_user_prompt",
+      "type": "function",
+      "summary": "Membungkus string JSON FAKTA ke dalam template user prompt untuk dikirim ke LLM."
+    },
+    "file:ai-segoro401/app/insight/render.py": {
+      "name": "render.py",
+      "type": "file",
+      "summary": "Perender teks akhir insight bisnis yang menggabungkan narasi dengan angka restok dan estimasi terverifikasi dari template FAKTA."
+    },
+    "function:ai-segoro401/app/insight/render.py:render_text": {
+      "name": "render_text",
+      "type": "function",
+      "summary": "Merender teks insight akhir beserta daftar prioritas restok dan disclaimer sesuai mode genai atau fallback."
+    },
+    "file:ai-segoro401/app/insight/service.py": {
+      "name": "service.py",
+      "type": "file",
+      "summary": "Orkestrator layanan Generative AI Business Insight yang mengelola caching, timeout LLM, validasi angka, fallback otomatis, dan circuit breaker."
+    },
+    "class:ai-segoro401/app/insight/service.py:InsightService": {
+      "name": "InsightService",
+      "type": "class",
+      "summary": "Layanan orkestrasi insight yang menangani caching TTL, circuit breaker, pemanggilan LLM, validasi, dan fallback."
+    },
+    "file:ai-segoro401/app/insight/validator.py": {
+      "name": "validator.py",
+      "type": "file",
+      "summary": "Validator konsistensi angka yang mengekstrak token numerik format Indonesia dari keluaran LLM dan memastikannya cocok dengan FAKTA."
+    },
+    "function:ai-segoro401/app/insight/validator.py:_parse_token": {
+      "name": "_parse_token",
+      "type": "function",
+      "summary": "Mengurai token angka format Indonesia atau internasional menjadi nilai float."
+    },
+    "function:ai-segoro401/app/insight/validator.py:extract_numbers": {
+      "name": "extract_numbers",
+      "type": "function",
+      "summary": "Mengekstrak seluruh token angka dari teks narasi menggunakan regex."
+    },
+    "function:ai-segoro401/app/insight/validator.py:date_components": {
+      "name": "date_components",
+      "type": "function",
+      "summary": "Mengekstrak komponen angka tanggal YYYY-MM-DD agar tidak dianggap angka baru."
+    },
+    "function:ai-segoro401/app/insight/validator.py:collect_allowed": {
+      "name": "collect_allowed",
+      "type": "function",
+      "summary": "Mengumpulkan seluruh nilai numerik dari struktur objek FAKTA secara rekursif."
+    },
+    "function:ai-segoro401/app/insight/validator.py:_expand": {
+      "name": "_expand",
+      "type": "function",
+      "summary": "Memperluas himpunan angka yang diizinkan dengan variasi pembulatan 1-2 desimal, floor, dan ceil."
+    },
+    "function:ai-segoro401/app/insight/validator.py:_mask": {
+      "name": "_mask",
+      "type": "function",
+      "summary": "Menghapus istilah tertentu (seperti nama menu) dari teks sebelum ekstraksi angka."
+    },
+    "function:ai-segoro401/app/insight/validator.py:check_numbers": {
+      "name": "check_numbers",
+      "type": "function",
+      "summary": "Memeriksa apakah seluruh angka pada daftar teks berada dalam himpunan angka FAKTA yang diizinkan."
+    },
+    "function:ai-segoro401/app/insight/validator.py:validate_insight": {
+      "name": "validate_insight",
+      "type": "function",
+      "summary": "Memvalidasi kelengkapan struktur JSON, keabsahan menu_id, dan konsistensi angka keluaran LLM."
+    },
+    "class:ai-segoro401/app/insight/validator.py:NumberCheck": {
+      "name": "NumberCheck",
+      "type": "class",
+      "summary": "Dataclass hasil pemeriksaan konsistensi angka beserta daftar angka yang tidak cocok."
+    },
+    "class:ai-segoro401/app/insight/validator.py:InsightValidation": {
+      "name": "InsightValidation",
+      "type": "class",
+      "summary": "Dataclass hasil validasi struktur dan angka insight beserta daftar masalah yang ditemukan."
+    },
+    "file:ai-segoro401/app/main.py": {
+      "name": "main.py",
+      "type": "file",
+      "summary": "Titik masuk utama aplikasi FastAPI yang menginisialisasi dependensi, middleware CORS, autentikasi API key, dan endpoint prediksi, rekomendasi, serta insight."
+    },
+    "function:ai-segoro401/app/main.py:_llm_from_settings": {
+      "name": "_llm_from_settings",
+      "type": "function",
+      "summary": "Membuat instance klien LLM (GeminiClient atau None) berdasarkan konfigurasi Settings."
+    },
+    "function:ai-segoro401/app/main.py:create_app": {
+      "name": "create_app",
+      "type": "function",
+      "summary": "Factory aplikasi FastAPI yang merakit lifespan, CORS, error handler, dan seluruh rute API."
+    },
+    "function:ai-segoro401/app/main.py:_interval": {
+      "name": "_interval",
+      "type": "function",
+      "summary": "Mengonversi interval prediksi dari objek Forecast menjadi skema PredictionInterval."
+    },
+    "file:ai-segoro401/app/schemas.py": {
+      "name": "schemas.py",
+      "type": "file",
+      "summary": "Definisi skema Pydantic ketat untuk request dan response endpoint /predict, /recommend, dan /insight beserta validator tanggal dan riwayat."
+    },
+    "function:ai-segoro401/app/schemas.py:parse_iso_date": {
+      "name": "parse_iso_date",
+      "type": "function",
+      "summary": "Memvalidasi dan mengurai string tanggal format YYYY-MM-DD."
+    },
+    "function:ai-segoro401/app/schemas.py:_check_history": {
+      "name": "_check_history",
+      "type": "function",
+      "summary": "Memvalidasi daftar kuantitas riwayat harian agar non-negatif, finite, dan tidak kosong."
+    },
+    "function:ai-segoro401/app/schemas.py:horizon_dates_for": {
+      "name": "horizon_dates_for",
+      "type": "function",
+      "summary": "Menghasilkan daftar string tanggal ISO untuk horizon prediksi mulai H+1."
+    },
+    "class:ai-segoro401/app/schemas.py:_StrictModel": {
+      "name": "_StrictModel",
+      "type": "class",
+      "summary": "Model dasar Pydantic dengan konfigurasi ketat (menolak field ekstra dan NaN/Inf)."
+    },
+    "class:ai-segoro401/app/schemas.py:PredictRequest": {
+      "name": "PredictRequest",
+      "type": "class",
+      "summary": "Skema payload permintaan untuk endpoint prediksi satu menu /predict."
+    },
+    "class:ai-segoro401/app/schemas.py:RecommendItem": {
+      "name": "RecommendItem",
+      "type": "class",
+      "summary": "Skema item menu beserta riwayat penjualan dan stok saat ini dalam permintaan /recommend."
+    },
+    "class:ai-segoro401/app/schemas.py:RecommendRequest": {
+      "name": "RecommendRequest",
+      "type": "class",
+      "summary": "Skema payload permintaan batch untuk endpoint rekomendasi restok /recommend."
+    },
+    "class:ai-segoro401/app/schemas.py:InsightRequest": {
+      "name": "InsightRequest",
+      "type": "class",
+      "summary": "Skema payload permintaan untuk endpoint narasi bisnis /insight."
+    },
+    "class:ai-segoro401/app/schemas.py:DailyForecast": {
+      "name": "DailyForecast",
+      "type": "class",
+      "summary": "Skema prediksi kuantitas penjualan untuk satu tanggal pada horizon 3 hari."
+    },
+    "class:ai-segoro401/app/schemas.py:PredictionInterval": {
+      "name": "PredictionInterval",
+      "type": "class",
+      "summary": "Skema batas bawah, batas atas, dan cakupan interval ketidakpastian prediksi."
+    },
+    "class:ai-segoro401/app/schemas.py:RecentTrend": {
+      "name": "RecentTrend",
+      "type": "class",
+      "summary": "Skema metrik perbandingan rata-rata penjualan 7 hari terakhir terhadap 7 hari sebelumnya."
+    },
+    "class:ai-segoro401/app/schemas.py:PredictResponse": {
+      "name": "PredictResponse",
+      "type": "class",
+      "summary": "Skema respons lengkap endpoint /predict mencakup hasil prediksi harian dan peringatan."
+    },
+    "class:ai-segoro401/app/schemas.py:Recommendation": {
+      "name": "Recommendation",
+      "type": "class",
+      "summary": "Skema hasil rekomendasi restok dan klasifikasi risiko untuk satu item menu."
+    },
+    "class:ai-segoro401/app/schemas.py:RecommendSummary": {
+      "name": "RecommendSummary",
+      "type": "class",
+      "summary": "Skema ringkasan jumlah menu per status risiko dan total unit restok yang disarankan."
+    },
+    "class:ai-segoro401/app/schemas.py:ModelInfo": {
+      "name": "ModelInfo",
+      "type": "class",
+      "summary": "Skema metadata model ML yang digunakan pada proses inferensi."
+    },
+    "class:ai-segoro401/app/schemas.py:SkippedItem": {
+      "name": "SkippedItem",
+      "type": "class",
+      "summary": "Skema item menu yang dilewati saat rekomendasi batch beserta alasannya."
+    },
+    "class:ai-segoro401/app/schemas.py:RecommendResponse": {
+      "name": "RecommendResponse",
+      "type": "class",
+      "summary": "Skema respons superset endpoint /recommend yang kompatibel dengan kontrak mock DS."
+    },
+    "class:ai-segoro401/app/schemas.py:InsightResponse": {
+      "name": "InsightResponse",
+      "type": "class",
+      "summary": "Skema respons endpoint /insight berisi teks narasi, status validasi, mode, dan latensi."
+    },
+    "file:ai-segoro401/app/security.py": {
+      "name": "security.py",
+      "type": "file",
+      "summary": "Dependensi keamanan FastAPI untuk memverifikasi header X-API-Key menggunakan perbandingan constant-time."
+    },
+    "function:ai-segoro401/app/security.py:require_api_key": {
+      "name": "require_api_key",
+      "type": "function",
+      "summary": "Memverifikasi header X-API-Key terhadap konfigurasi layanan menggunakan secrets.compare_digest."
+    },
+    "file:ai-segoro401/app/text.py": {
+      "name": "text.py",
+      "type": "file",
+      "summary": "Utilitas pemformatan angka, mata uang Rupiah, dan teks disclaimer untuk data simulasi maupun data riil."
+    },
+    "function:ai-segoro401/app/text.py:disclaimer_for": {
+      "name": "disclaimer_for",
+      "type": "function",
+      "summary": "Mengembalikan teks disclaimer yang sesuai dengan label data (simulasi atau riil)."
+    },
+    "function:ai-segoro401/app/text.py:fmt_int": {
+      "name": "fmt_int",
+      "type": "function",
+      "summary": "Memformat bilangan bulat dengan pemisah ribuan titik ala Indonesia."
+    },
+    "function:ai-segoro401/app/text.py:fmt_num": {
+      "name": "fmt_num",
+      "type": "function",
+      "summary": "Memformat angka desimal menggunakan koma desimal dan titik ribuan ala Indonesia."
+    },
+    "function:ai-segoro401/app/text.py:fmt_rupiah": {
+      "name": "fmt_rupiah",
+      "type": "function",
+      "summary": "Memformat nilai nominal menjadi string mata uang Rupiah (Rp)."
+    },
+    "file:ai-segoro401/tests/conftest.py": {
+      "name": "conftest.py",
+      "type": "file",
+      "summary": "Konfigurasi fixture Pytest bersama untuk memuat dataset simulasi harian, katalog menu, forecaster, dan data kontrak mock."
+    },
+    "file:ai-segoro401/tests/test_advisor_and_features.py": {
+      "name": "test_advisor_and_features.py",
+      "type": "file",
+      "summary": "Suite pengujian unit untuk memverifikasi logika restok Smart Stock Advisor dan sifat kausal fitur agar bebas kebocoran data."
+    },
+    "file:ai-segoro401/tests/test_api.py": {
+      "name": "test_api.py",
+      "type": "file",
+      "summary": "Suite pengujian integrasi API FastAPI yang memverifikasi kontrak endpoint, validasi payload, autentikasi API key, dan kasus batas stok."
+    },
+    "file:ai-segoro401/tests/test_forecaster.py": {
+      "name": "test_forecaster.py",
+      "type": "file",
+      "summary": "Suite pengujian model forecaster untuk memastikan paritas train/serve, pemilihan tier model, dan akurasi terhadap baseline naif."
+    },
+    "file:ai-segoro401/tests/test_insight.py": {
+      "name": "test_insight.py",
+      "type": "file",
+      "summary": "Suite pengujian menyeluruh untuk modul insight: validasi angka, fallback deterministik, circuit breaker, dan integrasi klien Gemini."
+    },
+    "class:ai-segoro401/tests/test_insight.py:FakeLLM": {
+      "name": "FakeLLM",
+      "type": "class",
+      "summary": "Mock klien LLM untuk menguji alur sukses, retry, fallback, dan circuit breaker pada InsightService."
+    },
+    "file:ai-segoro401/training/train.py": {
+      "name": "train.py",
+      "type": "file",
+      "summary": "Pipeline pelatihan dan evaluasi model prediksi permintaan 3 hari menggunakan rolling-origin cross-validation (LightGBM dan Ridge) serta ekspor artefak joblib."
+    },
+    "function:ai-segoro401/training/train.py:make_lgbm": {
+      "name": "make_lgbm",
+      "type": "function",
+      "summary": "Membangun pipeline regressor LightGBM untuk prediksi rasio permintaan 3 hari."
+    },
+    "function:ai-segoro401/training/train.py:make_ridge": {
+      "name": "make_ridge",
+      "type": "function",
+      "summary": "Membangun pipeline regresi Ridge dengan StandardScaler sebagai model pembanding."
+    },
+    "function:ai-segoro401/training/train.py:load_dataset": {
+      "name": "load_dataset",
+      "type": "function",
+      "summary": "Memuat dataset agregasi harian CSV dan menyusun fitur serta target tanpa kebocoran data."
+    },
+    "function:ai-segoro401/training/train.py:mae": {
+      "name": "mae",
+      "type": "function",
+      "summary": "Menghitung metrik Mean Absolute Error (MAE) dari array galat."
+    },
+    "function:ai-segoro401/training/train.py:rmse": {
+      "name": "rmse",
+      "type": "function",
+      "summary": "Menghitung metrik Root Mean Squared Error (RMSE) dari array galat."
+    },
+    "function:ai-segoro401/training/train.py:metrics": {
+      "name": "metrics",
+      "type": "function",
+      "summary": "Mengembalikan kamus metrik evaluasi MAE dan RMSE antara nilai aktual dan prediksi."
+    },
+    "function:ai-segoro401/training/train.py:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Menjalankan alur penuh training: rolling-origin CV, evaluasi holdout, kalibrasi interval, dan ekspor artefak joblib."
+    },
+    "function:ai-segoro401/training/train.py:write_markdown_report": {
+      "name": "write_markdown_report",
+      "type": "function",
+      "summary": "Menulis laporan hasil evaluasi CV dan holdout model ke dalam berkas Markdown."
+    },
+    "file:backend-segoro401/database/seed_demo_history.js": {
+      "name": "seed_demo_history.js",
+      "type": "file",
+      "summary": "Skrip seeder yang mengisi 14 hari terakhir riwayat transaksi simulasi berawalan kode DEMO- dari file CSV AI ke tabel transactions dan transaction_details untuk demo Smart Stock Advisor."
+    },
+    "file:backend-segoro401/src/config/db.js": {
+      "name": "db.js",
+      "type": "file",
+      "summary": "Konfigurasi dan ekspor connection pool MySQL menggunakan mysql2/promise berdasarkan variabel lingkungan di .env."
+    },
+    "file:backend-segoro401/src/controllers/advisorController.js": {
+      "name": "advisorController.js",
+      "type": "file",
+      "summary": "Controller Smart Stock Advisor yang mengumpulkan data penjualan historis dari MySQL, memanggil layanan AI eksternal untuk prediksi dan rekomendasi stok, serta menyediakan fallback perhitungan baseline."
+    },
+    "function:backend-segoro401/src/controllers/advisorController.js:buildBaselinePayload": {
+      "name": "buildBaselinePayload",
+      "type": "function",
+      "summary": "Menghitung rekomendasi stok baseline secara lokal dari data produk dan penjualan MySQL ketika layanan AI eksternal gagal atau tidak tersedia."
+    },
+    "function:backend-segoro401/src/controllers/advisorController.js:aiFetch": {
+      "name": "aiFetch",
+      "type": "function",
+      "summary": "Helper HTTP fetch ke layanan AI FastAPI dengan batas waktu (AbortSignal.timeout) dan parsing respons JSON yang aman."
+    },
+    "function:backend-segoro401/src/controllers/advisorController.js:buildAiPayload": {
+      "name": "buildAiPayload",
+      "type": "function",
+      "summary": "Menyusun payload data penjualan 14 hari terakhir dan memetakan nama produk terhadap katalog menu dari layanan AI."
+    },
+    "function:backend-segoro401/src/controllers/advisorController.js:getRecommendations": {
+      "name": "getRecommendations",
+      "type": "function",
+      "summary": "Endpoint handler utama untuk mengambil rekomendasi stok dari layanan AI beserta fallback otomatis ke perhitungan baseline lokal."
+    },
+    "file:backend-segoro401/src/controllers/authController.js": {
+      "name": "authController.js",
+      "type": "file",
+      "summary": "Controller autentikasi yang menangani login berbasis username/password, login PIN pemilik, pengambilan profil pengguna aktif, dan pembaruan nama profil."
+    },
+    "function:backend-segoro401/src/controllers/authController.js:login": {
+      "name": "login",
+      "type": "function",
+      "summary": "Memvalidasi kredensial username dan password menggunakan bcrypt lalu menerbitkan token JWT bagi pengguna yang terverifikasi."
+    },
+    "function:backend-segoro401/src/controllers/authController.js:loginByPin": {
+      "name": "loginByPin",
+      "type": "function",
+      "summary": "Memverifikasi PIN pemilik terhadap OWNER_PIN di lingkungan server dan mengembalikan token JWT untuk akun pemilik."
+    },
+    "function:backend-segoro401/src/controllers/authController.js:getMe": {
+      "name": "getMe",
+      "type": "function",
+      "summary": "Mengambil data profil pengguna yang sedang login dari tabel users berdasarkan ID pada token JWT."
+    },
+    "function:backend-segoro401/src/controllers/authController.js:updateMe": {
+      "name": "updateMe",
+      "type": "function",
+      "summary": "Memvalidasi dan memperbarui nama tampilan pengguna yang sedang terautentikasi di database."
+    },
+    "file:backend-segoro401/src/controllers/productController.js": {
+      "name": "productController.js",
+      "type": "file",
+      "summary": "Controller manajemen produk dan menu yang menyediakan pengambilan daftar produk, pembuatan produk baru, serta fungsi penambahan stok internal."
+    },
+    "function:backend-segoro401/src/controllers/productController.js:addStock": {
+      "name": "addStock",
+      "type": "function",
+      "summary": "Menambahkan jumlah stok produk secara transaksional di database beserta pencatatan riwayat stok (tidak diekspor dari modul ini)."
+    },
+    "function:backend-segoro401/src/controllers/productController.js:getProducts": {
+      "name": "getProducts",
+      "type": "function",
+      "summary": "Mengambil daftar seluruh produk/menu beserta informasi kategori, harga, dan stok terkini dari MySQL."
+    },
+    "function:backend-segoro401/src/controllers/productController.js:createProduct": {
+      "name": "createProduct",
+      "type": "function",
+      "summary": "Memvalidasi input produk baru dan menyimpannya ke database beserta catatan stok awal."
+    },
+    "file:backend-segoro401/src/controllers/reportController.js": {
+      "name": "reportController.js",
+      "type": "file",
+      "summary": "Controller laporan keuangan yang menghitung ringkasan omzet penjualan dari tabel transaksi."
+    },
+    "function:backend-segoro401/src/controllers/reportController.js:getOmzetReport": {
+      "name": "getOmzetReport",
+      "type": "function",
+      "summary": "Menghitung dan mengembalikan laporan omzet serta statistik ringkasan penjualan berdasarkan filter periode dari database."
+    },
+    "file:backend-segoro401/src/controllers/stockController.js": {
+      "name": "stockController.js",
+      "type": "file",
+      "summary": "Controller pengelolaan stok yang menangani penambahan stok produk secara atomik beserta pencatatan log pergerakan stok."
+    },
+    "function:backend-segoro401/src/controllers/stockController.js:addStock": {
+      "name": "addStock",
+      "type": "function",
+      "summary": "Memvalidasi permintaan penambahan stok, memperbarui jumlah stok produk dalam transaksi MySQL, dan mencatat histori perubahan stok."
+    },
+    "file:backend-segoro401/src/controllers/transactionController.js": {
+      "name": "transactionController.js",
+      "type": "file",
+      "summary": "Controller utama transaksi kasir (POS) yang mengelola pembuatan transaksi, pengambilan riwayat, reset data transaksi, dan penghapusan transaksi beserta pemulihan stok."
+    },
+    "function:backend-segoro401/src/controllers/transactionController.js:createTransaction": {
+      "name": "createTransaction",
+      "type": "function",
+      "summary": "Memproses transaksi penjualan baru dalam transaksi database: memvalidasi item dan pembayaran, mengurangi stok produk, serta menyimpan detail transaksi."
+    },
+    "function:backend-segoro401/src/controllers/transactionController.js:getTransactions": {
+      "name": "getTransactions",
+      "type": "function",
+      "summary": "Mengambil daftar riwayat transaksi beserta rincian item yang dibeli dari database."
+    },
+    "function:backend-segoro401/src/controllers/transactionController.js:resetTransactions": {
+      "name": "resetTransactions",
+      "type": "function",
+      "summary": "Menghapus seluruh data transaksi dan detail transaksi untuk keperluan reset sistem dalam transaksi database."
+    },
+    "function:backend-segoro401/src/controllers/transactionController.js:deleteTransaction": {
+      "name": "deleteTransaction",
+      "type": "function",
+      "summary": "Menghapus satu transaksi berdasarkan ID dan mengembalikan stok produk terkait secara atomik."
+    },
+    "file:backend-segoro401/src/middleware/authMiddleware.js": {
+      "name": "authMiddleware.js",
+      "type": "file",
+      "summary": "Middleware Express untuk verifikasi token JWT pada header Authorization dan otorisasi akses berbasis peran (role) pengguna."
+    },
+    "function:backend-segoro401/src/middleware/authMiddleware.js:authenticateToken": {
+      "name": "authenticateToken",
+      "type": "function",
+      "summary": "Memeriksa dan memverifikasi Bearer JWT pada request masuk serta menyematkan payload pengguna ke req.user."
+    },
+    "function:backend-segoro401/src/middleware/authMiddleware.js:authorizeRole": {
+      "name": "authorizeRole",
+      "type": "function",
+      "summary": "Factory middleware yang membatasi akses route hanya untuk peran pengguna yang diizinkan (misalnya pemilik atau kasir)."
+    },
+    "file:backend-segoro401/src/routes/advisorRoutes.js": {
+      "name": "advisorRoutes.js",
+      "type": "file",
+      "summary": "Definisi route Express untuk endpoint Smart Stock Advisor yang dilindungi middleware autentikasi JWT."
+    },
+    "file:backend-segoro401/src/routes/authRoutes.js": {
+      "name": "authRoutes.js",
+      "type": "file",
+      "summary": "Definisi route Express untuk autentikasi (/login, /login-pin) dan manajemen profil pengguna (/me)."
+    },
+    "file:backend-segoro401/src/routes/productRoutes.js": {
+      "name": "productRoutes.js",
+      "type": "file",
+      "summary": "Definisi route Express untuk daftar produk (terautentikasi) dan pembuatan produk baru (khusus peran pemilik)."
+    },
+    "file:backend-segoro401/src/routes/reportRoutes.js": {
+      "name": "reportRoutes.js",
+      "type": "file",
+      "summary": "Definisi route Express untuk endpoint laporan omzet yang dilindungi middleware autentikasi."
+    },
+    "file:backend-segoro401/src/routes/stockRoutes.js": {
+      "name": "stockRoutes.js",
+      "type": "file",
+      "summary": "Definisi route Express untuk endpoint penambahan stok produk yang dilindungi middleware autentikasi."
+    },
+    "file:backend-segoro401/src/routes/transactionRoutes.js": {
+      "name": "transactionRoutes.js",
+      "type": "file",
+      "summary": "Definisi route Express untuk operasi CRUD transaksi penjualan (ambil, buat, reset, hapus) dengan proteksi autentikasi."
+    },
+    "file:backend-segoro401/src/seedUsers.js": {
+      "name": "seedUsers.js",
+      "type": "file",
+      "summary": "Skrip CLI inisialisasi akun pengguna awal (pemilik dan kasir) dengan hashing password bcrypt berdasarkan kredensial di .env."
+    },
+    "function:backend-segoro401/src/seedUsers.js:createUsers": {
+      "name": "createUsers",
+      "type": "function",
+      "summary": "Memeriksa keberadaan akun pemilik dan kasir di tabel users, melakukan hash password dengan bcrypt, lalu menyisipkan akun yang belum ada."
+    },
+    "file:backend-segoro401/src/server.js": {
+      "name": "server.js",
+      "type": "file",
+      "summary": "Entry point utama backend Express yang mengonfigurasi CORS, parser JSON, seluruh route API, serta endpoint health check server dan database."
+    },
+    "service:ai-segoro401/.dockerignore": {
+      "name": ".dockerignore",
+      "type": "service",
+      "summary": "Menentukan daftar file dan direktori yang dikecualikan dari konteks build Docker untuk layanan AI Segoro401, termasuk virtual environment, cache Python, pengujian, pelatihan, dokumentasi, dan dataset agregasi."
+    },
+    "service:ai-segoro401/Dockerfile": {
+      "name": "Dockerfile",
+      "type": "service",
+      "summary": "Konfigurasi build image Docker berbasis python:3.12-slim untuk layanan AI Segoro401 yang menginstal runtime OpenMP untuk LightGBM, dependensi Python, kode FastAPI, model ML, dan data menu master, lalu menjalankan uvicorn pada port 7860."
+    },
+    "service:ai-segoro401/Dockerfile:python": {
+      "name": "python",
+      "type": "service",
+      "summary": "Tahap layanan container utama berbasis image python:3.12-slim yang mengekspos port 7860 dan menjalankan server ASGI uvicorn untuk aplikasi FastAPI ai-segoro401."
+    },
+    "config:.oxlintrc.json": {
+      "name": ".oxlintrc.json",
+      "type": "config",
+      "summary": "Konfigurasi linter Oxlint yang mengaktifkan plugin react dan oxc serta aturan react/rules-of-hooks dan react/only-export-components."
+    },
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Dokumentasi template React + Vite yang menjelaskan setup HMR, opsi plugin React (Oxc/SWC), React Compiler, dan perluasan konfigurasi Oxlint."
+    },
+    "file:index.html": {
+      "name": "index.html",
+      "type": "file",
+      "summary": "Dokumen HTML utama untuk aplikasi Kasir Pintar — Warung Kopi Segoro 401 yang memuat font Inter, elemen root, dan skrip modul /src/main.jsx."
+    },
+    "config:package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Manifes paket proyek frontend-segoro yang mendefinisikan skrip Vite/Oxlint serta dependensi React 19, React Router, Axios, dan Recharts."
+    },
+    "config:ai-segoro401/.env.example": {
+      "name": ".env.example",
+      "type": "config",
+      "summary": "Templat konfigurasi variabel lingkungan untuk layanan AI FastAPI, mencakup kunci API layanan, penyedia serta model Gemini, batas waktu LLM, cache TTL, circuit breaker, dan origin CORS."
+    },
+    "document:ai-segoro401/README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Dokumentasi teknis utama modul Layanan AI Warkop Segoro 401 yang menjelaskan arsitektur FastAPI, pipeline rekayasa fitur dan evaluasi model LightGBM, aturan Smart Stock Advisor, validasi insight generatif, serta panduan menjalankan dan menguji layanan."
+    },
+    "config:ai-segoro401/render.yaml": {
+      "name": "render.yaml",
+      "type": "config",
+      "summary": "Konfigurasi Render Blueprint untuk men-deploy layanan web AI Warkop Segoro 401 menggunakan runtime Docker pada instance gratis dengan health check /health dan variabel lingkungan Gemini."
+    },
+    "config:ai-segoro401/requirements-dev.txt": {
+      "name": "requirements-dev.txt",
+      "type": "config",
+      "summary": "Daftar dependensi pengembangan dan pengujian Python untuk layanan AI yang mewarisi requirements.txt serta menambahkan pytest 8.4.1."
+    },
+    "config:ai-segoro401/requirements.txt": {
+      "name": "requirements.txt",
+      "type": "config",
+      "summary": "Daftar dependensi runtime Python yang dipin untuk layanan AI, meliputi FastAPI, Uvicorn, Pydantic, httpx, NumPy, Pandas, scikit-learn, LightGBM, dan joblib."
+    },
+    "document:ai-segoro401/docs/API_CONTRACT.md": {
+      "name": "API_CONTRACT.md",
+      "type": "document",
+      "summary": "Dokumen kontrak API antara modul AI Engine (AE) dan Full-Stack (FS) untuk layanan AI Warkop Segoro 401, mencakup prinsip integrasi, autentikasi, skema endpoint (/recommend, /predict, /insight), format error seragam, dan pemetaan skenario edge case."
+    },
+    "document:ai-segoro401/docs/DEPLOY.md": {
+      "name": "DEPLOY.md",
+      "type": "document",
+      "summary": "Panduan deployment layanan AI menggunakan Docker di Render atau demo lokal sementara, lengkap dengan daftar variabel lingkungan dan catatan operasional."
+    },
+    "document:ai-segoro401/docs/PANDUAN_FS.md": {
+      "name": "PANDUAN_FS.md",
+      "type": "document",
+      "summary": "Panduan praktis bagi tim Full-Stack untuk men-deploy dan mengintegrasikan layanan AI dari backend, termasuk contoh pemanggilan endpoint /recommend dan /insight, penanganan error, serta troubleshooting masalah umum."
+    },
+    "document:ai-segoro401/docs/laporan_pengujian.md": {
+      "name": "laporan_pengujian.md",
+      "type": "document",
+      "summary": "Laporan hasil pengujian modul AI yang merangkum pemetaan rencana pengujian, evaluasi kualitas model dan keamanan, cakupan yang belum diuji, serta hasil uji live Gemini menggunakan demo_client.py."
+    },
+    "document:ai-segoro401/docs/model_report.md": {
+      "name": "model_report.md",
+      "type": "document",
+      "summary": "Laporan evaluasi performa model machine learning yang dihasilkan secara otomatis oleh skrip training/train.py."
+    },
+    "config:ai-segoro401/reference_ds/ae_edge_cases.json": {
+      "name": "ae_edge_cases.json",
+      "type": "config",
+      "summary": "Mendefinisikan kumpulan skenario edge-case dan penanganan galat untuk pengujian logika restok serta validasi payload API pada layanan AI Engine (AE)."
+    },
+    "config:ai-segoro401/reference_ds/data_contract_summary.json": {
+      "name": "data_contract_summary.json",
+      "type": "config",
+      "summary": "Menetapkan kontrak data referensi Warkop Segoro 401 termasuk kebijakan pemisahan data kronologis 80/20, spesifikasi fitur AI Engine, contoh skema transaksi, dan spesifikasi endpoint stok langsung."
+    },
+    "config:ai-segoro401/reference_ds/mock_ae_response.json": {
+      "name": "mock_ae_response.json",
+      "type": "config",
+      "summary": "Menyediakan contoh respons JSON tiruan (mock) dari model baseline moving average 7 hari yang berisi ringkasan status stok dan rekomendasi restok 3 hari untuk 30 menu sebelum integrasi FastAPI AE."
+    },
+    "config:ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json": {
+      "name": "ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "type": "config",
+      "summary": "Menyimpan ringkasan metrik KPI utama, kategori teratas, 5 menu dengan omzet tertinggi, pola waktu, dan stabilitas permintaan dari data simulasi periode Januari hingga Juni 2023 untuk kebutuhan visualisasi."
+    },
+    "config:ai-segoro401/tests/fixtures/ae_edge_cases.json": {
+      "name": "ae_edge_cases.json",
+      "type": "config",
+      "summary": "Data fixture pengujian berisi kumpulan skenario edge-case logika restock dan payload API tidak valid untuk validasi penanganan error pada layanan AI Engine."
+    },
+    "config:ai-segoro401/tests/fixtures/mock_ae_response.json": {
+      "name": "mock_ae_response.json",
+      "type": "config",
+      "summary": "Respons mock JSON pra-integrasi yang mensimulasikan output endpoint rekomendasi restock FastAPI AI Engine menggunakan baseline Moving Average 7 hari untuk 30 menu."
+    },
+    "config:ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json": {
+      "name": "ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "type": "config",
+      "summary": "Data fixture ringkasan insight dan KPI utama simulasi Warung Kopi Segoro 401 selama 181 hari, mencakup kategori teratas, top 5 menu omzet, pola waktu, dan stabilitas permintaan."
+    },
+    "config:.ua/config.json": {
+      "name": "config.json",
+      "type": "config",
+      "summary": "Konfigurasi bahasa output untuk alat analisis kode Understand-Anything yang menetapkan bahasa Indonesia (id)."
+    },
+    "document:LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx": {
+      "name": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "type": "document",
+      "summary": "Dokumen logbook kegiatan program ASAH 2026 milik Kiel Alfarez Limbong dalam format Microsoft Word."
+    },
+    "file:ai-segoro401/app/insight/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "File penanda paket Python kosong untuk modul insight pada layanan AI Segoro 401."
+    },
+    "table:ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv": {
+      "name": "simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "type": "table",
+      "summary": "Dataset simulasi agregasi penjualan harian per menu (5.430 baris) lengkap dengan fitur lag, rolling mean, dan target permintaan 3 hari ke depan untuk pelatihan serta evaluasi model."
+    },
+    "table:ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv": {
+      "name": "simulasi_master_menu_warkop_segoro401.csv",
+      "type": "table",
+      "summary": "Tabel data master menu simulasi Warung Kopi Segoro 401 berisi daftar menu, kategori, harga satuan, rata-rata penjualan harian, safety stock, dan stok awal."
+    },
+    "file:ai-segoro401/models/demand_model.joblib": {
+      "name": "demand_model.joblib",
+      "type": "file",
+      "summary": "Artefak model machine learning terlatih yang diserialisasi dalam format joblib untuk memprediksi permintaan menu 3 hari ke depan."
+    },
+    "config:ai-segoro401/models/metrics.json": {
+      "name": "metrics.json",
+      "type": "config",
+      "summary": "Metadata hasil evaluasi dan seleksi model prediksi permintaan (v1.0.0), mencakup metrik cross-validation, perbandingan baseline, kalibrasi interval, dan feature importance."
+    },
+    "file:ai-segoro401/reference_ds/fallback_insight_ds_original.py": {
+      "name": "fallback_insight_ds_original.py",
+      "type": "file",
+      "summary": "Skrip referensi Data Science untuk menghasilkan narasi business insight deterministik sebagai fallback ketika API GenAI gagal atau timeout."
+    },
+    "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:format_rupiah": {
+      "name": "format_rupiah",
+      "type": "function",
+      "summary": "Memformat nilai numerik nominal menjadi string mata uang Rupiah dengan pemisah ribuan titik."
+    },
+    "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:generate_fallback_insight": {
+      "name": "generate_fallback_insight",
+      "type": "function",
+      "summary": "Menyusun teks ringkasan kinerja historis, status risiko stok 3 hari ke depan, dan daftar prioritas restok teratas secara deterministik dari ringkasan KPI serta payload rekomendasi."
+    },
+    "file:ai-segoro401/scripts/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "File penanda paket Python kosong untuk direktori skrip utilitas layanan AI Segoro 401."
+    },
+    "file:ai-segoro401/scripts/demo_client.py": {
+      "name": "demo_client.py",
+      "type": "file",
+      "summary": "Klien CLI demonstrasi untuk menguji alur end-to-end layanan AI Segoro 401 (/health, /api/v1/recommend, dan /api/v1/insight) menggunakan data simulasi CSV."
+    },
+    "function:ai-segoro401/scripts/demo_client.py:build_payload": {
+      "name": "build_payload",
+      "type": "function",
+      "summary": "Membaca data agregasi harian simulasi dan mock stok saat ini untuk menyusun payload permintaan ke endpoint rekomendasi restok."
+    },
+    "function:ai-segoro401/scripts/demo_client.py:main": {
+      "name": "main",
+      "type": "function",
+      "summary": "Titik masuk CLI yang mem-parsing argumen, memanggil endpoint health, recommend, dan insight melalui HTTP, lalu mencetak hasilnya ke konsol."
+    },
+    "file:ai-segoro401/tests/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "File penanda paket Python kosong untuk direktori pengujian layanan AI Segoro 401."
+    },
+    "file:ai-segoro401/training/__init__.py": {
+      "name": "__init__.py",
+      "type": "file",
+      "summary": "File penanda paket Python kosong untuk direktori pelatihan model machine learning layanan AI Segoro 401."
+    },
+    "config:backend-segoro401/.env.example": {
+      "name": ".env.example",
+      "type": "config",
+      "summary": "Templat variabel lingkungan untuk backend Express Segoro 401 yang mencakup konfigurasi port, CORS, database MySQL, JWT, kredensial awal, serta koneksi layanan AI."
+    },
+    "table:backend-segoro401/database/schema.sql": {
+      "name": "schema.sql",
+      "type": "table",
+      "summary": "Skema database MySQL untuk aplikasi kasir dan inventaris Warung Kopi Segoro 401 yang mendefinisikan 6 tabel inti beserta relasi foreign key."
+    },
+    "table:backend-segoro401/database/schema.sql:users": {
+      "name": "users",
+      "type": "table",
+      "summary": "Tabel pengguna sistem kasir (owner dan kasir) yang menyimpan nama, username, password ter-hash, role, dan waktu pembuatan."
+    },
+    "table:backend-segoro401/database/schema.sql:categories": {
+      "name": "categories",
+      "type": "table",
+      "summary": "Tabel kategori produk menu untuk pengelompokan item pada aplikasi kasir dan inventaris."
+    },
+    "table:backend-segoro401/database/schema.sql:products": {
+      "name": "products",
+      "type": "table",
+      "summary": "Tabel master produk yang menyimpan relasi kategori, nama, harga, stok saat ini, batas stok aman, dan satuan."
+    },
+    "table:backend-segoro401/database/schema.sql:transactions": {
+      "name": "transactions",
+      "type": "table",
+      "summary": "Tabel header transaksi penjualan kasir yang mencatat kode transaksi, kasir, total, pembayaran, kembalian, dan metode pembayaran."
+    },
+    "table:backend-segoro401/database/schema.sql:transaction_details": {
+      "name": "transaction_details",
+      "type": "table",
+      "summary": "Tabel detail item per transaksi yang menyimpan referensi transaksi, produk, jumlah beli, harga satuan, dan subtotal."
+    },
+    "table:backend-segoro401/database/schema.sql:stock_movements": {
+      "name": "stock_movements",
+      "type": "table",
+      "summary": "Tabel riwayat pergerakan stok (masuk/keluar) yang mencatat produk, pengguna, transaksi terkait, tipe, jumlah, dan keterangan."
+    },
+    "config:backend-segoro401/package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Manifes paket Node.js untuk backend aplikasi kasir Warung Kopi Segoro 401 yang mendefinisikan skrip start/dev serta dependensi Express, MySQL2, JWT, dan bcryptjs."
+    },
+    "file:src/index.css": {
+      "name": "index.css",
+      "type": "file",
+      "summary": "Stylesheet global aplikasi frontend React yang mendefinisikan palet warna desain Warung Segoro 401, token halaman Kasir (POS), tipografi, serta gaya komponen UI."
+    },
+    "file:vite.config.js": {
+      "name": "vite.config.js",
+      "type": "file",
+      "summary": "Konfigurasi bundler Vite minimal untuk proyek frontend React yang mengaktifkan plugin @vitejs/plugin-react."
+    }
+  },
+  "totalNodes": 273,
+  "totalEdges": 614
+}

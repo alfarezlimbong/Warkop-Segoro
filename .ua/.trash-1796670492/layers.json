@@ -1,0 +1,180 @@
+[
+  {
+    "id": "layer:ui",
+    "name": "Antarmuka Frontend (UI & Halaman)",
+    "description": "Halaman aplikasi React, komponen UI yang dapat digunakan ulang, tata letak, dan perutean terproteksi untuk sistem kasir dan manajemen Warkop Segoro.",
+    "nodeIds": [
+      "file:index.html",
+      "file:src/main.jsx",
+      "file:src/App.jsx",
+      "file:src/index.css",
+      "file:src/routes/ProtectedRoute.jsx",
+      "file:src/pages/Dashboard.jsx",
+      "file:src/pages/Login.jsx",
+      "file:src/pages/Omzet.jsx",
+      "file:src/pages/POS.jsx",
+      "file:src/pages/Riwayat.jsx",
+      "file:src/pages/StockAdvisor.jsx",
+      "file:src/pages/Stok.jsx",
+      "file:src/components/BottomNav.jsx",
+      "file:src/components/MenuIllustration.jsx",
+      "file:src/components/OmzetChart.jsx",
+      "file:src/components/SimulasiBadge.jsx",
+      "file:src/components/Skeleton.jsx",
+      "file:src/components/Toast.jsx",
+      "file:src/components/layout.jsx",
+      "file:src/components/toastContext.js"
+    ]
+  },
+  {
+    "id": "layer:frontend-services",
+    "name": "Layanan & Utilitas Frontend",
+    "description": "Klien HTTP untuk komunikasi dengan backend API, autentikasi sisi klien, data simulasi, konfigurasi endpoint, dan fungsi utilitas pemformatan.",
+    "nodeIds": [
+      "file:src/config.js",
+      "file:src/data/mockData.js",
+      "file:src/utils/format.js",
+      "file:src/services/advisor.js",
+      "file:src/services/api.js",
+      "file:src/services/auth.js",
+      "file:src/services/helpers.js",
+      "file:src/services/stok.js",
+      "file:src/services/transaksi.js"
+    ]
+  },
+  {
+    "id": "layer:backend-api",
+    "name": "Backend REST API & Kontroler",
+    "description": "Server Node.js/Express yang menangani routing REST API, autentikasi JWT melalui middleware, kontroler bisnis, dan koneksi ke basis data.",
+    "nodeIds": [
+      "file:backend-segoro401/src/server.js",
+      "file:backend-segoro401/src/seedUsers.js",
+      "file:backend-segoro401/src/config/db.js",
+      "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "file:backend-segoro401/src/routes/advisorRoutes.js",
+      "file:backend-segoro401/src/routes/authRoutes.js",
+      "file:backend-segoro401/src/routes/productRoutes.js",
+      "file:backend-segoro401/src/routes/reportRoutes.js",
+      "file:backend-segoro401/src/routes/stockRoutes.js",
+      "file:backend-segoro401/src/routes/transactionRoutes.js",
+      "file:backend-segoro401/src/controllers/advisorController.js",
+      "file:backend-segoro401/src/controllers/authController.js",
+      "file:backend-segoro401/src/controllers/productController.js",
+      "file:backend-segoro401/src/controllers/reportController.js",
+      "file:backend-segoro401/src/controllers/stockController.js",
+      "file:backend-segoro401/src/controllers/transactionController.js"
+    ]
+  },
+  {
+    "id": "layer:ai-service",
+    "name": "Layanan AI & Machine Learning",
+    "description": "Layanan FastAPI berbasis Python untuk peramalan permintaan stok, rekomendasi penasihat stok, generasi insight berbasis LLM/fallback, serta pelatihan model.",
+    "nodeIds": [
+      "file:ai-segoro401/app/__init__.py",
+      "file:ai-segoro401/app/main.py",
+      "file:ai-segoro401/app/advisor.py",
+      "file:ai-segoro401/app/catalog.py",
+      "file:ai-segoro401/app/config.py",
+      "file:ai-segoro401/app/errors.py",
+      "file:ai-segoro401/app/features.py",
+      "file:ai-segoro401/app/forecaster.py",
+      "file:ai-segoro401/app/schemas.py",
+      "file:ai-segoro401/app/security.py",
+      "file:ai-segoro401/app/text.py",
+      "file:ai-segoro401/app/insight/__init__.py",
+      "file:ai-segoro401/app/insight/facts.py",
+      "file:ai-segoro401/app/insight/fallback.py",
+      "file:ai-segoro401/app/insight/llm.py",
+      "file:ai-segoro401/app/insight/prompt.py",
+      "file:ai-segoro401/app/insight/render.py",
+      "file:ai-segoro401/app/insight/service.py",
+      "file:ai-segoro401/app/insight/validator.py",
+      "file:ai-segoro401/training/__init__.py",
+      "file:ai-segoro401/training/train.py",
+      "file:ai-segoro401/models/demand_model.joblib",
+      "file:ai-segoro401/scripts/__init__.py",
+      "file:ai-segoro401/scripts/demo_client.py",
+      "file:ai-segoro401/reference_ds/fallback_insight_ds_original.py"
+    ]
+  },
+  {
+    "id": "layer:data",
+    "name": "Basis Data & Skema",
+    "description": "Definisi skema tabel SQL untuk transaksi dan inventaris backend, skrip pengisian data demo, serta dataset simulasi CSV untuk layanan AI.",
+    "nodeIds": [
+      "table:backend-segoro401/database/schema.sql",
+      "table:backend-segoro401/database/schema.sql:users",
+      "table:backend-segoro401/database/schema.sql:categories",
+      "table:backend-segoro401/database/schema.sql:products",
+      "table:backend-segoro401/database/schema.sql:transactions",
+      "table:backend-segoro401/database/schema.sql:transaction_details",
+      "table:backend-segoro401/database/schema.sql:stock_movements",
+      "file:backend-segoro401/database/seed_demo_history.js",
+      "table:ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "table:ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv"
+    ]
+  },
+  {
+    "id": "layer:test",
+    "name": "Pengujian & Fixture",
+    "description": "Rangkaian pengujian unit dan integrasi pytest untuk API, peramal permintaan, penasihat stok, dan modul insight beserta data fixture JSON.",
+    "nodeIds": [
+      "file:ai-segoro401/tests/__init__.py",
+      "file:ai-segoro401/tests/conftest.py",
+      "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "file:ai-segoro401/tests/test_api.py",
+      "file:ai-segoro401/tests/test_forecaster.py",
+      "file:ai-segoro401/tests/test_insight.py",
+      "config:ai-segoro401/tests/fixtures/ae_edge_cases.json",
+      "config:ai-segoro401/tests/fixtures/mock_ae_response.json",
+      "config:ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json"
+    ]
+  },
+  {
+    "id": "layer:infrastructure",
+    "name": "Infrastruktur & Deployment",
+    "description": "Definisi kontainer Docker dan konfigurasi layanan cloud Render untuk membangun serta men-deploy layanan AI FastAPI.",
+    "nodeIds": [
+      "service:ai-segoro401/.dockerignore",
+      "service:ai-segoro401/Dockerfile",
+      "service:ai-segoro401/Dockerfile:python",
+      "config:ai-segoro401/render.yaml"
+    ]
+  },
+  {
+    "id": "layer:config",
+    "name": "Konfigurasi Proyek",
+    "description": "Berkas konfigurasi build Vite, manifes dependensi npm dan pip, linter, variabel lingkungan, metrik model, serta kontrak data referensi.",
+    "nodeIds": [
+      "config:.oxlintrc.json",
+      "config:package.json",
+      "file:vite.config.js",
+      "config:.ua/config.json",
+      "config:backend-segoro401/.env.example",
+      "config:backend-segoro401/package.json",
+      "config:ai-segoro401/.env.example",
+      "config:ai-segoro401/requirements.txt",
+      "config:ai-segoro401/requirements-dev.txt",
+      "config:ai-segoro401/models/metrics.json",
+      "config:ai-segoro401/reference_ds/ae_edge_cases.json",
+      "config:ai-segoro401/reference_ds/data_contract_summary.json",
+      "config:ai-segoro401/reference_ds/mock_ae_response.json",
+      "config:ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Dokumentasi",
+    "description": "Dokumentasi proyek, kontrak API, panduan integrasi full-stack, laporan pengujian, laporan model ML, panduan deployment, dan logbook.",
+    "nodeIds": [
+      "document:README.md",
+      "document:LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "document:ai-segoro401/README.md",
+      "document:ai-segoro401/docs/API_CONTRACT.md",
+      "document:ai-segoro401/docs/DEPLOY.md",
+      "document:ai-segoro401/docs/PANDUAN_FS.md",
+      "document:ai-segoro401/docs/laporan_pengujian.md",
+      "document:ai-segoro401/docs/model_report.md"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 0,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "Graf hasil penggabungan bersih: 273 node dan 614 edge seluruhnya valid tanpa ID yang hilang, tanpa tipe atau kompleksitas yang tidak dikenal, dan tanpa dangling edge.",
+    "Verifikasi importMap (108 entri) menunjukkan 0 edge 'imports' yang terlewat di antara node file yang ada.",
+    "Seluruh nilai tipe node (function, file, class, config, table, document, service) dan kompleksitas (simple, moderate, complex) sudah sesuai standar."
+  ]
+}

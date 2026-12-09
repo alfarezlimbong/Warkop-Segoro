@@ -1,0 +1,1632 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-07T19:07:49.118Z",
+  "files": {
+    "README.md": {
+      "overview": "Berkas dokumentasi bawaan template React + Vite untuk repositori `frontend-segoro`. Berkas ini menjelaskan plugin Vite yang tersedia untuk React serta catatan mengenai React Compiler dan konfigurasi linter Oxlint. Dalam konteks tur langkah pertama, berkas ini menjadi titik awal pengenalan perkakas build frontend.",
+      "sections": [
+        {
+          "title": "Gambaran template React + Vite",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Bagian ini memperkenalkan setup minimal untuk menjalankan React dengan Hot Module Replacement (HMR) di Vite serta aturan dasar Oxlint. Disebutkan dua opsi plugin resmi, yaitu `@vitejs/plugin-react` yang memakai Oxc dan `@vitejs/plugin-react-swc` yang memakai SWC untuk transformasi kode.",
+          "tourOrder": 1
+        },
+        {
+          "title": "React Compiler dan perluasan Oxlint",
+          "lineRange": [
+            10,
+            16
+          ],
+          "explanation": "Menjelaskan bahwa React Compiler tidak diaktifkan secara default karena dampaknya terhadap performa pengembangan dan build. Bagian akhir menyarankan penggunaan TypeScript beserta aturan lint type-aware pada Oxlint apabila proyek dikembangkan lebih lanjut ke skala produksi.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "ai-segoro401/README.md": {
+      "overview": "Dokumentasi teknis utama untuk modul AI Engineer (`ai-segoro401`) pada aplikasi kasir pintar Warung Kopi Segoro 401. Berkas ini merangkum arsitektur layanan FastAPI, pipeline rekayasa fitur, hasil evaluasi model LightGBM, aturan Smart Stock Advisor, serta mekanisme Generative AI Business Insight dengan fallback deterministik. Merupakan referensi inti pada langkah pertama tur untuk memahami peran layanan AI di balik sistem.",
+      "sections": [
+        {
+          "title": "Pengguna sasaran dan arsitektur singkat",
+          "lineRange": [
+            1,
+            22
+          ],
+          "explanation": "Menjelaskan bahwa modul AI ditujukan bagi pemilik UMKM untuk keputusan belanja stok, sedangkan kasir tidak berinteraksi langsung dengannya. Diagram arsitektur memperlihatkan alur dari Frontend FS ke Backend FS lalu ke layanan FastAPI menggunakan header `X-API-Key` agar rahasia API tetap aman di server.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Sumber data simulasi dan pipeline",
+          "lineRange": [
+            24,
+            40
+          ],
+          "explanation": "Merinci dataset simulasi berbasis Kaggle *Coffee Shop Sales* yang dipetakan ke 30 menu dan dibagi secara kronologis 80:20. Pipeline di `app/features.py` digunakan bersama antara tahap pelatihan dan inferensi untuk mencegah train/serve skew, memanfaatkan fitur sadar-toko serta target relatif terhadap level 14 hari guna mengatasi drift penjualan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Hasil evaluasi dan tiga tingkat model",
+          "lineRange": [
+            41,
+            61
+          ],
+          "explanation": "Membandingkan metrik CV MAE, Test MAE, dan Test RMSE dari berbagai baseline hingga model terpilih `LightGBM` dengan target relatif dan fitur menu+toko (CV MAE 7,83 dan Test MAE 9,13). Dijelaskan pula strategi tiga tingkat model berdasarkan kelengkapan riwayat (semua menu ≥14 hari, satu menu ≥14 hari, atau 7–13 hari) serta interval prediksi 80%.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Smart Stock Advisor dan Generative Insight",
+          "lineRange": [
+            62,
+            71
+          ],
+          "explanation": "Menjabarkan rumus deterministik restok `max(0, ceil(predicted_3d_qty) + safety_stock − current_stock)` serta penentuan status `KRITIS`, `WASPADA`, atau `AMAN`. Pada fitur insight generatif, LLM Gemini hanya menerima fakta JSON hasil hitung dan seluruh angka keluarannya diperiksa oleh validator sebelum disajikan atau dialihkan ke fallback.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Panduan eksekusi, pengujian, dan keterbatasan",
+          "lineRange": [
+            72,
+            95
+          ],
+          "explanation": "Berisi perintah langkah demi langkah untuk menyiapkan virtual environment Python 3.12, melatih ulang model, menjalankan `pytest`, dan menjalankan server `uvicorn` atau container Docker. Bagian penutup mencatat keterbatasan penting seperti penggunaan data simulasi, efek drift pada `safety_stock`, dan potensi *cold start* pada hosting gratis.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "ai-segoro401/docs/API_CONTRACT.md": {
+      "overview": "Dokumen kontrak API resmi antara tim AI Engineer (AE) dan Full-Stack (FS) untuk layanan AI Warkop Segoro 401. Berkas ini menetapkan aturan integrasi, skema autentikasi `X-API-Key`, struktur payload serta respons endpoint `/recommend`, `/predict`, dan `/insight`, hingga format error seragam. Berperan penting pada langkah pertama tur sebagai jembatan komunikasi antara backend Express dan layanan FastAPI.",
+      "sections": [
+        {
+          "title": "Prinsip integrasi dan autentikasi",
+          "lineRange": [
+            1,
+            16
+          ],
+          "explanation": "Menegaskan bahwa hanya Backend FS yang boleh memanggil layanan AI dengan membawa header `X-API-Key`, bukan browser secara langsung. Backend FS wajib mengirimkan riwayat penjualan harian berurutan untuk minimal 14 hari (mengisi hari kosong dengan `0`) dan menyertakan `current_stock` agar perhitungan restok tidak menghasilkan `DATA_TIDAK_LENGKAP`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Daftar endpoint layanan AI",
+          "lineRange": [
+            17,
+            27
+          ],
+          "explanation": "Menyajikan tabel ringkas enam endpoint utama yang tersedia pada layanan FastAPI. Terdapat tiga endpoint GET informasional (`/health`, `/api/v1/model-info`, `/api/v1/catalog`) dan tiga endpoint POST komputasi (`/api/v1/predict`, `/api/v1/recommend`, `/api/v1/insight`).",
+          "tourOrder": 1
+        },
+        {
+          "title": "Kontrak endpoint /recommend dan catatan UI",
+          "lineRange": [
+            28,
+            72
+          ],
+          "explanation": "Memberikan contoh payload request dan respons lengkap untuk `POST /api/v1/recommend`, termasuk rumus `recommended_restock` dan aturan status risiko `KRITIS`, `WASPADA`, dan `AMAN`. Catatan UI menekankan agar `prediction_interval` ditampilkan sebagai kisaran, `recommended_restock: null` tidak dianggap `0`, serta item berriwayat <7 hari masuk ke `skipped_items`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Kontrak /predict, /insight, dan saran timeout",
+          "lineRange": [
+            73,
+            88
+          ],
+          "explanation": "Menjelaskan penggunaan `/predict` untuk estimasi satu menu serta `/insight` yang menerima salinan utuh respons `/recommend` untuk menghasilkan narasi AI dengan caching TTL 10 menit dan fallback deterministik tetap berstatus HTTP 200. Disarankan agar FS memasang timeout ≥15 detik untuk `/insight` dan melakukan `GET /health` saat startup untuk mengantisipasi *cold start*.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Format error seragam dan pemetaan uji",
+          "lineRange": [
+            89,
+            107
+          ],
+          "explanation": "Mendefinisikan struktur JSON error yang konsisten dengan kode seperti `unauthorized` (401), `validation_error` (422), `unknown_menu_id` (422), `insufficient_history` (422), dan `invalid_insight_input` (422). Bagian akhir memetakan skenario edge case DS (`RST-01..04` dan `ERR-01..04`) ke berkas pengujian `pytest` terkait.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "package.json": {
+      "overview": "Manifest proyek Node.js untuk aplikasi frontend `frontend-segoro` yang dibangun menggunakan React 19 dan Vite 8. Berkas ini mendefinisikan skrip pengembangan, build produksi, linting, serta daftar pustaka inti seperti `axios`, `react-router-dom`, dan `recharts`. Pada langkah pertama tur, berkas ini memberikan gambaran cepat stack teknologi di sisi klien.",
+      "sections": [
+        {
+          "title": "Metadata proyek dan skrip Vite",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Menetapkan nama paket `frontend-segoro`, menandainya sebagai paket privat dengan `\"type\": \"module\"` (ES Modules), dan mendaftarkan empat skrip utama. Skrip `dev` dan `preview` menjalankan server Vite, `build` mengemas aset produksi, sedangkan `lint` menjalankan `oxlint`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Dependensi runtime dan pengembangan",
+          "lineRange": [
+            12,
+            26
+          ],
+          "explanation": "Daftar `dependencies` mencakup `react` dan `react-dom` versi 19, `react-router-dom` v7 untuk perutean SPA, `axios` untuk komunikasi HTTP ke backend, dan `recharts` untuk visualisasi grafik omzet serta penjualan. Bagian `devDependencies` berisi tipe React, `@vitejs/plugin-react`, `oxlint`, dan `vite`.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "src/main.jsx": {
+      "overview": "Titik masuk (entry point) utama aplikasi frontend React yang dimuat oleh Vite. Berkas ini mengimpor stylesheet global dan me-render komponen root `App` ke elemen DOM `#root`. Berkaitan langsung dengan langkah kedua tur mengenai bagaimana antarmuka pengguna dimulai di sisi klien.",
+      "sections": [
+        {
+          "title": "Impor modul inti dan stylesheet",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "Mengimpor `StrictMode` dari `react` dan `createRoot` dari `react-dom/client` untuk API rendering React modern. Berkas `index.css` dimuat lebih awal agar gaya dasar tersedia sebelum komponen `App` dirender.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Inisialisasi root DOM dan StrictMode",
+          "lineRange": [
+            6,
+            10
+          ],
+          "explanation": "Memanggil `createRoot` pada elemen ber-ID `root` dan merender `<App />` di dalam `<StrictMode>`. Pembungkusan `StrictMode` membantu mendeteksi potensi bug atau efek samping yang tidak aman selama mode pengembangan.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "src/App.jsx": {
+      "overview": "Komponen root aplikasi yang mengatur pembungkus konteks global dan peta seluruh rute halaman menggunakan `react-router-dom`. Setiap halaman operasional dibatasi aksesnya melalui `ProtectedRoute` berdasarkan peran `kasir` atau `pemilik`. Menjadi inti pembahasan pada langkah kedua tur tentang perutean dan kontrol akses UI.",
+      "sections": [
+        {
+          "title": "Impor komponen halaman dan konstanta peran",
+          "lineRange": [
+            1,
+            15
+          ],
+          "explanation": "Mengimpor komponen router, `ProtectedRoute`, `ToastProvider`, serta tujuh komponen halaman (`Login`, `POS`, `Riwayat`, `Stok`, `Dashboard`, `Omzet`, dan `StockAdvisor`). Konstanta `SEMUA` (`[\"kasir\", \"pemilik\"]`) dan `PEMILIK` (`[\"pemilik\"]`) didefinisikan untuk mempermudah penetapan hak akses tiap rute.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Hierarki provider dan definisi rute",
+          "lineRange": [
+            16,
+            38
+          ],
+          "explanation": "Membungkus seluruh aplikasi dengan `ToastProvider` dan `BrowserRouter` agar notifikasi toast dan navigasi tersedia di semua halaman. Rute `/login` terbuka untuk umum, `/pos` dapat diakses oleh kasir maupun pemilik, sedangkan rute manajemen dan analitik dikhususkan bagi pemilik; rute `/` maupun `*` diarahkan ke `/pos`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "src/routes/ProtectedRoute.jsx": {
+      "overview": "Komponen *route guard* yang membungkus rute terproteksi di `App.jsx` untuk memastikan hanya pengguna terautentikasi dengan peran yang sesuai yang dapat mengakses halaman tertentu. Berkas ini membaca token dan peran aktif dari layanan `auth`. Merupakan bagian penutup pada langkah kedua tur.",
+      "sections": [
+        {
+          "title": "Verifikasi keberadaan token autentikasi",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "Mengambil `token` dan `role` melalui `getToken()` serta `getRole()` dari `../services/auth`. Jika `token` tidak ditemukan, pengguna langsung dialihkan ke `/login` dengan `<Navigate to=\"/login\" replace />` agar tidak meninggalkan riwayat halaman terproteksi di browser.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Validasi peran dan render children",
+          "lineRange": [
+            12,
+            17
+          ],
+          "explanation": "Jika prop `roles` diberikan dan peran pengguna saat ini tidak termasuk di dalamnya, komponen mengalihkan pengguna ke `/pos` sebagai halaman aman default. Apabila seluruh pemeriksaan lolos, `children` dirender secara normal.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "src/components/layout.jsx": {
+      "overview": "Komponen tata letak bersama (`Layout`) yang menyediakan kerangka header atas, navigasi desktop berbasis peran, slot judul/hero yang fleksibel, area konten utama, dan navigasi bawah (`BottomNav`). Komponen ini dipakai oleh halaman seperti `Dashboard` dan `StockAdvisor` untuk menjaga konsistensi antarmuka. Menjadi pembuka langkah ketiga tur mengenai struktur antarmuka pengguna.",
+      "sections": [
+        {
+          "title": "Ikon logout dan konfigurasi menu peran",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "Mendefinisikan komponen SVG `IconLogout` serta dua daftar tautan navigasi: `MENU_PEMILIK` berisi enam menu lengkap dan `MENU_KASIR` hanya berisi akses ke `/pos`. Pemisahan array ini menjaga agar kasir tidak melihat tautan halaman manajemen pemilik di bilah navigasi.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Inisialisasi peran dan handler keluar",
+          "lineRange": [
+            26,
+            35
+          ],
+          "explanation": "Memilih daftar menu yang sesuai berdasarkan nilai `getRole()` dan menyiapkan fungsi `handleLogout` yang membersihkan sesi via `logout()` sebelum mengarahkan pengguna ke `/login`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Struktur header, hero slot, dan konten",
+          "lineRange": [
+            36,
+            83
+          ],
+          "explanation": "Merender `app-shell` dengan header bertema sage yang memuat slot kiri opsional (`leftSlot`), chip peran, tautan `NavLink` desktop, dan tombol keluar. Bagian bawah header mendukung prop `hero` kustom (seperti di `Dashboard`) atau fallback judul standar (`title` dan `subtitle`), diikuti elemen `<main>` untuk `children` dan `<BottomNav />` untuk layar mobile.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/pages/POS.jsx": {
+      "overview": "Halaman utama Point of Sale (Kasir) untuk memilih menu, mengelola keranjang belanja, dan memproses pembayaran Tunai maupun QRIS Dinamis. Berkas ini berinteraksi langsung dengan layanan `stok` dan `transaksi` serta mendukung tampilan responsif untuk desktop, tablet, dan mobile. Merupakan komponen antarmuka sentral pada langkah ketiga tur.",
+      "sections": [
+        {
+          "title": "Impor modul dan konfigurasi menu drawer",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "Mengimpor hook React, komponen pendukung seperti `MenuIllustration`, `Skeleton`, dan `BottomNav`, serta fungsi layanan produk dan transaksi. Konstanta `DRAWER_MENU_PEMILIK`, `DRAWER_MENU_KASIR`, dan `NOMINAL_CEPAT` disiapkan untuk navigasi drawer dan tombol cepat uang tunai.",
+          "tourOrder": 3
+        },
+        {
+          "title": "State kasir dan pemuatan katalog produk",
+          "lineRange": [
+            26,
+            83
+          ],
+          "explanation": "Mengelola state katalog `produk`, filter `cari` dan `kategori`, `modeTampilan` (`grid` atau `list`), `keranjang`, serta status buka/tutup drawer dan modal pembayaran/struk. Efek `useEffect` memuat daftar produk saat komponen dipasang dengan flag `aktif` untuk mencegah pembaruan state setelah unmount.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Memoisasi kategori, filter, dan total keranjang",
+          "lineRange": [
+            85,
+            109
+          ],
+          "explanation": "Menggunakan `useMemo` untuk mengekstrak daftar kategori unik, menyaring produk berdasarkan kata kunci dan kategori, serta membentuk `qtyMap` agar kartu menu cepat mengetahui jumlah item di keranjang. `totalItem` dan `totalHarga` dihitung langsung dari array `keranjang`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Operasi keranjang dan validasi pembayaran",
+          "lineRange": [
+            110,
+            187
+          ],
+          "explanation": "Fungsi `tambahKeKeranjang`, `ubahQty`, `hapusItem`, dan `kosongkanKeranjang` selalu memeriksa batas `current_stock` produk dan menampilkan toast peringatan jika stok habis atau kurang. Bagian akhir menghitung `nominalBayarNum`, `kembalian`, dan `bayarValid` dengan membedakan antara pembayaran QRIS (otomatis pas) dan Tunai.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Pengiriman transaksi dan penanganan logout",
+          "lineRange": [
+            188,
+            226
+          ],
+          "explanation": "Handler `prosesPembayaran` mengirim payload keranjang dan detail pembayaran melalui `createTransaksi`, mengosongkan keranjang, membuka modal struk (`setStrukSelesai`), dan memanggil `muatProduk()` untuk menyegarkan stok terbaru dari server.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Panel kiri katalog menu dan bar mobile",
+          "lineRange": [
+            228,
+            401
+          ],
+          "explanation": "Merender bilah atas dengan tombol drawer dan tombol keranjang mobile, bar pencarian/filter kategori, chip kategori ramah sentuh, serta grid/daftar kartu produk lengkap dengan indikator stok (`Habis`, menipis, atau aman). Saat ada item terpilih di layar kecil, floating bar mobile muncul di bagian bawah.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Panel kanan detail penjualan dan tombol bayar",
+          "lineRange": [
+            403,
+            503
+          ],
+          "explanation": "Menampilkan ringkasan total tagihan besar di atas, daftar item keranjang dengan kontrol `+`/`−`/hapus per baris, subtotal, dan tombol aksi `Hapus` serta `Bayar Sekarang` di bagian bawah panel.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Drawer navigasi dan modal pembayaran",
+          "lineRange": [
+            505,
+            641
+          ],
+          "explanation": "Merender dua overlay kondisional: drawer navigasi hamburger sesuai peran pengguna dan modal pembayaran yang menyediakan pilihan metode `Tunai` atau `QRIS Dinamis`, tombol nominal cepat, serta indikator kembalian atau uang kurang secara real-time.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Modal struk transaksi dan navigasi bawah",
+          "lineRange": [
+            643,
+            699
+          ],
+          "explanation": "Menampilkan rincian struk setelah transaksi sukses lengkap dengan tombol `Cetak Struk` (`window.print()`) dan `Transaksi Baru`, lalu diakhiri dengan komponen `BottomNav` yang selalu terlihat.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/pages/Dashboard.jsx": {
+      "overview": "Halaman ringkasan bisnis (`Beranda`) khusus pemilik yang menampilkan pemasukan harian/bulanan, daftar orderan terbaru, indikator risiko stok, serta grafik tren omzet dan penjualan per menu. Halaman ini juga menyediakan akses cepat melalui drawer dan modal untuk mengubah profil maupun menambah menu baru. Bagian penting dari langkah ketiga tur untuk memantau kesehatan operasional warung.",
+      "sections": [
+        {
+          "title": "Impor komponen, layanan, dan daftar menu",
+          "lineRange": [
+            1,
+            25
+          ],
+          "explanation": "Mengimpor komponen grafik dari `recharts`, `Layout`, `OmzetChart`, `SimulasiBadge`, serta layanan `auth`, `transaksi`, dan `stok`. Konstanta `KATEGORI_DEFAULT`, `SATUAN_DEFAULT`, dan `DRAWER_MENU_PEMILIK` disiapkan untuk form tambah menu dan navigasi drawer.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Komponen ikon dan fungsi utilitas bisnis",
+          "lineRange": [
+            27,
+            75
+          ],
+          "explanation": "Mendefinisikan `EyeIcon` untuk toggle visibilitas omzet bulanan, `hitungPerMenu` untuk mengagregasi dan mengurutkan jumlah terjual tiap menu, `getInisial` untuk avatar profil, serta `getKelasMenipis` dan `getKelasHabis` guna menentukan kelas warna kartu risiko stok.",
+          "tourOrder": 3
+        },
+        {
+          "title": "State dashboard dan pemuatan paralel data",
+          "lineRange": [
+            77,
+            120
+          ],
+          "explanation": "Menyiapkan state untuk transaksi, omzet harian/bulanan, produk, profil, serta kontrol modal profil dan tambah menu. Di dalam `useEffect`, `Promise.all` mengambil lima sumber data sekaligus secara paralel agar waktu tunggu pemuatan halaman lebih singkat.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Handler profil, tambah menu, dan logout",
+          "lineRange": [
+            122,
+            195
+          ],
+          "explanation": "Mengelola pembukaan dan pengiriman form modal profil (`updateProfile`) serta modal tambah menu baru (`createProduk`), termasuk memperbarui state lokal `produk` secara langsung saat menu baru berhasil disimpan. Juga mendefinisikan `leftTopMenuButton` yang disisipkan ke `leftSlot` komponen `Layout`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Guard loading/error dan kalkulasi metrik",
+          "lineRange": [
+            197,
+            236
+          ],
+          "explanation": "Menangani kondisi `loading` dengan `Skeleton` dan kondisi `error` dengan pesan galat. Setelah data siap, bagian ini mengekstrak pemasukan historis terbaru, menghitung menu terlaris, mengambil 6 orderan terbaru, serta menghitung jumlah menu berstatus habis, menipis, dan aman.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Hero card ringkasan pemasukan dan terlaris",
+          "lineRange": [
+            237,
+            305
+          ],
+          "explanation": "Menyusun `heroContent` yang menampilkan tombol profil dan `+ Tambah Menu`, dilanjutkan kartu ringkasan berisi pemasukan harian, 4 barang terlaris, serta pemasukan bulanan yang nominalnya dapat disembunyikan atau ditampilkan dengan tombol mata.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Orderan masuk dan indikator risiko stok",
+          "lineRange": [
+            307,
+            385
+          ],
+          "explanation": "Merender `SimulasiBadge` bila data simulasi aktif, daftar `Orderan Masuk` terbaru dengan tautan ke `/riwayat`, serta empat kartu `Indikator Risiko Stok` yang dilengkapi legenda parameter warna risiko di bawahnya.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Grafik tren omzet dan penjualan per menu",
+          "lineRange": [
+            386,
+            426
+          ],
+          "explanation": "Menampilkan dua kartu grafik berdampingan: komponen `OmzetChart` untuk tren omzet harian dan `BarChart` dari Recharts untuk kuantitas terjual per menu. Batang grafik milik menu dengan penjualan tertinggi disorot warna hijau tua (`#166534`) dibandingkan menu lainnya (`#c2ceb0`).",
+          "tourOrder": 3
+        },
+        {
+          "title": "Drawer navigasi serta modal profil dan tambah menu",
+          "lineRange": [
+            428,
+            647
+          ],
+          "explanation": "Menyediakan drawer kiri atas berisi ringkasan akun, tombol aksi cepat, tautan navigasi pemilik, dan tombol keluar. Di bagian akhir terdapat dua form modal terpisah untuk memperbarui nama tampilan profil dan menambahkan menu baru lengkap dengan kategori, satuan, harga, stok awal, dan batas stok aman.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/pages/StockAdvisor.jsx": {
+      "overview": "Halaman Smart Stock Advisor yang menampilkan hasil prediksi permintaan 3 hari ke depan, status risiko stok, narasi penjelasan AI/otomatis, dan tabel usulan jumlah restok per menu. Halaman ini memanggil layanan `advisor.js` secara manual saat tombol ditekan dan tetap menjaga aplikasi kasir berjalan meski layanan AI gagal. Melengkapi langkah ketiga tur untuk fitur cerdas berbasis AI.",
+      "sections": [
+        {
+          "title": "Komponen badge risiko dan usulan restok",
+          "lineRange": [
+            1,
+            24
+          ],
+          "explanation": "Mendefinisikan dua komponen tampilan kecil: `BadgeRisiko` untuk memetakan status `KRITIS`, `WASPADA`, dan `AMAN` ke warna badge masing-masing, serta `UsulanRestok` yang menangani kondisi `null` (data stok/parameter belum lengkap), `0` (tidak perlu restok), atau nilai positif penambahan stok.",
+          "tourOrder": 3
+        },
+        {
+          "title": "State advisor, pemanggilan API, dan filter risiko",
+          "lineRange": [
+            26,
+            53
+          ],
+          "explanation": "Mengelola state `hasil`, `loading`, `error`, dan `filterRisiko`. Fungsi `handleHitung` memanggil `getRekomendasi()`, menampilkan toast sukses atau error sesuai hasil, dan daftar `rekomendasiTersaring` menyaring item berdasarkan chip status risiko yang dipilih pengguna.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Kartu pemicu hitung, ringkasan, dan narasi AI",
+          "lineRange": [
+            54,
+            112
+          ],
+          "explanation": "Menyediakan tombol `Hitung Rekomendasi Restok` serta pesan error yang menegaskan bahwa aplikasi kasir tetap berfungsi normal bila layanan AI gagal. Saat hasil tersedia, ditampilkan `SimulasiBadge`, empat kartu ringkasan jumlah menu per status beserta total restok, dan kotak `Penjelasan AI` atau `Ringkasan Otomatis`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Filter status dan tabel rekomendasi per menu",
+          "lineRange": [
+            114,
+            167
+          ],
+          "explanation": "Menampilkan bar chip filter (`SEMUA`, `KRITIS`, `WASPADA`, `AMAN`) di atas tabel rekomendasi. Tabel memuat kolom nama menu, badge risiko, estimasi 3 hari, stok saat ini, stok aman, dan komponen `UsulanRestok`.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/config.js": {
+      "overview": "Berkas konfigurasi terpusat di sisi frontend yang membaca environment variable Vite untuk menentukan mode data tiruan (mock) dan alamat dasar API backend. Berkas ini menjadi fondasi bagi lapisan layanan HTTP pada langkah keempat tur.",
+      "sections": [
+        {
+          "title": "Saklar mode mock dari environment",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Mengekspor konstanta boolean `USE_MOCK` yang bernilai `true` hanya apabila `import.meta.env.VITE_USE_MOCK` diset ke string `\"true\"`. Mekanisme ini memungkinkan pengembang menguji antarmuka dengan data tiruan tanpa menjalankan server backend.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Konfigurasi URL dasar API backend",
+          "lineRange": [
+            4,
+            5
+          ],
+          "explanation": "Mengekspor `API_URL` dari `import.meta.env.VITE_API_URL` dengan nilai cadangan (fallback) `http://localhost:3000/api` untuk pengembangan lokal. Nilai ini digunakan oleh klien Axios saat berkomunikasi dengan backend Express.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/services/api.js": {
+      "overview": "Berkas ini menginisialisasi instance Axios terpusat yang digunakan oleh seluruh lapisan layanan frontend untuk berkomunikasi dengan backend Express. Di dalamnya terdapat request interceptor untuk menyisipkan token autentikasi Bearer secara otomatis serta response interceptor untuk menangani sesi kedaluwarsa (401 Unauthorized), sesuai dengan langkah tur layanan frontend & klien HTTP.",
+      "sections": [
+        {
+          "title": "Inisialisasi instance Axios",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Mengimpor `axios`, `API_URL` dari `config.js`, dan fungsi `logout` dari `auth.js`, lalu membuat instance `api` dengan `baseURL: API_URL`. Dengan memusatkan konfigurasi `baseURL` di satu tempat, seluruh modul layanan cukup menuliskan path relatif endpoint tanpa mengulang alamat server.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Request interceptor token Bearer",
+          "lineRange": [
+            9,
+            16
+          ],
+          "explanation": "Mendaftarkan request interceptor yang berjalan sebelum setiap permintaan HTTP dikirim. Interceptor membaca `token` dari `localStorage` dan, jika tersedia, menyisipkannya ke header `Authorization` dengan format `Bearer ${token}` agar endpoint backend yang terproteksi JWT dapat memverifikasi identitas pengguna.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Response interceptor penanganan 401",
+          "lineRange": [
+            18,
+            32
+          ],
+          "explanation": "Mendaftarkan response interceptor untuk memantau error HTTP di seluruh aplikasi. Jika server mengembalikan status `401`, interceptor memanggil `logout()` untuk membersihkan sesi di `localStorage` dan mengarahkan pengguna ke `/login` (kecuali sudah berada di halaman login), sebelum meneruskan penolakan promise via `Promise.reject(error)`.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/services/auth.js": {
+      "overview": "Berkas ini mengelola seluruh alur autentikasi dan profil pengguna di sisi frontend, mencakup login kredensial kasir/pemilik, login cepat menggunakan PIN pemilik, penyimpanan sesi di `localStorage`, serta pengambilan dan pembaruan profil. Setiap fungsi mendukung mode simulasi (`USE_MOCK`) agar UI dapat diuji tanpa backend aktif, sejalan dengan langkah tur layanan frontend.",
+      "sections": [
+        {
+          "title": "Konstanta dan impor layanan",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Mengimpor instance `api`, flag `USE_MOCK`, serta helper `delay`, lalu mengekspor `MOCK_OWNER_PIN` bernilai `\"123456\"`. Konstanta PIN ini juga dipakai ulang oleh layanan lain seperti `transaksi.js` saat memverifikasi aksi sensitif dalam mode simulasi.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Login kredensial dan PIN pemilik",
+          "lineRange": [
+            8,
+            34
+          ],
+          "explanation": "Menyediakan dua metode masuk: `login(username, password)` dan `loginPemilikPin(pin)`. Pada mode mock, keduanya memvalidasi input terhadap akun bawaan (`kasir` atau `pemilik`) atau `MOCK_OWNER_PIN` setelah jeda simulasi; pada mode produksi, keduanya mengirim request `POST` ke `/auth/login` dan `/auth/login-pin`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Manajemen sesi di localStorage",
+          "lineRange": [
+            36,
+            52
+          ],
+          "explanation": "Menyediakan helper sinkron `saveSession`, `getToken`, `getRole`, dan `logout` untuk membaca, menyimpan, dan menghapus kunci `token` serta `role` di `localStorage`. Pemisahan fungsi ini menjaga agar komponen UI dan route guard tidak mengakses `localStorage` secara langsung.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pengambilan dan pembaruan profil",
+          "lineRange": [
+            54,
+            100
+          ],
+          "explanation": "Fungsi `getProfile` dan `updateProfile` mengambil serta mengubah nama profil pengguna yang sedang aktif. Pada mode mock, perubahan profil disimpan secara lokal per peran melalui kunci `mock_profile_${role}` dengan blok `try/catch` sebagai fallback jika JSON rusak; pada mode backend nyata, keduanya memanggil `GET /auth/me` dan `PUT /auth/me`.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/services/transaksi.js": {
+      "overview": "Berkas ini menangani operasi transaksi kasir (POS) dan laporan omzet dari sisi frontend, mulai dari mengambil histori transaksi, membuat transaksi baru, mereset atau menghapus transaksi dengan verifikasi PIN pemilik, hingga mengambil data omzet periodik. Seperti layanan lainnya pada langkah tur keempat, berkas ini mendukung mode mock lokal maupun pemanggilan API backend.",
+      "sections": [
+        {
+          "title": "Impor dan pengambilan riwayat transaksi",
+          "lineRange": [
+            1,
+            14
+          ],
+          "explanation": "Mengimpor klien `api`, `USE_MOCK`, helper `delay` dan `unwrapList`, `MOCK_OWNER_PIN`, serta data simulasi dari `mockData.js`. Fungsi `getTransaksi` mengembalikan salinan array `mockTransaksi` saat mode mock aktif atau memanggil `GET /transaksi` dan mengekstrak daftarnya via `unwrapList`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pembuatan transaksi kasir",
+          "lineRange": [
+            16,
+            52
+          ],
+          "explanation": "Fungsi `createTransaksi` memproses pembayaran keranjang belanja. Pada mode mock, fungsi ini memeriksa ketersediaan seluruh item dan stok di `mockProduk` terlebih dahulu sebelum mengurangi `current_stock` dan menyisipkan objek transaksi baru ke awal `mockTransaksi`; pada mode backend, payload dikirim ke `POST /transaksi`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Reset dan hapus transaksi ber-PIN",
+          "lineRange": [
+            54,
+            96
+          ],
+          "explanation": "Menyediakan `resetTransaksi(pin)` dan `deleteTransaksi(id, pin)` untuk menghapus histori transaksi secara keseluruhan atau per ID. Kedua fungsi memvalidasi keberadaan PIN terlebih dahulu di sisi klien; pada mode backend, `deleteTransaksi` mengirimkan PIN melalui opsi `data` pada `api.delete` karena request `DELETE` membawa body.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pengambilan laporan omzet",
+          "lineRange": [
+            98,
+            114
+          ],
+          "explanation": "Fungsi `getOmzet(periode)` mengambil ringkasan omzet berdasarkan parameter `periode` (bawaan `\"harian\"`). Saat menggunakan backend nyata (`GET /laporan/omzet`), fungsi ini menormalisasi nilai field `tipe` dari `\"aktual\"` menjadi `\"historis\"` agar konsisten dengan komponen grafik di dashboard.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/services/advisor.js": {
+      "overview": "Berkas ini menjadi jembatan frontend menuju fitur Smart Stock Advisor untuk memperoleh rekomendasi restok dan narasi analisis dari backend. Sesuai langkah tur keempat, layanan ini juga menyediakan simulasi jeda dan skenario kegagalan pada mode mock agar UI dapat menampilkan state loading maupun error dengan baik.",
+      "sections": [
+        {
+          "title": "Impor utilitas dan data mock",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Mengimpor instance `api`, flag `USE_MOCK`, helper `delay` dan `normalizeAdvisor`, serta objek `mockAdvisor`. Penggunaan `normalizeAdvisor` memastikan struktur data yang diterima komponen `StockAdvisor.jsx` selalu seragam baik dari mock maupun dari backend.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pengambilan rekomendasi Smart Stock Advisor",
+          "lineRange": [
+            6,
+            18
+          ],
+          "explanation": "Fungsi `getRekomendasi()` memicu analisis stok melalui `POST /advisor/rekomendasi` pada mode produksi, lalu menormalisasi hasilnya. Pada mode mock, fungsi mensimulasikan latensi 1500 ms dan memeriksa `localStorage.getItem(\"advisor_gagal\") === \"1\"` untuk memudahkan pengujian tampilan error layanan AI di browser.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "backend-segoro401/src/server.js": {
+      "overview": "Berkas ini merupakan titik masuk utama server backend Node.js/Express yang menerima seluruh permintaan HTTP dari frontend. Ia memuat variabel lingkungan, mengonfigurasi middleware CORS dan parser JSON, mendaftarkan seluruh kelompok rute API, serta menyediakan endpoint health check sebelum mulai mendengarkan koneksi pada port yang ditentukan.",
+      "sections": [
+        {
+          "title": "Impor modul dan inisialisasi Express",
+          "lineRange": [
+            2,
+            15
+          ],
+          "explanation": "Memanggil `dotenv.config()` di awal agar variabel lingkungan tersedia sebelum modul lain dimuat, lalu mengimpor `express`, `cors`, koneksi `db`, serta enam modul rute (`authRoutes`, `productRoutes`, `stockRoutes`, `transactionRoutes`, `reportRoutes`, dan `advisorRoutes`) sebelum membuat instance `app`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Konfigurasi CORS dan parser JSON",
+          "lineRange": [
+            17,
+            32
+          ],
+          "explanation": "Memasang middleware CORS dan `express.json()` sebelum definisi rute. Daftar `allowedOrigins` diparsing dari variabel `CLIENT_URL` (dengan fallback `localhost:5173` dan `127.0.0.1:5173`), dan permintaan tanpa header `origin` (seperti dari Postman atau curl) atau yang berasal dari whitelist diizinkan lewat.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pendaftaran seluruh rute API",
+          "lineRange": [
+            34,
+            48
+          ],
+          "explanation": "Memetakan setiap modul router ke prefix `/api/...` masing-masing. Perhatikan bahwa `productRoutes` dipasang pada dua prefix sekaligus (`/api/produk` dan `/api/menus`) untuk menjaga kompatibilitas penamaan endpoint antara kontrak API lama dan baru.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Endpoint health check dan startup server",
+          "lineRange": [
+            49,
+            85
+          ],
+          "explanation": "Menyediakan `GET /api/health` untuk memeriksa status server Express dan `GET /api/db-health` yang mengeksekusi kueri ringan `SELECT 1 AS hasil` guna memverifikasi konektivitas MySQL. Di bagian akhir, server dijalankan pada `process.env.PORT || 3000`.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "backend-segoro401/src/config/db.js": {
+      "overview": "Berkas ini mengonfigurasi dan mengekspor connection pool MySQL menggunakan paket `mysql2/promise`. Dengan memakai pool alih-alih koneksi tunggal, seluruh kontroler backend pada langkah tur kelima dan keenam dapat menjalankan kueri asinkron maupun transaksi database secara efisien dan aman terhadap konkurensi.",
+      "sections": [
+        {
+          "title": "Impor mysql2/promise dan dotenv",
+          "lineRange": [
+            2,
+            3
+          ],
+          "explanation": "Mengimpor varian berbasis Promise dari `mysql2` agar kontroler dapat menggunakan sintaks `async/await` pada kueri dan transaksi, serta memanggil `dotenv.config()` untuk memastikan kredensial database dari berkas `.env` terbaca.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pembuatan connection pool MySQL",
+          "lineRange": [
+            5,
+            18
+          ],
+          "explanation": "Membuat pool koneksi dengan parameter `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, dan `DB_PORT` (default `3306`). Pengaturan `waitForConnections: true`, `connectionLimit: 10`, dan `queueLimit: 0` membuat permintaan koneksi baru menunggu dalam antrean tanpa batas saat seluruh 10 koneksi sedang dipakai.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "backend-segoro401/src/middleware/authMiddleware.js": {
+      "overview": "Berkas ini menyediakan dua middleware keamanan Express untuk melindungi rute backend: `authenticateToken` untuk memverifikasi token JWT dan `authorizeRole` untuk membatasi akses berdasarkan peran pengguna (`kasir` atau `pemilik`). Kedua middleware ini menjadi gerbang utama sebelum permintaan diteruskan ke kontroler bisnis.",
+      "sections": [
+        {
+          "title": "Verifikasi token JWT (authenticateToken)",
+          "lineRange": [
+            2,
+            32
+          ],
+          "explanation": "Memeriksa header `Authorization` agar diawali prefiks `'Bearer '`, lalu mengekstrak token dan memverifikasinya memakai `jwt.verify` dengan `process.env.JWT_SECRET`. Jika valid, payload hasil dekode disimpan ke `req.user` dan eksekusi dilanjutkan via `next()`; jika tidak ada atau kedaluwarsa, middleware mengembalikan status `401`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Otorisasi peran pengguna (authorizeRole)",
+          "lineRange": [
+            34,
+            51
+          ],
+          "explanation": "Fungsi higher-order yang menerima daftar peran (`...allowedRoles`) dan mengembalikan middleware Express. Middleware ini memeriksa apakah `req.user` ada dan `req.user.role` termasuk dalam `allowedRoles`, serta mengembalikan status `403 Forbidden` jika peran pengguna tidak diizinkan.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "backend-segoro401/src/routes/authRoutes.js": {
+      "overview": "Berkas ini mendefinisikan rute HTTP di bawah prefix `/api/auth` untuk keperluan autentikasi dan manajemen profil pengguna. Rute publik (`/login` dan `/login-pin`) dibuka tanpa middleware, sedangkan rute profil (`/me`) dilindungi oleh `authenticateToken`, menghubungkan permintaan klien ke `authController`.",
+      "sections": [
+        {
+          "title": "Inisialisasi router dan impor dependensi",
+          "lineRange": [
+            2,
+            14
+          ],
+          "explanation": "Membuat instance `express.Router()` dan mengimpor empat handler (`login`, `loginByPin`, `getMe`, `updateMe`) dari `authController` bersama middleware `authenticateToken` dari `authMiddleware`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Definisi endpoint autentikasi dan profil",
+          "lineRange": [
+            16,
+            28
+          ],
+          "explanation": "Mendaftarkan `POST /login` dan `POST /login-pin` sebagai endpoint publik untuk masuk dengan username/password atau PIN pemilik. Sementara itu, `GET /me` dan `PUT /me` dipasangi `authenticateToken` agar hanya pengguna dengan JWT valid yang dapat melihat atau memperbarui namanya.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "backend-segoro401/src/controllers/transactionController.js": {
+      "overview": "Kontroler ini menangani seluruh siklus hidup transaksi penjualan kasir di backend: membuat transaksi baru secara atomik, mengambil riwayat transaksi, mereset seluruh histori, serta menghapus transaksi tertentu dengan verifikasi PIN pemilik. Sesuai langkah tur keenam, pemrosesan transaksi menggunakan penguncian baris MySQL (`FOR UPDATE`) agar stok produk tetap konsisten saat terjadi transaksi bersamaan.",
+      "sections": [
+        {
+          "title": "Validasi input dan agregasi item transaksi",
+          "lineRange": [
+            2,
+            58
+          ],
+          "explanation": "Memvalidasi bahwa `items` tidak kosong dan `payment_method` bernilai `'Tunai'` atau `'QRIS Dinamis'`. Item dalam keranjang divalidasi ID produk dan kuantitas bulat positifnya, lalu digabungkan ke dalam `itemMap` agar jika ada `menu_id` yang sama dikirim terpisah, kuantitasnya dijumlahkan sebelum mengecek stok.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Penguncian baris stok dan perhitungan total",
+          "lineRange": [
+            60,
+            118
+          ],
+          "explanation": "Memulai transaksi database dengan `connection.beginTransaction()` dan menjalankan `SELECT ... FOR UPDATE` yang diurutkan berdasarkan `id` untuk mengunci baris produk dari modifikasi paralel sekaligus mencegah deadlock. Harga dan stok selalu dihitung ulang dari database—bukan mempercayai angka dari klien—lalu nominal `bayar` divalidasi (untuk `'QRIS Dinamis'` otomatis disamakan dengan `total`).",
+          "tourOrder": 6
+        },
+        {
+          "title": "Penyimpanan transaksi atomik dan rollback",
+          "lineRange": [
+            120,
+            215
+          ],
+          "explanation": "Membuat `kode_transaksi` unik dengan `crypto.randomBytes`, menyisipkan header ke tabel `transactions`, lalu untuk setiap item menyisipkan `transaction_details`, mengurangi `products.stok`, dan mencatat mutasi `'keluar'` ke `stock_movements`. Jika seluruh langkah sukses, transaksi di-commit dan diformat sesuai ekspektasi frontend; jika gagal, dilakukan `rollback()` dan koneksi selalu dilepas di blok `finally`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Pengambilan riwayat transaksi",
+          "lineRange": [
+            218,
+            271
+          ],
+          "explanation": "Fungsi `getTransactions` mengambil maksimal 100 transaksi terbaru dari tabel `transactions` beserta seluruh baris `transaction_details` yang di-join dengan `products`. Data kemudian digabungkan di memori menjadi format respons terstruktur yang berisi `id` (`kode_transaksi`), `tanggal`, `payment_method`, daftar `items`, `total`, `bayar`, dan `kembalian`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Reset seluruh histori transaksi",
+          "lineRange": [
+            273,
+            314
+          ],
+          "explanation": "Fungsi `resetTransactions` memverifikasi `pin` terhadap `process.env.OWNER_PIN` (fallback `'123456'`). Di dalam transaksi database, fungsi ini terlebih dahulu mengosongkan `transaction_id` pada `stock_movements` agar riwayat mutasi stok tetap terjaga dan tidak terhalang foreign key sebelum menghapus `transaction_details` dan `transactions`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Hapus transaksi tunggal dan ekspor",
+          "lineRange": [
+            316,
+            388
+          ],
+          "explanation": "Fungsi `deleteTransaction` memvalidasi PIN pemilik dan mencari transaksi berdasarkan `kode_transaksi` atau `id` numerik dengan `FOR UPDATE`. Setelah memutus tautan `transaction_id` di `stock_movements`, detail dan header transaksi dihapus secara atomik dalam satu transaksi database.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "backend-segoro401/src/controllers/stockController.js": {
+      "overview": "Kontroler ini mengelola penambahan stok produk oleh pengguna berwenang melalui endpoint stok masuk. Seperti `transactionController.js` pada langkah tur keenam, seluruh pembaruan saldo stok dan pencatatan riwayat mutasi dijalankan dalam satu transaksi database atomik dengan penguncian baris `FOR UPDATE`.",
+      "sections": [
+        {
+          "title": "Validasi input penambahan stok",
+          "lineRange": [
+            2,
+            20
+          ],
+          "explanation": "Fungsi `addStock` menerima `produk_id` (atau alias `menu_id` untuk kompatibilitas frontend) dan `jumlah`. Keduanya divalidasi agar berupa bilangan bulat positif sebelum membuka koneksi database, sehingga input tidak valid langsung ditolak dengan status `400`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Pembaruan stok dan pencatatan mutasi atomik",
+          "lineRange": [
+            22,
+            69
+          ],
+          "explanation": "Membuka transaksi database, mengunci baris produk dengan `SELECT id FROM products WHERE id = ? FOR UPDATE`, dan mengembalikan `404` jika produk tidak ditemukan. Setelah itu, stok produk ditambah, catatan mutasi bertipe `'masuk'` disimpan ke `stock_movements` beserta `req.user.id`, lalu stok terbaru diambil kembali setelah `commit()`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Penanganan error transaksi dan ekspor",
+          "lineRange": [
+            70,
+            87
+          ],
+          "explanation": "Jika terjadi kegagalan kueri di tengah proses, blok `catch` menjalankan `connection.rollback()` agar perubahan parsial tidak tersimpan dan mengembalikan status `500`. Blok `finally` memastikan koneksi pool selalu dilepas kembali via `connection.release()`.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "backend-segoro401/src/controllers/advisorController.js": {
+      "overview": "Kontroler ini berperan sebagai jembatan antara backend Express, basis data MySQL, dan layanan AI Python FastAPI untuk fitur Smart Stock Advisor. Ia mengumpulkan riwayat penjualan 14 hari terakhir, mengirimkannya ke endpoint `/api/v1/recommend` dan `/api/v1/insight`, serta menyediakan mekanisme fallback berbasis moving average 30 hari apabila layanan AI tidak tersedia.",
+      "sections": [
+        {
+          "title": "Kueri penjualan 30 hari dan kalkulasi baseline",
+          "lineRange": [
+            2,
+            76
+          ],
+          "explanation": "Fungsi `buildBaselinePayload` mengambil daftar produk beserta total penjualan 30 hari terakhir dari `transaction_details` dan `transactions`. Untuk setiap produk, dihitung rata-rata harian, prediksi kebutuhan 3 hari (`predictedQty`), jumlah restok yang disarankan (`max(0, ceil(predictedQty) + stokAman - stok)`), serta status risiko (`KRITIS`, `WASPADA`, atau `AMAN`).",
+          "tourOrder": 6
+        },
+        {
+          "title": "Ringkasan dan narasi fallback baseline",
+          "lineRange": [
+            78,
+            130
+          ],
+          "explanation": "Menghitung agregat jumlah menu berstatus `KRITIS`, `WASPADA`, `AMAN`, serta total unit restok yang dibutuhkan. Berdasarkan hitungan tersebut, disusun kalimat `narasi` bawaan dan objek respons lengkap berlabel `data_label: 'aktual'` yang strukturnya kompatibel dengan respons layanan AI.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Helper klien HTTP ke layanan AI",
+          "lineRange": [
+            138,
+            162
+          ],
+          "explanation": "Mendefinisikan `AI_URL`, `AI_API_KEY`, dan helper `aiFetch` menggunakan `fetch` bawaan Node.js. Helper ini otomatis menyisipkan header `X-API-Key` jika dikonfigurasi, menerapkan batas waktu tunggu melalui `AbortSignal.timeout(timeoutMs)`, dan melempar error deskriptif bila status HTTP bukan `2xx`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Penyusunan payload 14 hari untuk AI",
+          "lineRange": [
+            163,
+            215
+          ],
+          "explanation": "Fungsi `buildAiPayload` membangun deret tanggal 14 hari terakhir hingga kemarin (`as_of_date`), lalu mengagregasi kuantitas penjualan harian per produk dari MySQL. Produk di database dipetakan ke `menu_id` milik layanan AI dengan mencocokkan nama menu dari `/api/v1/catalog` secara case-insensitive.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Orkestrasi rekomendasi AI dengan fallback",
+          "lineRange": [
+            217,
+            269
+          ],
+          "explanation": "Handler `getRecommendations` terlebih dahulu mencoba jalur utama dengan memanggil `/api/v1/recommend`, lalu memperkaya hasilnya dengan narasi dari `/api/v1/insight` (yang tidak membatalkan rekomendasi jika gagal). Apabila layanan AI mati atau timeout, kontroler otomatis beralih ke `buildBaselinePayload()` dengan menyertakan array `warnings` agar fitur advisor dan kasir tetap berjalan.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "backend-segoro401/database/schema.sql": {
+      "overview": "Berkas SQL ini mendefinisikan skema lengkap basis data relasional `segoro401_db` pada MySQL beserta data awal (seed) untuk kategori dan 30 menu produk Warkop Segoro 401. Sesuai langkah tur ketujuh, enam tabel inti dihubungkan dengan batasan `FOREIGN KEY` untuk menjamin integritas referensial antara pengguna, katalog produk, transaksi penjualan, dan riwayat mutasi stok.",
+      "sections": [
+        {
+          "title": "Pembuatan database, tabel users, dan categories",
+          "lineRange": [
+            1,
+            19
+          ],
+          "explanation": "Membuat database `segoro401_db` dengan charset `utf8mb4` dan kolasi `utf8mb4_unicode_ci`. Tabel `users` menyimpan akun dengan `username` unik serta kolom `role` bertipe `ENUM('pemilik', 'kasir')`, sementara `categories` menyimpan daftar kategori menu unik.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Definisi tabel products dan transactions",
+          "lineRange": [
+            21,
+            42
+          ],
+          "explanation": "Tabel `products` menyimpan harga, saldo `stok`, batas `stok_aman`, dan `satuan` dengan foreign key ke `categories(id)`. Tabel `transactions` mencatat `kode_transaksi` unik, nominal `total`, `bayar`, `kembalian`, `payment_method`, dan referensi `user_id` dengan `ON DELETE SET NULL` agar histori transaksi tidak hilang jika akun kasir dihapus.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Definisi tabel transaction_details dan stock_movements",
+          "lineRange": [
+            44,
+            67
+          ],
+          "explanation": "Tabel `transaction_details` merekam rincian item per transaksi dengan `ON DELETE CASCADE` terhadap `transactions(id)` dan kunci ke `products(id)`. Tabel `stock_movements` berfungsi sebagai audit trail keluar-masuk stok (`ENUM('masuk', 'keluar')`) dengan `ON DELETE SET NULL` untuk `user_id` dan `transaction_id`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Data awal (seed) kategori dan 30 menu produk",
+          "lineRange": [
+            69,
+            105
+          ],
+          "explanation": "Menggunakan `INSERT IGNORE INTO` agar skrip bersifat idempoten saat dijalankan ulang tanpa menimpa data yang sudah ada. Bagian ini mengisi 4 kategori (`Minuman Panas`, `Minuman Dingin`, `Mie Instan`, `Nasi Segoro`) beserta 30 menu produk lengkap dengan harga, stok awal, dan batas stok aman.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "ai-segoro401/app/main.py": {
+      "overview": "Berkas ini merupakan titik masuk utama layanan AI FastAPI untuk Warkop Segoro 401. Ia merakit instance aplikasi melalui `create_app()`, memuat katalog menu, model peramalan, serta layanan insight LLM saat startup, lalu mengekspos endpoint `/health`, `/api/v1/predict`, `/api/v1/recommend`, dan `/api/v1/insight`. Pada langkah tur ke-8, berkas ini menjadi gerbang utama tempat permintaan dari backend Node.js diterima, diautentikasi, dan diarahkan ke pipeline ML atau LLM.",
+      "sections": [
+        {
+          "title": "Deskripsi API dan inisialisasi LLM",
+          "lineRange": [
+            45,
+            72
+          ],
+          "explanation": "Blok ini mendefinisikan dokumentasi OpenAPI (`DESCRIPTION`), peta respons error standar (`ERR_RESPONSES`), serta fungsi helper `_llm_from_settings()`. Jika `llm_provider` bernilai `\"gemini\"` tetapi `gemini_api_key` kosong, fungsi mengembalikan `None` dan mencatat peringatan agar `/insight` otomatis beralih ke narasi fallback deterministik tanpa menghentikan server."
+        },
+        {
+          "title": "Factory aplikasi FastAPI dan lifespan",
+          "lineRange": [
+            74,
+            112
+          ],
+          "explanation": "Fungsi `create_app()` menerima parameter opsional (`settings`, `llm_client`, `forecaster`, `catalog`) sehingga memudahkan dependency injection saat pengujian. Konteks `lifespan` memuat `Catalog`, `Forecaster`, dan `InsightService` ke `app.state` saat startup, lalu `install_error_handlers()` dan `CORSMiddleware` dipasang untuk menyeragamkan format error JSON serta mengizinkan header `X-API-Key`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Endpoint sistem, health, dan katalog",
+          "lineRange": [
+            114,
+            149
+          ],
+          "explanation": "Endpoint `/` dan `/health` dibiarkan terbuka tanpa autentikasi agar platform hosting seperti Render atau Docker healthcheck dapat memantau status model dan circuit breaker LLM. Sementara itu, router `api` berprefiks `/api/v1` dilindungi `Depends(require_api_key)` dan menyediakan `/model-info` serta `/catalog` untuk mengekspos metrik evaluasi dan daftar master menu.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Endpoint prediksi satu menu",
+          "lineRange": [
+            150,
+            180
+          ],
+          "explanation": "Handler `POST /api/v1/predict` memvalidasi keberadaan `menu_id` di katalog dan memanggil `fc.predict_one()`. Jika riwayat penjualan kurang dari batas minimal, pengecualian `InsufficientHistory` diubah menjadi `ApiError(422, \"insufficient_history\", ...)` agar klien menerima envelope error yang konsisten, lalu hasil prediksi dibungkus ke `PredictResponse`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Endpoint rekomendasi Smart Stock Advisor",
+          "lineRange": [
+            181,
+            285
+          ],
+          "explanation": "Handler `POST /api/v1/recommend` memproses seluruh menu secara batch: menu dengan riwayat di bawah `MIN_FALLBACK_HISTORY_DAYS` (7 hari) dipindahkan ke `skipped_items` agar tidak menggagalkan menu lain. Setelah `fc.predict_batch()` mengembalikan estimasi 3 hari, fungsi ini menghitung `recommended_restock`, `risk_status`, dan ringkasan `RecommendSummary` sesuai urutan katalog.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Endpoint insight AI dan helper interval",
+          "lineRange": [
+            286,
+            316
+          ],
+          "explanation": "Handler asinkron `POST /api/v1/insight` meneruskan salinan respons `/recommend` dan `kpi_summary` opsional ke `InsightService.generate()`. Endpoint ini dirancang selalu mengembalikan HTTP 200 dengan fallback deterministik bila layanan Gemini gagal, dan hanya melempar 422 jika struktur inputnya tidak valid (`InsightInputError`). Di bagian akhir, `app = create_app()` mengekspor instance ASGI untuk `uvicorn`.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "ai-segoro401/app/schemas.py": {
+      "overview": "Berkas ini mendefinisikan seluruh skema validasi request dan response berbasis Pydantic v2 untuk kontrak API layanan AI. Ia memastikan respons `/recommend` menjadi superset dari mock kontrak tim Data Science sehingga kompatibel dengan frontend dan backend. Dalam langkah tur ke-8, modul ini berperan sebagai lapisan pertahanan pertama yang menolak tanggal tidak valid, tipe data keliru, atau field tak dikenal sebelum menyentuh model ML.",
+      "sections": [
+        {
+          "title": "Tipe literal dan helper validasi ketat",
+          "lineRange": [
+            11,
+            52
+          ],
+          "explanation": "Bagian ini mendefinisikan tipe `DataLabel`, `RiskStatus`, dan `InputQuality`, serta dua validator khusus: `parse_iso_date()` yang hanya menerima format `YYYY-MM-DD` valid, dan `_check_history()` yang menolak array kosong, nilai `bool`, `NaN`/`Infinity`, angka negatif, atau nilai di atas `MAX_QTY`. Kelas dasar `_StrictModel` mengaktifkan `extra=\"forbid\"` dan `str_strip_whitespace=True` agar salah ketik nama field tidak diabaikan diam-diam.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Skema request prediksi, rekomendasi, dan insight",
+          "lineRange": [
+            54,
+            123
+          ],
+          "explanation": "`PredictRequest`, `RecommendItem`, `RecommendRequest`, dan `InsightRequest` mewarisi `_StrictModel` dan menerapkan validator `@field_validator(..., mode=\"before\")`. Pada `RecommendRequest`, validator `_v_unique` juga memeriksa agar tidak ada `menu_id` duplikat dalam satu batch `items`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Skema response prediksi dan rekomendasi",
+          "lineRange": [
+            125,
+            223
+          ],
+          "explanation": "Model `PredictResponse`, `Recommendation`, `RecommendSummary`, `ModelInfo`, dan `RecommendResponse` memodelkan struktur keluaran API secara eksplisit. Field opsional seperti `recommended_restock` dan `prediction_interval` bernilai `null` ketika data stok atau riwayat tidak mencukupi, sehingga sistem tidak pernah mengarang angka estimasi.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Skema response insight dan helper tanggal",
+          "lineRange": [
+            225,
+            240
+          ],
+          "explanation": "`InsightResponse` merepresentasikan keluaran narasi bisnis beserta mode (`genai` atau `deterministic_fallback`), hasil verifikasi angka, dan status cache. Fungsi `horizon_dates_for()` menghasilkan daftar tanggal `as_of + 1` hingga `as_of + days` untuk mengisi `horizon_dates`."
+        }
+      ]
+    },
+    "ai-segoro401/app/security.py": {
+      "overview": "Modul ringkas ini menangani autentikasi antar-server antara backend Node.js/Express dan layanan AI FastAPI menggunakan header `X-API-Key`. Sesuai langkah tur ke-8, ia melindungi seluruh endpoint `/api/v1/*` dengan perbandingan kunci secara constant-time sambil tetap mengizinkan mode tanpa kunci untuk pengembangan lokal.",
+      "sections": [
+        {
+          "title": "Dokumentasi modul dan definisi header",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "Mengimpor `secrets` dan `APIKeyHeader` dari `fastapi.security`. Parameter `auto_error=False` digunakan pada `_header` agar kegagalan autentikasi dapat ditangani secara manual menggunakan `ApiError` sehingga format JSON error tetap seragam dengan seluruh aplikasi."
+        },
+        {
+          "title": "Verifikasi API key constant-time",
+          "lineRange": [
+            19,
+            24
+          ],
+          "explanation": "Dependency `require_api_key` membaca `service_api_key` dari `request.app.state.settings`. Jika kosong, autentikasi dilewati untuk memudahkan pengembangan lokal; jika terisi, kunci dari header dibandingkan dengan `secrets.compare_digest()` untuk mencegah timing attack sebelum melempar `ApiError(401, \"unauthorized\", ...)`.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "ai-segoro401/app/config.py": {
+      "overview": "Berkas ini memuat konfigurasi layanan AI dari environment variable dan file `.env` lokal tanpa menyimpan kredensial di dalam kode sumber. Dalam langkah tur ke-8, `Settings` dan `load_settings()` menjadi sumber tunggal bagi path model, daftar `CORS_ORIGINS`, kunci API layanan, serta parameter timeout dan circuit breaker untuk Gemini LLM.",
+      "sections": [
+        {
+          "title": "Loader file .env dan parser tipe",
+          "lineRange": [
+            16,
+            40
+          ],
+          "explanation": "Fungsi `_load_dotenv()` membaca `.env` dengan encoding `utf-8-sig` (aman terhadap BOM Windows) dan memakai `os.environ.setdefault()` sehingga environment variable sistem yang sudah ada tidak pernah tertimpa. Helper `_float()` dan `_int()` menyediakan fallback ke nilai default jika parsing angka dari environment gagal."
+        },
+        {
+          "title": "Dataclass Settings dan fungsi load_settings",
+          "lineRange": [
+            42,
+            77
+          ],
+          "explanation": "`Settings` didefinisikan sebagai `@dataclass(frozen=True)` agar konfigurasi bersifat immutable setelah dimuat saat startup. Fungsi `load_settings()` mengisi nilai default untuk path artefak `demand_model.joblib`, CSV master menu, model Gemini (`gemini-2.5-flash`), serta ambang batas cache dan circuit breaker LLM.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "ai-segoro401/app/features.py": {
+      "overview": "Modul rekayasa fitur ini digunakan bersama oleh pipeline pelatihan (`training/train.py`) dan layanan inferensi (`app/forecaster.py`) untuk mencegah train/serve skew. Terhubung dengan langkah tur ke-9, `build_features()` mengubah deret penjualan harian menjadi fitur lag, statistik rolling, dan fitur sadar-toko yang menormalisasi target terhadap level 14 hari terakhir.",
+      "sections": [
+        {
+          "title": "Konstanta horizon dan daftar fitur",
+          "lineRange": [
+            24,
+            52
+          ],
+          "explanation": "Menetapkan batas riwayat (`HORIZON_DAYS = 3`, `MIN_HISTORY_DAYS = 14`, `MIN_FALLBACK_HISTORY_DAYS = 7`), daftar `CATEGORIES`, `LEVEL_FLOOR = 0.5`, serta urutan kolom `FEATURE_COLUMNS` dan `STORE_FEATURE_COLUMNS`. Normalisasi rasio terhadap `level` dipilih karena data simulasi memiliki tren kenaikan ~2x sehingga model pohon tidak bisa mengekstrapolasi target absolut.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Helper fitur sadar-toko dan rolling",
+          "lineRange": [
+            54,
+            78
+          ],
+          "explanation": "`_add_store_features()` menghitung tren total toko (`store_trend`, `store_trend3`), tren kategori (`cat_trend`), dan pangsa menu (`menu_share_store14`, `share_in_cat`) yang mengurangi noise per menu saat semua menu tersedia. `_grouped_rolling()` membungkus operasi rolling per `menu_id` dengan menjaga keselarasan indeks."
+        },
+        {
+          "title": "Fungsi utama build_features",
+          "lineRange": [
+            80,
+            136
+          ],
+          "explanation": "`build_features()` mengurutkan data per `(menu_id, date)`, menghitung lag relatif (`r_l0` hingga `r_l13`), rata-rata serta simpangan baku rolling (`r_m3`, `r_m7`, `r_s7`, `r_s14`), fraksi hari tanpa penjualan (`zero_frac14`), `log_level`, fitur kalender `dow_next` dan `weekend_days_in_window`, serta one-hot kategori. Jika `store_aware=True`, fitur level toko turut ditambahkan sebelum indeks dikembalikan sesuai `df.index`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Pembentuk target dan DataFrame riwayat",
+          "lineRange": [
+            138,
+            153
+          ],
+          "explanation": "`add_targets()` menjumlahkan penjualan `t+1..t+3` sebagai target pelatihan tanpa kebocoran data masa depan. `history_to_frame()` mengonversi array kuantitas harian dari request API menjadi DataFrame berindeks tanggal harian agar dapat langsung diproses oleh `build_features()`."
+        }
+      ]
+    },
+    "ai-segoro401/app/forecaster.py": {
+      "overview": "Modul ini menjalankan inferensi prediksi permintaan 3 hari dengan memilih tier model otomatis berdasarkan kelengkapan input dari API. Sesuai langkah tur ke-9, `Forecaster` memuat artefak `joblib` hasil pelatihan dan memilih antara model LightGBM sadar-toko (Tier 1), model satu menu (Tier 2), atau rata-rata bergerak riwayat pendek (Tier 3).",
+      "sections": [
+        {
+          "title": "Label model, exception, dan dataclass Forecast",
+          "lineRange": [
+            37,
+            73
+          ],
+          "explanation": "Mendefinisikan peta `MODEL_LABELS`, exception `InsufficientHistory` untuk riwayat di bawah 7 hari, dataclass `Forecast`, dan helper `split_daily()` yang membagi total prediksi 3 hari ke dalam tiga nilai harian dengan pembulatan konsisten."
+        },
+        {
+          "title": "Inisialisasi Forecaster, info, dan pembentuk Forecast",
+          "lineRange": [
+            75,
+            147
+          ],
+          "explanation": "Konstruktor `Forecaster` memuat artefak `joblib`, memeriksa kecocokan versi `scikit-learn` dan `lightgbm` melalui `_check_libs()`, serta menyediakan `info()` untuk endpoint `/model-info`. Helper `_interval()` menghitung interval prediksi 80% berbasis skala `sqrt(y)`, sedangkan `_trend()` dan `_make()` menghitung tren 7 hari terakhir terhadap 7 hari sebelumnya.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Inferensi Tier 2 dan Tier 3 (satu menu)",
+          "lineRange": [
+            148,
+            177
+          ],
+          "explanation": "`_predict_single_menu()` menolak input di bawah 7 hari, memakai rata-rata sederhana tanpa interval untuk riwayat 7–13 hari (Tier 3), dan mengembalikan estimasi 0 jika 14 hari terakhir kosong. Untuk riwayat >= 14 hari (Tier 2), ia memakai baseline `mean14` atau model satu-menu dengan `build_features(..., store_aware=False)`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Inferensi batch Tier 1 (sadar-toko)",
+          "lineRange": [
+            178,
+            233
+          ],
+          "explanation": "`predict_batch()` mengecek apakah seluruh menu katalog dikirim dan masing-masing memiliki minimal 14 hari riwayat. Jika terpenuhi, `_predict_tier1()` membangun fitur `store_aware=True` secara serentak, memprediksi rasio lewat model `lgbm_store`, lalu mengalikannya dengan `3.0 * level`; jika tidak lengkap, ia otomatis turun ke `_predict_single_menu()` sambil melampirkan `batch_warnings`.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "ai-segoro401/app/advisor.py": {
+      "overview": "Modul deterministik ini mengimplementasikan logika bisnis Smart Stock Advisor untuk menghitung jumlah restok yang disarankan dan status risiko stok setiap menu. Pada langkah tur ke-9, `advisor.py` memastikan hasil prediksi `Forecaster` diterjemahkan menjadi status `KRITIS`, `WASPADA`, atau `AMAN` yang konsisten dengan kontrak frontend dan edge cases tim Data Science.",
+      "sections": [
+        {
+          "title": "Perhitungan restok dan klasifikasi risiko",
+          "lineRange": [
+            23,
+            37
+          ],
+          "explanation": "`ceil_pred()` membulatkan ke atas nilai `predicted_3d` (yang sudah dibulatkan 1 desimal) agar konsisten dengan tampilan UI. `restock_qty()` menerapkan rumus `max(0, ceil(predicted_3d) + safety_stock - current_stock)`, sedangkan `classify_risk()` menetapkan `KRITIS` jika stok `<= safety_stock` atau `< predicted_3d`, `WASPADA` jika `< ceil(predicted_3d) + safety_stock`, dan `AMAN` selain itu.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Format narasi dasar perhitungan",
+          "lineRange": [
+            39,
+            47
+          ],
+          "explanation": "`calculation_basis()` menghasilkan string rumus yang dapat ditelusuri pengguna pada setiap rekomendasi, atau pesan penjelas bahwa restok tidak dihitung bila `current_stock` bernilai `None`."
+        }
+      ]
+    },
+    "ai-segoro401/app/insight/service.py": {
+      "overview": "Modul ini mengorkestrasi pembuatan Generative AI Business Insight berbahasa Indonesia menggunakan LLM Gemini dengan jaminan konsistensi angka. Sesuai langkah tur ke-9, `InsightService` menggabungkan ekstraksi fakta terverifikasi, caching LRU, circuit breaker, validasi ketat angka pada output LLM, dan fallback deterministik sehingga endpoint `/insight` tetap andal.",
+      "sections": [
+        {
+          "title": "Inisialisasi, status, dan circuit breaker",
+          "lineRange": [
+            39,
+            73
+          ],
+          "explanation": "`InsightService` menyimpan konfigurasi, klien LLM opsional, serta state circuit breaker (`_fail_count`, `_open_until`, `_open_kind`). Method `_record_failure()` langsung membuka sirkuit berdurasi panjang untuk error `quota` atau `auth`, sedangkan error transport (`timeout`, `network`, `http`) membuka sirkuit sementara setelah mencapai `llm_failure_threshold`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Cache LRU dengan TTL",
+          "lineRange": [
+            74,
+            90
+          ],
+          "explanation": "Menggunakan `OrderedDict` berkapasitas `CACHE_MAX = 128` untuk menyimpan hasil `genai` yang lolos validasi. `_cache_get()` memeriksa kedaluwarsa berbasis `ttl` dan memindahkan entri ke akhir untuk mempertahankan urutan LRU, sementara `_cache_put()` memangkas entri terlama saat kapasitas penuh.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Orkestrasi generate dengan validasi dan fallback",
+          "lineRange": [
+            91,
+            171
+          ],
+          "explanation": "`generate()` membangun fakta terverifikasi (`build_facts`), menghitung hash SHA-256 sebagai kunci cache, lalu memanggil `client.generate_json()` dengan `asyncio.wait_for`. Keluaran JSON LLM divalidasi lewat `validate_insight()` terhadap daftar angka dan `menu_id` yang diizinkan; jika gagal, timeout, atau sirkuit terbuka, sistem otomatis memakai `generate_fallback()` dan tetap mengembalikan status sukses.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Parser JSON dan penggabungan fakta",
+          "lineRange": [
+            173,
+            193
+          ],
+          "explanation": "`_parse()` membersihkan markdown code fence sebelum mem-parse JSON. `_merge_with_facts()` memastikan urutan dan kelengkapan `prioritas_restok` selalu dikendalikan oleh `facts` sistem, sementara LLM hanya menyumbang teks alasan (dengan fallback per item bila ada menu yang terlewat)."
+        }
+      ]
+    },
+    "ai-segoro401/training/train.py": {
+      "overview": "Skrip ini menjalankan seluruh pipeline pelatihan, pemilihan model, kalibrasi interval prediksi, dan ekspor artefak produksi `demand_model.joblib`. Dalam langkah tur ke-10, `train.py` mendemonstrasikan protokol evaluasi yang ketat—menggunakan split kronologis dengan purge, rolling-origin cross-validation di dalam data train, serta studi ablation—sebelum melatih ulang model terpilih pada seluruh data.",
+      "sections": [
+        {
+          "title": "Konstanta CV dan factory model",
+          "lineRange": [
+            54,
+            93
+          ],
+          "explanation": "Menetapkan parameter cross-validation (`FOLD_DAYS = 14`, `N_FOLDS = 3`, `INTERVAL_Q = (0.10, 0.90)`), fungsi pembuat model `make_lgbm()` dan `make_ridge()` (dengan `StandardScaler`), serta ruang pencarian hyperparameter `LGBM_GRID` dan `RIDGE_GRID`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Loader dataset dan fungsi metrik",
+          "lineRange": [
+            98,
+            129
+          ],
+          "explanation": "`load_dataset()` membaca CSV agregasi harian, memastikan grid `(menu_id, date)` lengkap tanpa celah, dan memverifikasi bahwa kolom `target_next_3d_qty` cocok dengan `add_targets()`. Fungsi `mae()`, `rmse()`, dan `metrics()` menghitung MAE, RMSE, WAPE, serta bias prediksi."
+        },
+        {
+          "title": "Persiapan fitur, split kronologis, dan lipatan CV",
+          "lineRange": [
+            134,
+            193
+          ],
+          "explanation": "`main()` membangun fitur satu-menu dan sadar-toko melalui `build_features()`, lalu memotong `train_label_end` sebesar `HORIZON_DAYS` (purge) agar jendela target latih tidak menyentuh periode test. Selanjutnya dibentuk 3 lipatan rolling-origin CV mundur dari akhir train beserta helper `fit_predict()` dan `cv_eval()` untuk memprediksi rasio terhadap `3 * level`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Evaluasi baseline, grid search, dan seleksi tier",
+          "lineRange": [
+            194,
+            295
+          ],
+          "explanation": "Bagian ini mengevaluasi tiga baseline naif, menjalankan grid search CV untuk `ridge_menu`, `lgbm_menu`, `ridge_store`, dan `lgbm_store`, serta mendokumentasikan eksperimen ablation (target absolut dan replikasi Ridge dry-run DS). Model terbaik untuk Tier 1 dan Tier 2 dipilih murni berdasarkan skor MAE rata-rata CV tanpa menyentuh data test.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Kalibrasi interval, refit produksi, dan ekspor joblib",
+          "lineRange": [
+            296,
+            392
+          ],
+          "explanation": "Menghitung kuantil residual terstandardisasi `sqrt(pred)` dari hasil out-of-fold CV untuk mengukur cakupan test, lalu menggabungkan residual CV dan holdout untuk kalibrasi produksi. Model Tier 1 dan Tier 2 kemudian dilatih ulang pada seluruh baris valid dan disimpan bersama metadata evaluasi ke `demand_model.joblib` serta `metrics.json`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Generator laporan Markdown dan CLI entrypoint",
+          "lineRange": [
+            394,
+            453
+          ],
+          "explanation": "`write_markdown_report()` menyusun tabel perbandingan model dan catatan evaluasi ke `docs/model_report.md`, sedangkan blok `__main__` menyediakan argumen CLI `--data` dan `--out`."
+        }
+      ]
+    },
+    "ai-segoro401/tests/test_api.py": {
+      "overview": "Suite pengujian pytest ini memverifikasi kontrak API, validasi input ketat, autentikasi `X-API-Key`, serta kasus batas bisnis menggunakan `TestClient` FastAPI. Sesuai langkah tur ke-10, berkas ini memastikan respons `/recommend` tetap menjadi superset mock Data Science dan seluruh skenario error `ERR-01..04` menghasilkan envelope error yang rapi tanpa traceback.",
+      "sections": [
+        {
+          "title": "Helper klien uji dan asersi error",
+          "lineRange": [
+            13,
+            45
+          ],
+          "explanation": "Menyediakan `make_client()` yang mematikan LLM dan API key secara default lewat `dataclasses.replace()`, fixture `client`, `hist`, `stock`, pembentuk payload `full_body()`, serta `assert_error()` untuk memvalidasi struktur JSON `{\"status\": \"error\", \"error\": {\"code\", \"message\", \"details\"}}`."
+        },
+        {
+          "title": "Uji sistem, rute tak dikenal, dan API key",
+          "lineRange": [
+            47,
+            78
+          ],
+          "explanation": "Memeriksa endpoint `/health`, `/openapi.json`, `/docs`, `/api/v1/model-info`, dan `/api/v1/catalog` (30 menu). `test_api_key_enforced_when_configured()` memastikan header `X-API-Key` yang salah atau hilang ditolak dengan status 401 sementara `/health` tetap terbuka.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Uji kontrak dan validasi endpoint /predict",
+          "lineRange": [
+            80,
+            136
+          ],
+          "explanation": "Menguji prediksi normal, skenario `ERR-01..04` dari kontrak DS, penolakan tanggal mustahil (`31-02-2023`, `2023-02-31`), tipe elemen salah (`bool`, `None`, `1e9`), field asing (`extra=\"forbid\"`), `menu_id` tidak dikenal, serta penandaan `riwayat_pendek` untuk input 7–13 hari.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Uji kontrak, edge case, dan validasi /recommend",
+          "lineRange": [
+            138,
+            240
+          ],
+          "explanation": "Memverifikasi bahwa respons `/recommend` mencakup seluruh key dan tipe data dari mock DS, rumus `recommended_restock` konsisten dengan `calculation_basis`, determinisme hasil, perilaku saat `current_stock` hilang (`DATA_TIDAK_LENGKAP`), penurunan ke model satu-menu pada batch parsial, serta pemindahan menu berriwayat < 7 hari ke `skipped_items`.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "ai-segoro401/Dockerfile": {
+      "overview": "Berkas konfigurasi Docker ini mengemas layanan AI FastAPI menjadi image container siap produksi berbasis `python:3.12-slim`. Pada langkah tur ke-10, `Dockerfile` menangani dependensi sistem spesifik ML—khususnya pustaka OpenMP untuk LightGBM—serta menjalankan server `uvicorn` dengan pengguna non-root dan healthcheck bawaan.",
+      "sections": [
+        {
+          "title": "Base image, dependensi sistem, dan pip install",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Memulai dari `python:3.12-slim` dan menginstal `libgomp1` yang wajib dibutuhkan oleh runtime OpenMP LightGBM. Variabel `PYTHONDONTWRITEBYTECODE=1` dan `PYTHONUNBUFFERED=1` diset, user non-root `appuser` dibuat, lalu `requirements.txt` diinstal terlebih dahulu sebelum menyalin kode aplikasi agar layer cache Docker optimal.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Penyalinan kode, healthcheck, dan perintah uvicorn",
+          "lineRange": [
+            14,
+            23
+          ],
+          "explanation": "Menyalin direktori `app`, artefak `models`, dan CSV master menu dengan kepemilikan `appuser`, lalu beralih ke `USER appuser`. `HEALTHCHECK` memeriksa endpoint `/health` secara berkala, dan `CMD` menjalankan `uvicorn app.main:app` pada `$PORT` (default `7860`) dengan `--proxy-headers` untuk kompatibilitas reverse proxy cloud.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "ai-segoro401/render.yaml": {
+      "overview": "Berkas Blueprint Render ini mendefinisikan infrastruktur deployment layanan web Docker `warkop-segoro401-ai` di platform Render. Terhubung dengan langkah tur ke-10, ia menghubungkan image Docker layanan AI dengan endpoint `/health`, auto-deploy, serta deklarasi variabel lingkungan rahasia (`SERVICE_API_KEY` dan `GEMINI_API_KEY`) yang diisi langsung di dashboard Render.",
+      "sections": [
+        {
+          "title": "Definisi layanan web Docker di Render",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Mendeklarasikan layanan bertipe `web` bernama `warkop-segoro401-ai` dengan runtime `docker`, paket `free`, jalur pemeriksaan kesehatan `/health`, dan `autoDeploy: true`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Variabel lingkungan dan rahasia layanan",
+          "lineRange": [
+            10,
+            20
+          ],
+          "explanation": "Menandai `SERVICE_API_KEY` dan `GEMINI_API_KEY` dengan `sync: false` agar nilai rahasia tidak pernah tersimpan di repositori Git, serta menetapkan nilai default `LLM_PROVIDER`, `GEMINI_MODEL`, dan `LLM_TIMEOUT_SECONDS`.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "src/components/BottomNav.jsx": {
+      "overview": "Komponen navigasi bawah (bottom navigation bar) responsif untuk perangkat mobile yang menampilkan menu sesuai peran kasir atau pemilik.",
+      "sections": []
+    },
+    "src/components/MenuIllustration.jsx": {
+      "overview": "Komponen ilustrasi SVG dan gaya visual kartu menu berdasarkan ID dan kategori produk makanan atau minuman.",
+      "sections": []
+    },
+    "src/components/OmzetChart.jsx": {
+      "overview": "Komponen grafik SVG interaktif untuk memvisualisasikan tren omzet historis dan prediksi omzet masa depan.",
+      "sections": []
+    },
+    "src/components/SimulasiBadge.jsx": {
+      "overview": "Komponen badge penanda visual yang menunjukkan bahwa data atau mode aplikasi sedang berjalan dalam mode simulasi/mock.",
+      "sections": []
+    },
+    "src/components/Skeleton.jsx": {
+      "overview": "Komponen loading placeholder (skeleton screen) yang merender baris animasi saat data sedang dimuat.",
+      "sections": []
+    },
+    "src/components/Toast.jsx": {
+      "overview": "Provider notifikasi toast yang mengelola antrean pesan notifikasi sementara dan menampilkannya di antarmuka pengguna.",
+      "sections": []
+    },
+    "src/components/toastContext.js": {
+      "overview": "Definisi React Context dan custom hook useToast untuk memicu notifikasi toast dari komponen mana pun.",
+      "sections": []
+    },
+    "src/data/mockData.js": {
+      "overview": "Kumpulan data tiruan (mock) untuk produk, transaksi, omzet per periode, dan rekomendasi stok untuk mode simulasi tanpa backend.",
+      "sections": []
+    },
+    "src/pages/Login.jsx": {
+      "overview": "Halaman autentikasi yang mendukung login kasir menggunakan username/password dan login pemilik menggunakan PIN.",
+      "sections": []
+    },
+    "src/pages/Omzet.jsx": {
+      "overview": "Halaman laporan omzet yang menampilkan metrik pendapatan dan grafik perbandingan omzet historis serta prediksi per periode.",
+      "sections": []
+    },
+    "src/pages/Riwayat.jsx": {
+      "overview": "Halaman riwayat transaksi untuk melihat daftar penjualan, memfilter riwayat, menghapus transaksi tertentu, atau mereset riwayat dengan PIN.",
+      "sections": []
+    },
+    "src/pages/Stok.jsx": {
+      "overview": "Halaman manajemen inventaris stok untuk memantau status ketersediaan bahan/produk, menambah stok, dan membuat produk baru.",
+      "sections": []
+    },
+    "src/services/helpers.js": {
+      "overview": "Kumpulan fungsi pembantu layanan API untuk simulasi delay, ekstraksi pesan error, unwrapping respons list, serta normalisasi data produk dan advisor.",
+      "sections": []
+    },
+    "src/services/stok.js": {
+      "overview": "Layanan API manajemen stok untuk mengambil daftar produk, menambah jumlah stok menu, dan membuat produk baru.",
+      "sections": []
+    },
+    "src/utils/format.js": {
+      "overview": "Utilitas pemformatan nilai mata uang Rupiah serta tanggal dan waktu sesuai standar lokal Indonesia (id-ID).",
+      "sections": []
+    },
+    "ai-segoro401/app/__init__.py": {
+      "overview": "Penanda paket Python untuk modul utama aplikasi AI Segoro 401.",
+      "sections": []
+    },
+    "ai-segoro401/app/catalog.py": {
+      "overview": "Pengelola katalog master menu yang memuat data item menu, harga satuan, dan safety stock dari berkas CSV.",
+      "sections": []
+    },
+    "ai-segoro401/app/errors.py": {
+      "overview": "Definisi kelas ApiError dan handler pengecualian FastAPI untuk menghasilkan amplop respons error berbahasa Indonesia yang seragam.",
+      "sections": []
+    },
+    "ai-segoro401/app/insight/facts.py": {
+      "overview": "Pembangun objek FAKTA terverifikasi dari hasil rekomendasi dan ringkasan KPI sebagai sumber kebenaran tunggal bagi narasi AI.",
+      "sections": []
+    },
+    "ai-segoro401/app/insight/fallback.py": {
+      "overview": "Generator narasi bisnis deterministik tanpa LLM sebagai cadangan saat layanan AI tidak tersedia, timeout, atau gagal validasi.",
+      "sections": []
+    },
+    "ai-segoro401/app/insight/llm.py": {
+      "overview": "Klien REST asinkron untuk Gemini API dengan pengelolaan header otentikasi aman dan klasifikasi error untuk mekanisme circuit breaker.",
+      "sections": []
+    },
+    "ai-segoro401/app/insight/prompt.py": {
+      "overview": "Definisi system prompt dan pembangun user prompt terstruktur berbahasa Indonesia dengan aturan ketat anti-halusinasi angka.",
+      "sections": []
+    },
+    "ai-segoro401/app/insight/render.py": {
+      "overview": "Perender teks akhir insight bisnis yang menggabungkan narasi dengan angka restok dan estimasi terverifikasi dari template FAKTA.",
+      "sections": []
+    },
+    "ai-segoro401/app/insight/validator.py": {
+      "overview": "Validator konsistensi angka yang mengekstrak token numerik format Indonesia dari keluaran LLM dan memastikannya cocok dengan FAKTA.",
+      "sections": []
+    },
+    "ai-segoro401/app/text.py": {
+      "overview": "Utilitas pemformatan angka, mata uang Rupiah, dan teks disclaimer untuk data simulasi maupun data riil.",
+      "sections": []
+    },
+    "ai-segoro401/tests/conftest.py": {
+      "overview": "Konfigurasi fixture Pytest bersama untuk memuat dataset simulasi harian, katalog menu, forecaster, dan data kontrak mock.",
+      "sections": []
+    },
+    "ai-segoro401/tests/test_advisor_and_features.py": {
+      "overview": "Suite pengujian unit untuk memverifikasi logika restok Smart Stock Advisor dan sifat kausal fitur agar bebas kebocoran data.",
+      "sections": []
+    },
+    "ai-segoro401/tests/test_forecaster.py": {
+      "overview": "Suite pengujian model forecaster untuk memastikan paritas train/serve, pemilihan tier model, dan akurasi terhadap baseline naif.",
+      "sections": []
+    },
+    "ai-segoro401/tests/test_insight.py": {
+      "overview": "Suite pengujian menyeluruh untuk modul insight: validasi angka, fallback deterministik, circuit breaker, dan integrasi klien Gemini.",
+      "sections": []
+    },
+    "backend-segoro401/database/seed_demo_history.js": {
+      "overview": "Skrip seeder yang mengisi 14 hari terakhir riwayat transaksi simulasi berawalan kode DEMO- dari file CSV AI ke tabel transactions dan transaction_details untuk demo Smart Stock Advisor.",
+      "sections": []
+    },
+    "backend-segoro401/src/controllers/authController.js": {
+      "overview": "Controller autentikasi yang menangani login berbasis username/password, login PIN pemilik, pengambilan profil pengguna aktif, dan pembaruan nama profil.",
+      "sections": []
+    },
+    "backend-segoro401/src/controllers/productController.js": {
+      "overview": "Controller manajemen produk dan menu yang menyediakan pengambilan daftar produk, pembuatan produk baru, serta fungsi penambahan stok internal.",
+      "sections": []
+    },
+    "backend-segoro401/src/controllers/reportController.js": {
+      "overview": "Controller laporan keuangan yang menghitung ringkasan omzet penjualan dari tabel transaksi.",
+      "sections": []
+    },
+    "backend-segoro401/src/routes/advisorRoutes.js": {
+      "overview": "Definisi route Express untuk endpoint Smart Stock Advisor yang dilindungi middleware autentikasi JWT.",
+      "sections": []
+    },
+    "backend-segoro401/src/routes/productRoutes.js": {
+      "overview": "Definisi route Express untuk daftar produk (terautentikasi) dan pembuatan produk baru (khusus peran pemilik).",
+      "sections": []
+    },
+    "backend-segoro401/src/routes/reportRoutes.js": {
+      "overview": "Definisi route Express untuk endpoint laporan omzet yang dilindungi middleware autentikasi.",
+      "sections": []
+    },
+    "backend-segoro401/src/routes/stockRoutes.js": {
+      "overview": "Definisi route Express untuk endpoint penambahan stok produk yang dilindungi middleware autentikasi.",
+      "sections": []
+    },
+    "backend-segoro401/src/routes/transactionRoutes.js": {
+      "overview": "Definisi route Express untuk operasi CRUD transaksi penjualan (ambil, buat, reset, hapus) dengan proteksi autentikasi.",
+      "sections": []
+    },
+    "backend-segoro401/src/seedUsers.js": {
+      "overview": "Skrip CLI inisialisasi akun pengguna awal (pemilik dan kasir) dengan hashing password bcrypt berdasarkan kredensial di .env.",
+      "sections": []
+    },
+    "ai-segoro401/.dockerignore": {
+      "overview": "Menentukan daftar file dan direktori yang dikecualikan dari konteks build Docker untuk layanan AI Segoro401, termasuk virtual environment, cache Python, pengujian, pelatihan, dokumentasi, dan dataset agregasi.",
+      "sections": []
+    },
+    ".oxlintrc.json": {
+      "overview": "Konfigurasi linter Oxlint yang mengaktifkan plugin react dan oxc serta aturan react/rules-of-hooks dan react/only-export-components.",
+      "sections": []
+    },
+    "index.html": {
+      "overview": "Dokumen HTML utama untuk aplikasi Kasir Pintar — Warung Kopi Segoro 401 yang memuat font Inter, elemen root, dan skrip modul /src/main.jsx.",
+      "sections": []
+    },
+    "ai-segoro401/.env.example": {
+      "overview": "Templat konfigurasi variabel lingkungan untuk layanan AI FastAPI, mencakup kunci API layanan, penyedia serta model Gemini, batas waktu LLM, cache TTL, circuit breaker, dan origin CORS.",
+      "sections": []
+    },
+    "ai-segoro401/requirements-dev.txt": {
+      "overview": "Daftar dependensi pengembangan dan pengujian Python untuk layanan AI yang mewarisi requirements.txt serta menambahkan pytest 8.4.1.",
+      "sections": []
+    },
+    "ai-segoro401/requirements.txt": {
+      "overview": "Daftar dependensi runtime Python yang dipin untuk layanan AI, meliputi FastAPI, Uvicorn, Pydantic, httpx, NumPy, Pandas, scikit-learn, LightGBM, dan joblib.",
+      "sections": []
+    },
+    "ai-segoro401/docs/DEPLOY.md": {
+      "overview": "Panduan deployment layanan AI menggunakan Docker di Render atau demo lokal sementara, lengkap dengan daftar variabel lingkungan dan catatan operasional.",
+      "sections": []
+    },
+    "ai-segoro401/docs/PANDUAN_FS.md": {
+      "overview": "Panduan praktis bagi tim Full-Stack untuk men-deploy dan mengintegrasikan layanan AI dari backend, termasuk contoh pemanggilan endpoint /recommend dan /insight, penanganan error, serta troubleshooting masalah umum.",
+      "sections": []
+    },
+    "ai-segoro401/docs/laporan_pengujian.md": {
+      "overview": "Laporan hasil pengujian modul AI yang merangkum pemetaan rencana pengujian, evaluasi kualitas model dan keamanan, cakupan yang belum diuji, serta hasil uji live Gemini menggunakan demo_client.py.",
+      "sections": []
+    },
+    "ai-segoro401/docs/model_report.md": {
+      "overview": "Laporan evaluasi performa model machine learning yang dihasilkan secara otomatis oleh skrip training/train.py.",
+      "sections": []
+    },
+    "ai-segoro401/reference_ds/ae_edge_cases.json": {
+      "overview": "Mendefinisikan kumpulan skenario edge-case dan penanganan galat untuk pengujian logika restok serta validasi payload API pada layanan AI Engine (AE).",
+      "sections": []
+    },
+    "ai-segoro401/reference_ds/data_contract_summary.json": {
+      "overview": "Menetapkan kontrak data referensi Warkop Segoro 401 termasuk kebijakan pemisahan data kronologis 80/20, spesifikasi fitur AI Engine, contoh skema transaksi, dan spesifikasi endpoint stok langsung.",
+      "sections": []
+    },
+    "ai-segoro401/reference_ds/mock_ae_response.json": {
+      "overview": "Menyediakan contoh respons JSON tiruan (mock) dari model baseline moving average 7 hari yang berisi ringkasan status stok dan rekomendasi restok 3 hari untuk 30 menu sebelum integrasi FastAPI AE.",
+      "sections": []
+    },
+    "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json": {
+      "overview": "Menyimpan ringkasan metrik KPI utama, kategori teratas, 5 menu dengan omzet tertinggi, pola waktu, dan stabilitas permintaan dari data simulasi periode Januari hingga Juni 2023 untuk kebutuhan visualisasi.",
+      "sections": []
+    },
+    "ai-segoro401/tests/fixtures/ae_edge_cases.json": {
+      "overview": "Data fixture pengujian berisi kumpulan skenario edge-case logika restock dan payload API tidak valid untuk validasi penanganan error pada layanan AI Engine.",
+      "sections": []
+    },
+    "ai-segoro401/tests/fixtures/mock_ae_response.json": {
+      "overview": "Respons mock JSON pra-integrasi yang mensimulasikan output endpoint rekomendasi restock FastAPI AI Engine menggunakan baseline Moving Average 7 hari untuk 30 menu.",
+      "sections": []
+    },
+    "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json": {
+      "overview": "Data fixture ringkasan insight dan KPI utama simulasi Warung Kopi Segoro 401 selama 181 hari, mencakup kategori teratas, top 5 menu omzet, pola waktu, dan stabilitas permintaan.",
+      "sections": []
+    },
+    ".ua/config.json": {
+      "overview": "Konfigurasi bahasa output untuk alat analisis kode Understand-Anything yang menetapkan bahasa Indonesia (id).",
+      "sections": []
+    },
+    "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx": {
+      "overview": "Dokumen logbook kegiatan program ASAH 2026 milik Kiel Alfarez Limbong dalam format Microsoft Word.",
+      "sections": []
+    },
+    "ai-segoro401/app/insight/__init__.py": {
+      "overview": "File penanda paket Python kosong untuk modul insight pada layanan AI Segoro 401.",
+      "sections": []
+    },
+    "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv": {
+      "overview": "Dataset simulasi agregasi penjualan harian per menu (5.430 baris) lengkap dengan fitur lag, rolling mean, dan target permintaan 3 hari ke depan untuk pelatihan serta evaluasi model.",
+      "sections": []
+    },
+    "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv": {
+      "overview": "Tabel data master menu simulasi Warung Kopi Segoro 401 berisi daftar menu, kategori, harga satuan, rata-rata penjualan harian, safety stock, dan stok awal.",
+      "sections": []
+    },
+    "ai-segoro401/models/demand_model.joblib": {
+      "overview": "Artefak model machine learning terlatih yang diserialisasi dalam format joblib untuk memprediksi permintaan menu 3 hari ke depan.",
+      "sections": []
+    },
+    "ai-segoro401/models/metrics.json": {
+      "overview": "Metadata hasil evaluasi dan seleksi model prediksi permintaan (v1.0.0), mencakup metrik cross-validation, perbandingan baseline, kalibrasi interval, dan feature importance.",
+      "sections": []
+    },
+    "ai-segoro401/reference_ds/fallback_insight_ds_original.py": {
+      "overview": "Skrip referensi Data Science untuk menghasilkan narasi business insight deterministik sebagai fallback ketika API GenAI gagal atau timeout.",
+      "sections": []
+    },
+    "ai-segoro401/scripts/__init__.py": {
+      "overview": "File penanda paket Python kosong untuk direktori skrip utilitas layanan AI Segoro 401.",
+      "sections": []
+    },
+    "ai-segoro401/scripts/demo_client.py": {
+      "overview": "Klien CLI demonstrasi untuk menguji alur end-to-end layanan AI Segoro 401 (/health, /api/v1/recommend, dan /api/v1/insight) menggunakan data simulasi CSV.",
+      "sections": []
+    },
+    "ai-segoro401/tests/__init__.py": {
+      "overview": "File penanda paket Python kosong untuk direktori pengujian layanan AI Segoro 401.",
+      "sections": []
+    },
+    "ai-segoro401/training/__init__.py": {
+      "overview": "File penanda paket Python kosong untuk direktori pelatihan model machine learning layanan AI Segoro 401.",
+      "sections": []
+    },
+    "backend-segoro401/.env.example": {
+      "overview": "Templat variabel lingkungan untuk backend Express Segoro 401 yang mencakup konfigurasi port, CORS, database MySQL, JWT, kredensial awal, serta koneksi layanan AI.",
+      "sections": []
+    },
+    "backend-segoro401/package.json": {
+      "overview": "Manifes paket Node.js untuk backend aplikasi kasir Warung Kopi Segoro 401 yang mendefinisikan skrip start/dev serta dependensi Express, MySQL2, JWT, dan bcryptjs.",
+      "sections": []
+    },
+    "src/index.css": {
+      "overview": "Stylesheet global aplikasi frontend React yang mendefinisikan palet warna desain Warung Segoro 401, token halaman Kasir (POS), tipografi, serta gaya komponen UI.",
+      "sections": []
+    },
+    "vite.config.js": {
+      "overview": "Konfigurasi bundler Vite minimal untuk proyek frontend React yang mengaktifkan plugin @vitejs/plugin-react.",
+      "sections": []
+    }
+  }
+}

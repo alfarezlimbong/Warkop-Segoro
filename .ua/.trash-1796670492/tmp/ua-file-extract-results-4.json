@@ -1,0 +1,124 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [
+    "ai-segoro401/.dockerignore"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 1,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "results": [
+    {
+      "path": "ai-segoro401/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra",
+      "totalLines": 23,
+      "nonEmptyLines": 18,
+      "services": [
+        {
+          "name": "python",
+          "image": "python:3.12-slim",
+          "ports": [
+            7860
+          ],
+          "startLine": 1,
+          "endLine": 24
+        }
+      ],
+      "steps": [
+        {
+          "name": "FROM python:3.12-slim",
+          "startLine": 1,
+          "endLine": 1
+        },
+        {
+          "name": "RUN apt-get update && apt-get install -y --no-install-recommends",
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1",
+          "startLine": 7,
+          "endLine": 7
+        },
+        {
+          "name": "RUN useradd -m -u 1000 appuser",
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "WORKDIR /home/appuser/app",
+          "startLine": 9,
+          "endLine": 9
+        },
+        {
+          "name": "COPY requirements.txt .",
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "RUN pip install --no-cache-dir -r requirements.txt",
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "COPY --chown=appuser:appuser app ./app",
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "COPY --chown=appuser:appuser models ./models",
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "COPY --chown=appuser:appuser data/simulasi_master_menu_warkop_seg",
+          "startLine": 16,
+          "endLine": 16
+        },
+        {
+          "name": "USER appuser",
+          "startLine": 18,
+          "endLine": 18
+        },
+        {
+          "name": "ENV PORT=7860",
+          "startLine": 20,
+          "endLine": 20
+        },
+        {
+          "name": "EXPOSE 7860",
+          "startLine": 21,
+          "endLine": 21
+        },
+        {
+          "name": "HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD python -c",
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "CMD [\"sh\", \"-c\", \"uvicorn app.main:app --host 0.0.0.0 --port ${P",
+          "startLine": 23,
+          "endLine": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "serviceCount": 1,
+        "stepCount": 15
+      }
+    }
+  ]
+}

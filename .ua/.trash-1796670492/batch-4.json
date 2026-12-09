@@ -1,0 +1,56 @@
+{
+  "nodes": [
+    {
+      "id": "service:ai-segoro401/.dockerignore",
+      "type": "service",
+      "name": ".dockerignore",
+      "filePath": "ai-segoro401/.dockerignore",
+      "summary": "Menentukan daftar file dan direktori yang dikecualikan dari konteks build Docker untuk layanan AI Segoro401, termasuk virtual environment, cache Python, pengujian, pelatihan, dokumentasi, dan dataset agregasi.",
+      "tags": ["containerization", "configuration", "infrastructure", "docker"],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:ai-segoro401/Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "ai-segoro401/Dockerfile",
+      "summary": "Konfigurasi build image Docker berbasis python:3.12-slim untuk layanan AI Segoro401 yang menginstal runtime OpenMP untuk LightGBM, dependensi Python, kode FastAPI, model ML, dan data menu master, lalu menjalankan uvicorn pada port 7860.",
+      "tags": ["containerization", "infrastructure", "deployment", "fastapi"],
+      "complexity": "moderate",
+      "languageNotes": "Menggunakan pengguna non-root (appuser), menginstal libgomp1 untuk runtime OpenMP LightGBM, serta mendukung variabel lingkungan PORT dengan nilai bawaan 7860 dan HEALTHCHECK."
+    },
+    {
+      "id": "service:ai-segoro401/Dockerfile:python",
+      "type": "service",
+      "name": "python",
+      "filePath": "ai-segoro401/Dockerfile",
+      "lineRange": [1, 24],
+      "summary": "Tahap layanan container utama berbasis image python:3.12-slim yang mengekspos port 7860 dan menjalankan server ASGI uvicorn untuk aplikasi FastAPI ai-segoro401.",
+      "tags": ["containerization", "service", "python", "uvicorn"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "service:ai-segoro401/.dockerignore",
+      "target": "service:ai-segoro401/Dockerfile",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:ai-segoro401/Dockerfile",
+      "target": "service:ai-segoro401/Dockerfile:python",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "service:ai-segoro401/Dockerfile",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

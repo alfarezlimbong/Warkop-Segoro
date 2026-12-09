@@ -1,0 +1,28 @@
+{
+  "projectRoot": "c:/frontend-segoro3/frontend-segoro",
+  "batchFiles": [
+    {
+      "path": "ai-segoro401/tests/fixtures/ae_edge_cases.json",
+      "language": "json",
+      "sizeLines": 123,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/tests/fixtures/mock_ae_response.json",
+      "language": "json",
+      "sizeLines": 865,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "language": "json",
+      "sizeLines": 100,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "ai-segoro401/tests/fixtures/ae_edge_cases.json": [],
+    "ai-segoro401/tests/fixtures/mock_ae_response.json": [],
+    "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json": []
+  }
+}

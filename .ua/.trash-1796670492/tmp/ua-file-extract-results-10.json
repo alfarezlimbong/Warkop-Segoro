@@ -1,0 +1,902 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 12,
+  "filesSkipped": [
+    "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+    "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+    "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+    "ai-segoro401/models/demand_model.joblib",
+    "src/index.css"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 12,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 7,
+      "failed": 0,
+      "skipped": 5
+    }
+  },
+  "results": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 1,
+      "nonEmptyLines": 1,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 0
+      }
+    },
+    {
+      "path": "ai-segoro401/app/insight/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "ai-segoro401/models/metrics.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 253,
+      "nonEmptyLines": 253,
+      "sections": [
+        {
+          "heading": "model_version",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "cv_folds",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "baselines",
+          "level": 1,
+          "line": 17
+        },
+        {
+          "heading": "candidates",
+          "level": 1,
+          "line": 40
+        },
+        {
+          "heading": "selection",
+          "level": 1,
+          "line": 153
+        },
+        {
+          "heading": "interval_calibration",
+          "level": 1,
+          "line": 163
+        },
+        {
+          "heading": "tier1_test_by_category",
+          "level": 1,
+          "line": 191
+        },
+        {
+          "heading": "test_target_summary",
+          "level": 1,
+          "line": 217
+        },
+        {
+          "heading": "improvement_tier1",
+          "level": 1,
+          "line": 222
+        },
+        {
+          "heading": "tier1_feature_importance_gain_pct",
+          "level": 1,
+          "line": 228
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 10
+      }
+    },
+    {
+      "path": "ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 87,
+      "nonEmptyLines": 74,
+      "functions": [
+        {
+          "name": "format_rupiah",
+          "startLine": 14,
+          "endLine": 15,
+          "params": [
+            "nominal"
+          ]
+        },
+        {
+          "name": "generate_fallback_insight",
+          "startLine": 18,
+          "endLine": 75,
+          "params": [
+            "kpi_summary",
+            "ae_payload",
+            "top_n_restock"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "format_rupiah",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "generate_fallback_insight",
+          "line": 18,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "format_rupiah",
+          "callee": "f\"Rp{nominal:,.0f}\".replace",
+          "lineNumber": 15
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "ae_payload.get",
+          "lineNumber": 23
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "sorted",
+          "lineNumber": 24
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "r.get",
+          "lineNumber": 25
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "sum",
+          "lineNumber": 29
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "r.get",
+          "lineNumber": 29
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "sum",
+          "lineNumber": 30
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "r.get",
+          "lineNumber": 30
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "sum",
+          "lineNumber": 31
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "r.get",
+          "lineNumber": 31
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "kpi_summary.get",
+          "lineNumber": 33
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "int",
+          "lineNumber": 34
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "kpi.get",
+          "lineNumber": 34
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "kpi.get",
+          "lineNumber": 34
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "float",
+          "lineNumber": 35
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "kpi.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "kpi.get",
+          "lineNumber": 35
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "int",
+          "lineNumber": 36
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "kpi.get",
+          "lineNumber": 36
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "kpi.get",
+          "lineNumber": 36
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "ae_payload.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "baris_prioritas.append",
+          "lineNumber": 41
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "format_rupiah",
+          "lineNumber": 51
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "format_rupiah",
+          "lineNumber": 51
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "len",
+          "lineNumber": 53
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "len",
+          "lineNumber": 55
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "\"\\n\".join",
+          "lineNumber": 57
+        },
+        {
+          "caller": "generate_fallback_insight",
+          "callee": "len",
+          "lineNumber": 73
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "ai-segoro401/scripts/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "ai-segoro401/scripts/demo_client.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 65,
+      "nonEmptyLines": 52,
+      "functions": [
+        {
+          "name": "build_payload",
+          "startLine": 23,
+          "endLine": 31,
+          "params": [
+            "as_of",
+            "days"
+          ]
+        },
+        {
+          "name": "main",
+          "startLine": 34,
+          "endLine": 61,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "build_payload",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "main",
+          "line": 34,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "build_payload",
+          "callee": "pd.read_csv",
+          "lineNumber": 24
+        },
+        {
+          "caller": "build_payload",
+          "callee": "df[df[\"date\"] <= pd.Timestamp(as_of)].sort_values",
+          "lineNumber": 25
+        },
+        {
+          "caller": "build_payload",
+          "callee": "pd.Timestamp",
+          "lineNumber": 25
+        },
+        {
+          "caller": "build_payload",
+          "callee": "json.loads",
+          "lineNumber": 26
+        },
+        {
+          "caller": "build_payload",
+          "callee": "(ROOT / \"reference_ds\" / \"mock_ae_response.json\").read_text",
+          "lineNumber": 26
+        },
+        {
+          "caller": "build_payload",
+          "callee": "g[\"daily_qty\"].tail(days).astype(int).tolist",
+          "lineNumber": 28
+        },
+        {
+          "caller": "build_payload",
+          "callee": "g[\"daily_qty\"].tail(days).astype",
+          "lineNumber": 28
+        },
+        {
+          "caller": "build_payload",
+          "callee": "g[\"daily_qty\"].tail",
+          "lineNumber": 28
+        },
+        {
+          "caller": "build_payload",
+          "callee": "int",
+          "lineNumber": 28
+        },
+        {
+          "caller": "build_payload",
+          "callee": "df.groupby",
+          "lineNumber": 29
+        },
+        {
+          "caller": "main",
+          "callee": "argparse.ArgumentParser",
+          "lineNumber": 35
+        },
+        {
+          "caller": "main",
+          "callee": "ap.add_argument",
+          "lineNumber": 36
+        },
+        {
+          "caller": "main",
+          "callee": "os.environ.get",
+          "lineNumber": 36
+        },
+        {
+          "caller": "main",
+          "callee": "ap.add_argument",
+          "lineNumber": 37
+        },
+        {
+          "caller": "main",
+          "callee": "os.environ.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "main",
+          "callee": "ap.add_argument",
+          "lineNumber": 38
+        },
+        {
+          "caller": "main",
+          "callee": "ap.parse_args",
+          "lineNumber": 39
+        },
+        {
+          "caller": "main",
+          "callee": "json.loads",
+          "lineNumber": 41
+        },
+        {
+          "caller": "main",
+          "callee": "(ROOT / \"reference_ds\" / \"ringkasan_insight_visualisasi_warkop_segoro401.json\").read_text",
+          "lineNumber": 41
+        },
+        {
+          "caller": "main",
+          "callee": "httpx.Client",
+          "lineNumber": 43
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "c.get(\"/health\").json",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "c.get",
+          "lineNumber": 44
+        },
+        {
+          "caller": "main",
+          "callee": "c.post",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "build_payload",
+          "lineNumber": 45
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 46
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 48
+        },
+        {
+          "caller": "main",
+          "callee": "r.json",
+          "lineNumber": 50
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 51
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 52
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 54
+        },
+        {
+          "caller": "main",
+          "callee": "c.post",
+          "lineNumber": 55
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 56
+        },
+        {
+          "caller": "main",
+          "callee": "r2.json",
+          "lineNumber": 57
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "j.get",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "j.get",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "j.get(\"validation\", {}).get",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "j.get",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "j.get",
+          "lineNumber": 58
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 59
+        },
+        {
+          "caller": "main",
+          "callee": "print",
+          "lineNumber": 60
+        },
+        {
+          "caller": "main",
+          "callee": "j.get",
+          "lineNumber": 60
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "ai-segoro401/tests/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "ai-segoro401/training/__init__.py",
+      "language": "python",
+      "fileCategory": "code",
+      "totalLines": 1,
+      "nonEmptyLines": 0,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/.env.example",
+      "language": "config",
+      "fileCategory": "config",
+      "totalLines": 19,
+      "nonEmptyLines": 15,
+      "definitions": [
+        {
+          "name": "PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 1,
+          "endLine": 1
+        },
+        {
+          "name": "CLIENT_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 2,
+          "endLine": 2
+        },
+        {
+          "name": "DB_HOST",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "DB_PORT",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 5,
+          "endLine": 5
+        },
+        {
+          "name": "DB_USER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 6,
+          "endLine": 6
+        },
+        {
+          "name": "DB_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 7,
+          "endLine": 7
+        },
+        {
+          "name": "DB_NAME",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "JWT_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 10,
+          "endLine": 10
+        },
+        {
+          "name": "JWT_EXPIRES_IN",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "OWNER_PIN",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        },
+        {
+          "name": "INITIAL_OWNER_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "INITIAL_CASHIER_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "AI_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 18,
+          "endLine": 18
+        },
+        {
+          "name": "AI_API_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 19,
+          "endLine": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 14
+      }
+    },
+    {
+      "path": "backend-segoro401/database/schema.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 105,
+      "nonEmptyLines": 96,
+      "definitions": [
+        {
+          "name": "users",
+          "kind": "table",
+          "fields": [
+            "id",
+            "nama",
+            "username",
+            "password",
+            "role",
+            "created_at"
+          ],
+          "startLine": 7,
+          "endLine": 14
+        },
+        {
+          "name": "categories",
+          "kind": "table",
+          "fields": [
+            "id",
+            "nama"
+          ],
+          "startLine": 16,
+          "endLine": 19
+        },
+        {
+          "name": "products",
+          "kind": "table",
+          "fields": [
+            "id",
+            "category_id",
+            "nama",
+            "harga",
+            "stok",
+            "stok_aman",
+            "satuan"
+          ],
+          "startLine": 21,
+          "endLine": 30
+        },
+        {
+          "name": "transactions",
+          "kind": "table",
+          "fields": [
+            "id",
+            "kode_transaksi",
+            "user_id",
+            "total",
+            "bayar",
+            "kembalian",
+            "payment_method",
+            "created_at"
+          ],
+          "startLine": 32,
+          "endLine": 42
+        },
+        {
+          "name": "transaction_details",
+          "kind": "table",
+          "fields": [
+            "id",
+            "transaction_id",
+            "product_id",
+            "qty",
+            "harga_satuan",
+            "subtotal"
+          ],
+          "startLine": 44,
+          "endLine": 53
+        },
+        {
+          "name": "stock_movements",
+          "kind": "table",
+          "fields": [
+            "id",
+            "product_id",
+            "user_id",
+            "transaction_id",
+            "tipe",
+            "jumlah",
+            "keterangan",
+            "created_at"
+          ],
+          "startLine": 55,
+          "endLine": 67
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 6
+      }
+    },
+    {
+      "path": "backend-segoro401/package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 26,
+      "nonEmptyLines": 25,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "description",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "main",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 7
+        },
+        {
+          "heading": "keywords",
+          "level": 1,
+          "line": 11
+        },
+        {
+          "heading": "author",
+          "level": 1,
+          "line": 12
+        },
+        {
+          "heading": "license",
+          "level": 1,
+          "line": 13
+        },
+        {
+          "heading": "type",
+          "level": 1,
+          "line": 14
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 15
+        },
+        {
+          "heading": "devDependencies",
+          "level": 1,
+          "line": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "vite.config.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

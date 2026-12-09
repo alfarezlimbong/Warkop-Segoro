@@ -1,0 +1,117 @@
+[
+  {
+    "order": 1,
+    "title": "Gambaran Proyek & Kontrak API",
+    "description": "Proyek ini adalah aplikasi full-stack untuk sistem kasir (POS), manajemen stok, dan penasihat inventaris cerdas Warkop Segoro 401. Dimulai dari dokumentasi utama dan kontrak API, kita dapat melihat bagaimana frontend React + Vite terhubung ke backend Node.js/Express serta layanan AI FastAPI melalui endpoint /recommend, /predict, dan /insight.",
+    "nodeIds": [
+      "document:README.md",
+      "document:ai-segoro401/README.md",
+      "document:ai-segoro401/docs/API_CONTRACT.md",
+      "config:package.json"
+    ]
+  },
+  {
+    "order": 2,
+    "title": "Titik Masuk Frontend & Perutean",
+    "description": "Setelah memahami arsitektur umumnya, mari lihat bagaimana antarmuka pengguna dimulai di sisi klien. Berkas main.jsx me-render komponen root App.jsx ke DOM, lalu App.jsx membungkus seluruh rute aplikasi dengan ToastProvider, BrowserRouter, dan ProtectedRoute agar akses halaman dibatasi sesuai peran pengguna (kasir atau pemilik).",
+    "nodeIds": [
+      "file:src/main.jsx",
+      "file:src/App.jsx",
+      "file:src/routes/ProtectedRoute.jsx"
+    ],
+    "languageLesson": "Pada React Router, komponen pembungkus seperti ProtectedRoute bertindak sebagai route guard yang memeriksa token autentikasi dan peran sebelum merender halaman tujuan, mencegah akses tidak sah di sisi UI."
+  },
+  {
+    "order": 3,
+    "title": "Antarmuka Kasir, Dashboard & Advisor",
+    "description": "Di atas fondasi perutean tersebut, aplikasi menyediakan halaman-halaman utama yang berbagi kerangka navigasi responsif dari layout.jsx. Halaman POS.jsx menangani transaksi kasir dan keranjang belanja, Dashboard.jsx menyajikan ringkasan omzet serta peringatan stok, sedangkan StockAdvisor.jsx menampilkan rekomendasi restok dari layanan AI.",
+    "nodeIds": [
+      "file:src/components/layout.jsx",
+      "file:src/pages/POS.jsx",
+      "file:src/pages/Dashboard.jsx",
+      "file:src/pages/StockAdvisor.jsx"
+    ]
+  },
+  {
+    "order": 4,
+    "title": "Layanan Frontend & Klien HTTP",
+    "description": "Halaman-halaman UI pada langkah sebelumnya tidak memanggil backend secara langsung, melainkan melalui lapisan layanan yang saling terhubung erat. Berkas config.js mengatur URL API dan mode mock, api.js menyiapkan instance Axios dengan interceptor token Bearer serta penanganan error 401, lalu auth.js, transaksi.js, dan advisor.js mengelola komunikasi spesifik per fitur.",
+    "nodeIds": [
+      "file:src/config.js",
+      "file:src/services/api.js",
+      "file:src/services/auth.js",
+      "file:src/services/transaksi.js",
+      "file:src/services/advisor.js"
+    ],
+    "languageLesson": "Interceptor pada Axios memungkinkan penyisipan header Authorization secara otomatis pada setiap request dan penanganan global untuk respons 401 Unauthorized tanpa mengulang logika di setiap pemanggilan API."
+  },
+  {
+    "order": 5,
+    "title": "Server Express & Autentikasi JWT",
+    "description": "Permintaan HTTP dari layanan frontend diterima oleh backend Node.js/Express yang berpusat di server.js. Berkas ini mengonfigurasi CORS, parser JSON, dan mendaftarkan seluruh rute API, didukung oleh db.js untuk connection pool MySQL serta authMiddleware.js yang memverifikasi token JWT dan hak akses peran pada rute terproteksi.",
+    "nodeIds": [
+      "file:backend-segoro401/src/server.js",
+      "file:backend-segoro401/src/config/db.js",
+      "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "file:backend-segoro401/src/routes/authRoutes.js"
+    ]
+  },
+  {
+    "order": 6,
+    "title": "Kontroler Bisnis & Jembatan AI",
+    "description": "Setelah melewati middleware autentikasi, permintaan diteruskan ke kontroler yang menjalankan logika bisnis utama. Kontroler transactionController.js dan stockController.js mengelola pencatatan transaksi POS serta mutasi stok secara atomik, sementara advisorController.js mengumpulkan riwayat penjualan dari MySQL untuk diteruskan ke layanan AI dengan mekanisme fallback baseline.",
+    "nodeIds": [
+      "file:backend-segoro401/src/controllers/transactionController.js",
+      "file:backend-segoro401/src/controllers/stockController.js",
+      "file:backend-segoro401/src/controllers/advisorController.js"
+    ]
+  },
+  {
+    "order": 7,
+    "title": "Skema Basis Data MySQL",
+    "description": "Seluruh data operasional yang diproses kontroler backend disimpan dalam basis data relasional MySQL yang didefinisikan pada schema.sql. Skema ini terdiri atas enam tabel inti berelasi foreign key—termasuk users, products, transactions, dan stock_movements—untuk menjaga konsistensi antara penjualan kasir dan riwayat keluar-masuk stok.",
+    "nodeIds": [
+      "table:backend-segoro401/database/schema.sql",
+      "table:backend-segoro401/database/schema.sql:users",
+      "table:backend-segoro401/database/schema.sql:products",
+      "table:backend-segoro401/database/schema.sql:transactions",
+      "table:backend-segoro401/database/schema.sql:stock_movements"
+    ],
+    "languageLesson": "Pada SQL relasional, penggunaan foreign key antar tabel seperti transactions, products, dan stock_movements memastikan integritas referensial sehingga setiap mutasi stok selalu tertaut ke produk dan transaksi yang valid."
+  },
+  {
+    "order": 8,
+    "title": "Layanan AI FastAPI & Validasi Skema",
+    "description": "Ketika advisorController.js meminta prediksi atau insight, permintaan masuk ke layanan Python FastAPI melalui main.py. Keamanan layanan dijaga oleh security.py melalui verifikasi header X-API-Key secara constant-time, konfigurasi dimuat oleh config.py, dan seluruh payload request serta response divalidasi ketat menggunakan model Pydantic di schemas.py.",
+    "nodeIds": [
+      "file:ai-segoro401/app/main.py",
+      "file:ai-segoro401/app/schemas.py",
+      "file:ai-segoro401/app/security.py",
+      "file:ai-segoro401/app/config.py"
+    ],
+    "languageLesson": "FastAPI memanfaatkan Pydantic untuk validasi tipe data otomatis pada batas API; penggunaan base model ketat seperti _StrictModel mencegah field tak dikenal atau format tanggal tidak valid masuk ke pipeline ML."
+  },
+  {
+    "order": 9,
+    "title": "Peramalan LightGBM & Insight LLM",
+    "description": "Di balik endpoint FastAPI, modul features.py melakukan rekayasa fitur bersama antara tahap pelatihan dan inferensi agar terhindar dari train/serve skew. Selanjutnya, forecaster.py memprediksi permintaan 3 hari ke depan menggunakan model LightGBM atau moving average, advisor.py menghitung saran restok berstatus risiko (KRITIS, WASPADA, AMAN), dan insight/service.py menghasilkan ringkasan bisnis via LLM Gemini dengan caching serta circuit breaker.",
+    "nodeIds": [
+      "file:ai-segoro401/app/features.py",
+      "file:ai-segoro401/app/forecaster.py",
+      "file:ai-segoro401/app/advisor.py",
+      "file:ai-segoro401/app/insight/service.py"
+    ]
+  },
+  {
+    "order": 10,
+    "title": "Pelatihan Model, Pengujian & Docker",
+    "description": "Sebagai penutup, siklus hidup layanan AI didukung oleh skrip train.py untuk melatih dan mengevaluasi model dengan rolling-origin cross-validation sebelum diekspor ke artefak joblib. Kualitas kontrak API diverifikasi melalui suite pytest di test_api.py, lalu seluruh layanan AI dikemas dalam image Docker berbasis python:3.12-slim melalui Dockerfile dan dideploy ke Render menggunakan render.yaml.",
+    "nodeIds": [
+      "file:ai-segoro401/training/train.py",
+      "file:ai-segoro401/tests/test_api.py",
+      "service:ai-segoro401/Dockerfile",
+      "config:ai-segoro401/render.yaml"
+    ],
+    "languageLesson": "Pada Dockerfile untuk layanan ML Python, image slim seperti python:3.12-slim membutuhkan instalasi pustaka sistem spesifik (seperti runtime OpenMP untuk LightGBM) sebelum menjalankan server ASGI uvicorn."
+  }
+]

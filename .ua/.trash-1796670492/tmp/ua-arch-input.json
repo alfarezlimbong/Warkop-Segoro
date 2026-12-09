@@ -1,0 +1,4133 @@
+{
+  "fileNodes": [
+    {
+      "id": "file:src/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "src/App.jsx",
+      "summary": "Komponen root aplikasi React yang mengatur ToastProvider, BrowserRouter, dan seluruh definisi rute halaman dengan proteksi peran pengguna.",
+      "tags": [
+        "entry-point",
+        "routing",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/BottomNav.jsx",
+      "type": "file",
+      "name": "BottomNav.jsx",
+      "filePath": "src/components/BottomNav.jsx",
+      "summary": "Komponen navigasi bawah (bottom navigation bar) responsif untuk perangkat mobile yang menampilkan menu sesuai peran kasir atau pemilik.",
+      "tags": [
+        "component",
+        "navigation",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/MenuIllustration.jsx",
+      "type": "file",
+      "name": "MenuIllustration.jsx",
+      "filePath": "src/components/MenuIllustration.jsx",
+      "summary": "Komponen ilustrasi SVG dan gaya visual kartu menu berdasarkan ID dan kategori produk makanan atau minuman.",
+      "tags": [
+        "component",
+        "ui",
+        "illustration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/OmzetChart.jsx",
+      "type": "file",
+      "name": "OmzetChart.jsx",
+      "filePath": "src/components/OmzetChart.jsx",
+      "summary": "Komponen grafik SVG interaktif untuk memvisualisasikan tren omzet historis dan prediksi omzet masa depan.",
+      "tags": [
+        "component",
+        "chart",
+        "visualization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/SimulasiBadge.jsx",
+      "type": "file",
+      "name": "SimulasiBadge.jsx",
+      "filePath": "src/components/SimulasiBadge.jsx",
+      "summary": "Komponen badge penanda visual yang menunjukkan bahwa data atau mode aplikasi sedang berjalan dalam mode simulasi/mock.",
+      "tags": [
+        "component",
+        "ui",
+        "badge"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Skeleton.jsx",
+      "type": "file",
+      "name": "Skeleton.jsx",
+      "filePath": "src/components/Skeleton.jsx",
+      "summary": "Komponen loading placeholder (skeleton screen) yang merender baris animasi saat data sedang dimuat.",
+      "tags": [
+        "component",
+        "ui",
+        "loading"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Toast.jsx",
+      "type": "file",
+      "name": "Toast.jsx",
+      "filePath": "src/components/Toast.jsx",
+      "summary": "Provider notifikasi toast yang mengelola antrean pesan notifikasi sementara dan menampilkannya di antarmuka pengguna.",
+      "tags": [
+        "component",
+        "notification",
+        "provider"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/layout.jsx",
+      "type": "file",
+      "name": "layout.jsx",
+      "filePath": "src/components/layout.jsx",
+      "summary": "Komponen tata letak utama aplikasi yang menyatukan sidebar navigasi desktop, BottomNav mobile, dan tombol logout.",
+      "tags": [
+        "component",
+        "layout",
+        "navigation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/toastContext.js",
+      "type": "file",
+      "name": "toastContext.js",
+      "filePath": "src/components/toastContext.js",
+      "summary": "Definisi React Context dan custom hook useToast untuk memicu notifikasi toast dari komponen mana pun.",
+      "tags": [
+        "hook",
+        "context",
+        "notification"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/config.js",
+      "type": "file",
+      "name": "config.js",
+      "filePath": "src/config.js",
+      "summary": "Konfigurasi runtime frontend yang membaca environment variable Vite untuk mode mock (USE_MOCK) dan URL dasar backend (API_URL).",
+      "tags": [
+        "config",
+        "environment",
+        "constants"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/data/mockData.js",
+      "type": "file",
+      "name": "mockData.js",
+      "filePath": "src/data/mockData.js",
+      "summary": "Kumpulan data tiruan (mock) untuk produk, transaksi, omzet per periode, dan rekomendasi stok untuk mode simulasi tanpa backend.",
+      "tags": [
+        "mock-data",
+        "fixture",
+        "data-model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main.jsx",
+      "type": "file",
+      "name": "main.jsx",
+      "filePath": "src/main.jsx",
+      "summary": "Titik masuk utama (entry-point) bundler Vite yang me-render komponen App ke elemen DOM root dan memuat stylesheet global.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/pages/Dashboard.jsx",
+      "type": "file",
+      "name": "Dashboard.jsx",
+      "filePath": "src/pages/Dashboard.jsx",
+      "summary": "Halaman dashboard pemilik yang menampilkan ringkasan omzet, grafik pendapatan, produk terlaris, serta peringatan stok menipis dan habis.",
+      "tags": [
+        "page",
+        "dashboard",
+        "analytics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/pages/Login.jsx",
+      "type": "file",
+      "name": "Login.jsx",
+      "filePath": "src/pages/Login.jsx",
+      "summary": "Halaman autentikasi yang mendukung login kasir menggunakan username/password dan login pemilik menggunakan PIN.",
+      "tags": [
+        "page",
+        "authentication",
+        "form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/Omzet.jsx",
+      "type": "file",
+      "name": "Omzet.jsx",
+      "filePath": "src/pages/Omzet.jsx",
+      "summary": "Halaman laporan omzet yang menampilkan metrik pendapatan dan grafik perbandingan omzet historis serta prediksi per periode.",
+      "tags": [
+        "page",
+        "analytics",
+        "reporting"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/POS.jsx",
+      "type": "file",
+      "name": "POS.jsx",
+      "filePath": "src/pages/POS.jsx",
+      "summary": "Halaman Point of Sale (kasir) untuk memilih menu, mengelola keranjang belanja, menghitung total pembayaran, dan mencatat transaksi baru.",
+      "tags": [
+        "page",
+        "pos",
+        "transaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/pages/Riwayat.jsx",
+      "type": "file",
+      "name": "Riwayat.jsx",
+      "filePath": "src/pages/Riwayat.jsx",
+      "summary": "Halaman riwayat transaksi untuk melihat daftar penjualan, memfilter riwayat, menghapus transaksi tertentu, atau mereset riwayat dengan PIN.",
+      "tags": [
+        "page",
+        "history",
+        "transaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/pages/StockAdvisor.jsx",
+      "type": "file",
+      "name": "StockAdvisor.jsx",
+      "filePath": "src/pages/StockAdvisor.jsx",
+      "summary": "Halaman penasihat stok berbasis AI yang menampilkan tingkat risiko kehabisan stok dan usulan jumlah restok produk.",
+      "tags": [
+        "page",
+        "ai-advisor",
+        "inventory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/Stok.jsx",
+      "type": "file",
+      "name": "Stok.jsx",
+      "filePath": "src/pages/Stok.jsx",
+      "summary": "Halaman manajemen inventaris stok untuk memantau status ketersediaan bahan/produk, menambah stok, dan membuat produk baru.",
+      "tags": [
+        "page",
+        "inventory",
+        "crud"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/routes/ProtectedRoute.jsx",
+      "type": "file",
+      "name": "ProtectedRoute.jsx",
+      "filePath": "src/routes/ProtectedRoute.jsx",
+      "summary": "Komponen pembungkus rute (route guard) yang memverifikasi token autentikasi dan hak akses peran sebelum merender halaman.",
+      "tags": [
+        "routing",
+        "middleware",
+        "auth-guard"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/advisor.js",
+      "type": "file",
+      "name": "advisor.js",
+      "filePath": "src/services/advisor.js",
+      "summary": "Layanan API frontend untuk mengambil dan menormalisasi rekomendasi stok cerdas dari backend atau data mock.",
+      "tags": [
+        "service",
+        "api-client",
+        "ai-advisor"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/api.js",
+      "type": "file",
+      "name": "api.js",
+      "filePath": "src/services/api.js",
+      "summary": "Instance Axios terpusat dengan interceptor request untuk menyisipkan token Bearer dan interceptor response untuk menangani error 401.",
+      "tags": [
+        "service",
+        "http-client",
+        "middleware"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/auth.js",
+      "type": "file",
+      "name": "auth.js",
+      "filePath": "src/services/auth.js",
+      "summary": "Layanan autentikasi dan manajemen sesi pengguna meliputi login, login PIN pemilik, penyimpanan token/peran, logout, dan profil pengguna.",
+      "tags": [
+        "service",
+        "authentication",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/services/helpers.js",
+      "type": "file",
+      "name": "helpers.js",
+      "filePath": "src/services/helpers.js",
+      "summary": "Kumpulan fungsi pembantu layanan API untuk simulasi delay, ekstraksi pesan error, unwrapping respons list, serta normalisasi data produk dan advisor.",
+      "tags": [
+        "utility",
+        "serialization",
+        "error-handling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/services/stok.js",
+      "type": "file",
+      "name": "stok.js",
+      "filePath": "src/services/stok.js",
+      "summary": "Layanan API manajemen stok untuk mengambil daftar produk, menambah jumlah stok menu, dan membuat produk baru.",
+      "tags": [
+        "service",
+        "api-client",
+        "inventory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/services/transaksi.js",
+      "type": "file",
+      "name": "transaksi.js",
+      "filePath": "src/services/transaksi.js",
+      "summary": "Layanan API transaksi untuk mengambil riwayat, mencatat transaksi baru, menghapus atau mereset transaksi, serta mengambil data omzet.",
+      "tags": [
+        "service",
+        "api-client",
+        "transaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/utils/format.js",
+      "type": "file",
+      "name": "format.js",
+      "filePath": "src/utils/format.js",
+      "summary": "Utilitas pemformatan nilai mata uang Rupiah serta tanggal dan waktu sesuai standar lokal Indonesia (id-ID).",
+      "tags": [
+        "utility",
+        "formatting",
+        "localization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/app/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "ai-segoro401/app/__init__.py",
+      "summary": "Penanda paket Python untuk modul utama aplikasi AI Segoro 401.",
+      "tags": [
+        "entry-point",
+        "package-init",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/app/advisor.py",
+      "type": "file",
+      "name": "advisor.py",
+      "filePath": "ai-segoro401/app/advisor.py",
+      "summary": "Modul Smart Stock Advisor deterministik yang menghitung jumlah restok dan mengklasifikasikan status risiko stok (KRITIS, WASPADA, AMAN).",
+      "tags": [
+        "business-logic",
+        "inventory",
+        "restock",
+        "deterministic",
+        "tested"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Menggunakan pembulatan math.ceil pada nilai prediksi 1 desimal agar perhitungan basis restok konsisten dan dapat ditelusuri."
+    },
+    {
+      "id": "file:ai-segoro401/app/catalog.py",
+      "type": "file",
+      "name": "catalog.py",
+      "filePath": "ai-segoro401/app/catalog.py",
+      "summary": "Pengelola katalog master menu yang memuat data item menu, harga satuan, dan safety stock dari berkas CSV.",
+      "tags": [
+        "data-model",
+        "catalog",
+        "csv-loader",
+        "inventory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/app/config.py",
+      "type": "file",
+      "name": "config.py",
+      "filePath": "ai-segoro401/app/config.py",
+      "summary": "Pemuat konfigurasi layanan berbasis environment variable dan berkas .env untuk path model, API key, CORS, serta parameter LLM Gemini.",
+      "tags": [
+        "configuration",
+        "environment",
+        "settings"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/app/errors.py",
+      "type": "file",
+      "name": "errors.py",
+      "filePath": "ai-segoro401/app/errors.py",
+      "summary": "Definisi kelas ApiError dan handler pengecualian FastAPI untuk menghasilkan amplop respons error berbahasa Indonesia yang seragam.",
+      "tags": [
+        "error-handling",
+        "middleware",
+        "fastapi",
+        "api"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/app/features.py",
+      "type": "file",
+      "name": "features.py",
+      "filePath": "ai-segoro401/app/features.py",
+      "summary": "Pipeline feature engineering bersama untuk training dan inferensi guna mencegah train/serve skew pada prediksi permintaan 3 hari.",
+      "tags": [
+        "feature-engineering",
+        "ml-pipeline",
+        "time-series",
+        "shared-module",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Menghitung fitur rolling kausal dan rasio target relatif terhadap level 14 hari terakhir untuk menangani drift data."
+    },
+    {
+      "id": "file:ai-segoro401/app/forecaster.py",
+      "type": "file",
+      "name": "forecaster.py",
+      "filePath": "ai-segoro401/app/forecaster.py",
+      "summary": "Mesin inferensi prediksi permintaan 3 hari yang memilih tier model (LightGBM sadar-toko, model tunggal, atau moving average) sesuai kelengkapan riwayat.",
+      "tags": [
+        "ml-inference",
+        "forecasting",
+        "lightgbm",
+        "service",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Menerapkan strategi multi-tier fallback (Tier 1-3) dan menolak riwayat kurang dari 7 hari via InsufficientHistory."
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/facts.py",
+      "type": "file",
+      "name": "facts.py",
+      "filePath": "ai-segoro401/app/insight/facts.py",
+      "summary": "Pembangun objek FAKTA terverifikasi dari hasil rekomendasi dan ringkasan KPI sebagai sumber kebenaran tunggal bagi narasi AI.",
+      "tags": [
+        "insight",
+        "data-preparation",
+        "validation",
+        "fact-extraction",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/fallback.py",
+      "type": "file",
+      "name": "fallback.py",
+      "filePath": "ai-segoro401/app/insight/fallback.py",
+      "summary": "Generator narasi bisnis deterministik tanpa LLM sebagai cadangan saat layanan AI tidak tersedia, timeout, atau gagal validasi.",
+      "tags": [
+        "insight",
+        "fallback",
+        "deterministic",
+        "narration",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/llm.py",
+      "type": "file",
+      "name": "llm.py",
+      "filePath": "ai-segoro401/app/insight/llm.py",
+      "summary": "Klien REST asinkron untuk Gemini API dengan pengelolaan header otentikasi aman dan klasifikasi error untuk mekanisme circuit breaker.",
+      "tags": [
+        "llm-client",
+        "gemini",
+        "http-client",
+        "integration",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/prompt.py",
+      "type": "file",
+      "name": "prompt.py",
+      "filePath": "ai-segoro401/app/insight/prompt.py",
+      "summary": "Definisi system prompt dan pembangun user prompt terstruktur berbahasa Indonesia dengan aturan ketat anti-halusinasi angka.",
+      "tags": [
+        "prompt-engineering",
+        "insight",
+        "llm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/render.py",
+      "type": "file",
+      "name": "render.py",
+      "filePath": "ai-segoro401/app/insight/render.py",
+      "summary": "Perender teks akhir insight bisnis yang menggabungkan narasi dengan angka restok dan estimasi terverifikasi dari template FAKTA.",
+      "tags": [
+        "rendering",
+        "insight",
+        "template"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/service.py",
+      "type": "file",
+      "name": "service.py",
+      "filePath": "ai-segoro401/app/insight/service.py",
+      "summary": "Orkestrator layanan Generative AI Business Insight yang mengelola caching, timeout LLM, validasi angka, fallback otomatis, dan circuit breaker.",
+      "tags": [
+        "service",
+        "orchestration",
+        "circuit-breaker",
+        "cache",
+        "insight",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/validator.py",
+      "type": "file",
+      "name": "validator.py",
+      "filePath": "ai-segoro401/app/insight/validator.py",
+      "summary": "Validator konsistensi angka yang mengekstrak token numerik format Indonesia dari keluaran LLM dan memastikannya cocok dengan FAKTA.",
+      "tags": [
+        "validation",
+        "guardrail",
+        "insight",
+        "regex",
+        "tested"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Mendukung format angka Indonesia (titik ribuan, koma desimal) serta masking nama menu dan tanggal agar tidak memicu false positive."
+    },
+    {
+      "id": "file:ai-segoro401/app/main.py",
+      "type": "file",
+      "name": "main.py",
+      "filePath": "ai-segoro401/app/main.py",
+      "summary": "Titik masuk utama aplikasi FastAPI yang menginisialisasi dependensi, middleware CORS, autentikasi API key, dan endpoint prediksi, rekomendasi, serta insight.",
+      "tags": [
+        "entry-point",
+        "fastapi",
+        "api-handler",
+        "router",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:ai-segoro401/app/schemas.py",
+      "type": "file",
+      "name": "schemas.py",
+      "filePath": "ai-segoro401/app/schemas.py",
+      "summary": "Definisi skema Pydantic ketat untuk request dan response endpoint /predict, /recommend, dan /insight beserta validator tanggal dan riwayat.",
+      "tags": [
+        "schema",
+        "pydantic",
+        "validation",
+        "api-contract"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/app/security.py",
+      "type": "file",
+      "name": "security.py",
+      "filePath": "ai-segoro401/app/security.py",
+      "summary": "Dependensi keamanan FastAPI untuk memverifikasi header X-API-Key menggunakan perbandingan constant-time.",
+      "tags": [
+        "security",
+        "authentication",
+        "middleware",
+        "api-key"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/app/text.py",
+      "type": "file",
+      "name": "text.py",
+      "filePath": "ai-segoro401/app/text.py",
+      "summary": "Utilitas pemformatan angka, mata uang Rupiah, dan teks disclaimer untuk data simulasi maupun data riil.",
+      "tags": [
+        "utility",
+        "formatting",
+        "localization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/tests/conftest.py",
+      "type": "file",
+      "name": "conftest.py",
+      "filePath": "ai-segoro401/tests/conftest.py",
+      "summary": "Konfigurasi fixture Pytest bersama untuk memuat dataset simulasi harian, katalog menu, forecaster, dan data kontrak mock.",
+      "tags": [
+        "test",
+        "fixture",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "type": "file",
+      "name": "test_advisor_and_features.py",
+      "filePath": "ai-segoro401/tests/test_advisor_and_features.py",
+      "summary": "Suite pengujian unit untuk memverifikasi logika restok Smart Stock Advisor dan sifat kausal fitur agar bebas kebocoran data.",
+      "tags": [
+        "test",
+        "unit-test",
+        "advisor",
+        "features"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/tests/test_api.py",
+      "type": "file",
+      "name": "test_api.py",
+      "filePath": "ai-segoro401/tests/test_api.py",
+      "summary": "Suite pengujian integrasi API FastAPI yang memverifikasi kontrak endpoint, validasi payload, autentikasi API key, dan kasus batas stok.",
+      "tags": [
+        "test",
+        "integration-test",
+        "api",
+        "fastapi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/tests/test_forecaster.py",
+      "type": "file",
+      "name": "test_forecaster.py",
+      "filePath": "ai-segoro401/tests/test_forecaster.py",
+      "summary": "Suite pengujian model forecaster untuk memastikan paritas train/serve, pemilihan tier model, dan akurasi terhadap baseline naif.",
+      "tags": [
+        "test",
+        "ml-test",
+        "forecaster"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/tests/test_insight.py",
+      "type": "file",
+      "name": "test_insight.py",
+      "filePath": "ai-segoro401/tests/test_insight.py",
+      "summary": "Suite pengujian menyeluruh untuk modul insight: validasi angka, fallback deterministik, circuit breaker, dan integrasi klien Gemini.",
+      "tags": [
+        "test",
+        "insight",
+        "llm-test",
+        "circuit-breaker"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:ai-segoro401/training/train.py",
+      "type": "file",
+      "name": "train.py",
+      "filePath": "ai-segoro401/training/train.py",
+      "summary": "Pipeline pelatihan dan evaluasi model prediksi permintaan 3 hari menggunakan rolling-origin cross-validation (LightGBM dan Ridge) serta ekspor artefak joblib.",
+      "tags": [
+        "ml-training",
+        "pipeline",
+        "lightgbm",
+        "evaluation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend-segoro401/database/seed_demo_history.js",
+      "type": "file",
+      "name": "seed_demo_history.js",
+      "filePath": "backend-segoro401/database/seed_demo_history.js",
+      "summary": "Skrip seeder yang mengisi 14 hari terakhir riwayat transaksi simulasi berawalan kode DEMO- dari file CSV AI ke tabel transactions dan transaction_details untuk demo Smart Stock Advisor.",
+      "tags": [
+        "seeder",
+        "database",
+        "simulasi",
+        "transaksi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend-segoro401/src/config/db.js",
+      "type": "file",
+      "name": "db.js",
+      "filePath": "backend-segoro401/src/config/db.js",
+      "summary": "Konfigurasi dan ekspor connection pool MySQL menggunakan mysql2/promise berdasarkan variabel lingkungan di .env.",
+      "tags": [
+        "config",
+        "database",
+        "mysql",
+        "connection-pool"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend-segoro401/src/controllers/advisorController.js",
+      "type": "file",
+      "name": "advisorController.js",
+      "filePath": "backend-segoro401/src/controllers/advisorController.js",
+      "summary": "Controller Smart Stock Advisor yang mengumpulkan data penjualan historis dari MySQL, memanggil layanan AI eksternal untuk prediksi dan rekomendasi stok, serta menyediakan fallback perhitungan baseline.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "ai-advisor",
+        "stok"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Mengimplementasikan pola fallback bertingkat: mencoba endpoint AI eksternal dengan timeout dan beralih ke kalkulasi baseline lokal jika layanan AI tidak tersedia."
+    },
+    {
+      "id": "file:backend-segoro401/src/controllers/authController.js",
+      "type": "file",
+      "name": "authController.js",
+      "filePath": "backend-segoro401/src/controllers/authController.js",
+      "summary": "Controller autentikasi yang menangani login berbasis username/password, login PIN pemilik, pengambilan profil pengguna aktif, dan pembaruan nama profil.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "autentikasi",
+        "jwt"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend-segoro401/src/controllers/productController.js",
+      "type": "file",
+      "name": "productController.js",
+      "filePath": "backend-segoro401/src/controllers/productController.js",
+      "summary": "Controller manajemen produk dan menu yang menyediakan pengambilan daftar produk, pembuatan produk baru, serta fungsi penambahan stok internal.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "produk",
+        "inventaris"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend-segoro401/src/controllers/reportController.js",
+      "type": "file",
+      "name": "reportController.js",
+      "filePath": "backend-segoro401/src/controllers/reportController.js",
+      "summary": "Controller laporan keuangan yang menghitung ringkasan omzet penjualan dari tabel transaksi.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "laporan",
+        "omzet"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend-segoro401/src/controllers/stockController.js",
+      "type": "file",
+      "name": "stockController.js",
+      "filePath": "backend-segoro401/src/controllers/stockController.js",
+      "summary": "Controller pengelolaan stok yang menangani penambahan stok produk secara atomik beserta pencatatan log pergerakan stok.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "stok",
+        "inventaris"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend-segoro401/src/controllers/transactionController.js",
+      "type": "file",
+      "name": "transactionController.js",
+      "filePath": "backend-segoro401/src/controllers/transactionController.js",
+      "summary": "Controller utama transaksi kasir (POS) yang mengelola pembuatan transaksi, pengambilan riwayat, reset data transaksi, dan penghapusan transaksi beserta pemulihan stok.",
+      "tags": [
+        "api-handler",
+        "controller",
+        "transaksi",
+        "pos"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "file",
+      "name": "authMiddleware.js",
+      "filePath": "backend-segoro401/src/middleware/authMiddleware.js",
+      "summary": "Middleware Express untuk verifikasi token JWT pada header Authorization dan otorisasi akses berbasis peran (role) pengguna.",
+      "tags": [
+        "middleware",
+        "autentikasi",
+        "otorisasi",
+        "jwt"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend-segoro401/src/routes/advisorRoutes.js",
+      "type": "file",
+      "name": "advisorRoutes.js",
+      "filePath": "backend-segoro401/src/routes/advisorRoutes.js",
+      "summary": "Definisi route Express untuk endpoint Smart Stock Advisor yang dilindungi middleware autentikasi JWT.",
+      "tags": [
+        "routing",
+        "api-endpoint",
+        "ai-advisor"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend-segoro401/src/routes/authRoutes.js",
+      "type": "file",
+      "name": "authRoutes.js",
+      "filePath": "backend-segoro401/src/routes/authRoutes.js",
+      "summary": "Definisi route Express untuk autentikasi (/login, /login-pin) dan manajemen profil pengguna (/me).",
+      "tags": [
+        "routing",
+        "api-endpoint",
+        "autentikasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend-segoro401/src/routes/productRoutes.js",
+      "type": "file",
+      "name": "productRoutes.js",
+      "filePath": "backend-segoro401/src/routes/productRoutes.js",
+      "summary": "Definisi route Express untuk daftar produk (terautentikasi) dan pembuatan produk baru (khusus peran pemilik).",
+      "tags": [
+        "routing",
+        "api-endpoint",
+        "produk"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend-segoro401/src/routes/reportRoutes.js",
+      "type": "file",
+      "name": "reportRoutes.js",
+      "filePath": "backend-segoro401/src/routes/reportRoutes.js",
+      "summary": "Definisi route Express untuk endpoint laporan omzet yang dilindungi middleware autentikasi.",
+      "tags": [
+        "routing",
+        "api-endpoint",
+        "laporan"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend-segoro401/src/routes/stockRoutes.js",
+      "type": "file",
+      "name": "stockRoutes.js",
+      "filePath": "backend-segoro401/src/routes/stockRoutes.js",
+      "summary": "Definisi route Express untuk endpoint penambahan stok produk yang dilindungi middleware autentikasi.",
+      "tags": [
+        "routing",
+        "api-endpoint",
+        "stok"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend-segoro401/src/routes/transactionRoutes.js",
+      "type": "file",
+      "name": "transactionRoutes.js",
+      "filePath": "backend-segoro401/src/routes/transactionRoutes.js",
+      "summary": "Definisi route Express untuk operasi CRUD transaksi penjualan (ambil, buat, reset, hapus) dengan proteksi autentikasi.",
+      "tags": [
+        "routing",
+        "api-endpoint",
+        "transaksi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:backend-segoro401/src/seedUsers.js",
+      "type": "file",
+      "name": "seedUsers.js",
+      "filePath": "backend-segoro401/src/seedUsers.js",
+      "summary": "Skrip CLI inisialisasi akun pengguna awal (pemilik dan kasir) dengan hashing password bcrypt berdasarkan kredensial di .env.",
+      "tags": [
+        "seeder",
+        "autentikasi",
+        "database",
+        "cli"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:backend-segoro401/src/server.js",
+      "type": "file",
+      "name": "server.js",
+      "filePath": "backend-segoro401/src/server.js",
+      "summary": "Entry point utama backend Express yang mengonfigurasi CORS, parser JSON, seluruh route API, serta endpoint health check server dan database.",
+      "tags": [
+        "entry-point",
+        "express",
+        "server",
+        "api-gateway"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "service:ai-segoro401/.dockerignore",
+      "type": "service",
+      "name": ".dockerignore",
+      "filePath": "ai-segoro401/.dockerignore",
+      "summary": "Menentukan daftar file dan direktori yang dikecualikan dari konteks build Docker untuk layanan AI Segoro401, termasuk virtual environment, cache Python, pengujian, pelatihan, dokumentasi, dan dataset agregasi.",
+      "tags": [
+        "containerization",
+        "configuration",
+        "infrastructure",
+        "docker"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:ai-segoro401/Dockerfile",
+      "type": "service",
+      "name": "Dockerfile",
+      "filePath": "ai-segoro401/Dockerfile",
+      "summary": "Konfigurasi build image Docker berbasis python:3.12-slim untuk layanan AI Segoro401 yang menginstal runtime OpenMP untuk LightGBM, dependensi Python, kode FastAPI, model ML, dan data menu master, lalu menjalankan uvicorn pada port 7860.",
+      "tags": [
+        "containerization",
+        "infrastructure",
+        "deployment",
+        "fastapi"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Menggunakan pengguna non-root (appuser), menginstal libgomp1 untuk runtime OpenMP LightGBM, serta mendukung variabel lingkungan PORT dengan nilai bawaan 7860 dan HEALTHCHECK."
+    },
+    {
+      "id": "service:ai-segoro401/Dockerfile:python",
+      "type": "service",
+      "name": "python",
+      "filePath": "ai-segoro401/Dockerfile",
+      "lineRange": [
+        1,
+        24
+      ],
+      "summary": "Tahap layanan container utama berbasis image python:3.12-slim yang mengekspos port 7860 dan menjalankan server ASGI uvicorn untuk aplikasi FastAPI ai-segoro401.",
+      "tags": [
+        "containerization",
+        "service",
+        "python",
+        "uvicorn"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.oxlintrc.json",
+      "type": "config",
+      "name": ".oxlintrc.json",
+      "filePath": ".oxlintrc.json",
+      "summary": "Konfigurasi linter Oxlint yang mengaktifkan plugin react dan oxc serta aturan react/rules-of-hooks dan react/only-export-components.",
+      "tags": [
+        "konfigurasi",
+        "linter",
+        "oxlint",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Dokumentasi template React + Vite yang menjelaskan setup HMR, opsi plugin React (Oxc/SWC), React Compiler, dan perluasan konfigurasi Oxlint.",
+      "tags": [
+        "dokumentasi",
+        "react",
+        "vite",
+        "panduan"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "index.html",
+      "summary": "Dokumen HTML utama untuk aplikasi Kasir Pintar — Warung Kopi Segoro 401 yang memuat font Inter, elemen root, dan skrip modul /src/main.jsx.",
+      "tags": [
+        "entry-point",
+        "html",
+        "markup",
+        "vite"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Manifes paket proyek frontend-segoro yang mendefinisikan skrip Vite/Oxlint serta dependensi React 19, React Router, Axios, dan Recharts.",
+      "tags": [
+        "konfigurasi",
+        "npm",
+        "dependensi",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:ai-segoro401/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "ai-segoro401/.env.example",
+      "summary": "Templat konfigurasi variabel lingkungan untuk layanan AI FastAPI, mencakup kunci API layanan, penyedia serta model Gemini, batas waktu LLM, cache TTL, circuit breaker, dan origin CORS.",
+      "tags": [
+        "konfigurasi",
+        "environment-variables",
+        "llm",
+        "keamanan"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:ai-segoro401/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "ai-segoro401/README.md",
+      "summary": "Dokumentasi teknis utama modul Layanan AI Warkop Segoro 401 yang menjelaskan arsitektur FastAPI, pipeline rekayasa fitur dan evaluasi model LightGBM, aturan Smart Stock Advisor, validasi insight generatif, serta panduan menjalankan dan menguji layanan.",
+      "tags": [
+        "dokumentasi",
+        "entry-point",
+        "arsitektur",
+        "evaluasi-model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:ai-segoro401/render.yaml",
+      "type": "config",
+      "name": "render.yaml",
+      "filePath": "ai-segoro401/render.yaml",
+      "summary": "Konfigurasi Render Blueprint untuk men-deploy layanan web AI Warkop Segoro 401 menggunakan runtime Docker pada instance gratis dengan health check /health dan variabel lingkungan Gemini.",
+      "tags": [
+        "konfigurasi",
+        "deployment",
+        "docker",
+        "render"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:ai-segoro401/requirements-dev.txt",
+      "type": "config",
+      "name": "requirements-dev.txt",
+      "filePath": "ai-segoro401/requirements-dev.txt",
+      "summary": "Daftar dependensi pengembangan dan pengujian Python untuk layanan AI yang mewarisi requirements.txt serta menambahkan pytest 8.4.1.",
+      "tags": [
+        "konfigurasi",
+        "dependensi",
+        "testing",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:ai-segoro401/requirements.txt",
+      "type": "config",
+      "name": "requirements.txt",
+      "filePath": "ai-segoro401/requirements.txt",
+      "summary": "Daftar dependensi runtime Python yang dipin untuk layanan AI, meliputi FastAPI, Uvicorn, Pydantic, httpx, NumPy, Pandas, scikit-learn, LightGBM, dan joblib.",
+      "tags": [
+        "konfigurasi",
+        "dependensi",
+        "runtime",
+        "python"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:ai-segoro401/docs/API_CONTRACT.md",
+      "type": "document",
+      "name": "API_CONTRACT.md",
+      "filePath": "ai-segoro401/docs/API_CONTRACT.md",
+      "summary": "Dokumen kontrak API antara modul AI Engine (AE) dan Full-Stack (FS) untuk layanan AI Warkop Segoro 401, mencakup prinsip integrasi, autentikasi, skema endpoint (/recommend, /predict, /insight), format error seragam, dan pemetaan skenario edge case.",
+      "tags": [
+        "dokumentasi",
+        "kontrak-api",
+        "integrasi",
+        "endpoint",
+        "autentikasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:ai-segoro401/docs/DEPLOY.md",
+      "type": "document",
+      "name": "DEPLOY.md",
+      "filePath": "ai-segoro401/docs/DEPLOY.md",
+      "summary": "Panduan deployment layanan AI menggunakan Docker di Render atau demo lokal sementara, lengkap dengan daftar variabel lingkungan dan catatan operasional.",
+      "tags": [
+        "dokumentasi",
+        "deployment",
+        "docker",
+        "render",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:ai-segoro401/docs/PANDUAN_FS.md",
+      "type": "document",
+      "name": "PANDUAN_FS.md",
+      "filePath": "ai-segoro401/docs/PANDUAN_FS.md",
+      "summary": "Panduan praktis bagi tim Full-Stack untuk men-deploy dan mengintegrasikan layanan AI dari backend, termasuk contoh pemanggilan endpoint /recommend dan /insight, penanganan error, serta troubleshooting masalah umum.",
+      "tags": [
+        "dokumentasi",
+        "panduan-integrasi",
+        "backend",
+        "deployment",
+        "troubleshooting"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:ai-segoro401/docs/laporan_pengujian.md",
+      "type": "document",
+      "name": "laporan_pengujian.md",
+      "filePath": "ai-segoro401/docs/laporan_pengujian.md",
+      "summary": "Laporan hasil pengujian modul AI yang merangkum pemetaan rencana pengujian, evaluasi kualitas model dan keamanan, cakupan yang belum diuji, serta hasil uji live Gemini menggunakan demo_client.py.",
+      "tags": [
+        "dokumentasi",
+        "pengujian",
+        "laporan",
+        "kualitas-model",
+        "keamanan"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:ai-segoro401/docs/model_report.md",
+      "type": "document",
+      "name": "model_report.md",
+      "filePath": "ai-segoro401/docs/model_report.md",
+      "summary": "Laporan evaluasi performa model machine learning yang dihasilkan secara otomatis oleh skrip training/train.py.",
+      "tags": [
+        "dokumentasi",
+        "evaluasi-model",
+        "machine-learning",
+        "laporan"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:ai-segoro401/reference_ds/ae_edge_cases.json",
+      "type": "config",
+      "name": "ae_edge_cases.json",
+      "filePath": "ai-segoro401/reference_ds/ae_edge_cases.json",
+      "summary": "Mendefinisikan kumpulan skenario edge-case dan penanganan galat untuk pengujian logika restok serta validasi payload API pada layanan AI Engine (AE).",
+      "tags": [
+        "konfigurasi",
+        "pengujian",
+        "edge-case",
+        "logika-restok"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:ai-segoro401/reference_ds/data_contract_summary.json",
+      "type": "config",
+      "name": "data_contract_summary.json",
+      "filePath": "ai-segoro401/reference_ds/data_contract_summary.json",
+      "summary": "Menetapkan kontrak data referensi Warkop Segoro 401 termasuk kebijakan pemisahan data kronologis 80/20, spesifikasi fitur AI Engine, contoh skema transaksi, dan spesifikasi endpoint stok langsung.",
+      "tags": [
+        "kontrak-data",
+        "konfigurasi",
+        "spesifikasi-fitur",
+        "dataset-simulasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:ai-segoro401/reference_ds/mock_ae_response.json",
+      "type": "config",
+      "name": "mock_ae_response.json",
+      "filePath": "ai-segoro401/reference_ds/mock_ae_response.json",
+      "summary": "Menyediakan contoh respons JSON tiruan (mock) dari model baseline moving average 7 hari yang berisi ringkasan status stok dan rekomendasi restok 3 hari untuk 30 menu sebelum integrasi FastAPI AE.",
+      "tags": [
+        "mock-response",
+        "konfigurasi",
+        "rekomendasi-restok",
+        "pra-integrasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "type": "config",
+      "name": "ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "filePath": "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "summary": "Menyimpan ringkasan metrik KPI utama, kategori teratas, 5 menu dengan omzet tertinggi, pola waktu, dan stabilitas permintaan dari data simulasi periode Januari hingga Juni 2023 untuk kebutuhan visualisasi.",
+      "tags": [
+        "ringkasan-insight",
+        "visualisasi",
+        "kpi",
+        "dataset-simulasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:ai-segoro401/tests/fixtures/ae_edge_cases.json",
+      "type": "config",
+      "name": "ae_edge_cases.json",
+      "filePath": "ai-segoro401/tests/fixtures/ae_edge_cases.json",
+      "summary": "Data fixture pengujian berisi kumpulan skenario edge-case logika restock dan payload API tidak valid untuk validasi penanganan error pada layanan AI Engine.",
+      "tags": [
+        "fixture",
+        "edge-case",
+        "pengujian-api",
+        "logika-restock"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:ai-segoro401/tests/fixtures/mock_ae_response.json",
+      "type": "config",
+      "name": "mock_ae_response.json",
+      "filePath": "ai-segoro401/tests/fixtures/mock_ae_response.json",
+      "summary": "Respons mock JSON pra-integrasi yang mensimulasikan output endpoint rekomendasi restock FastAPI AI Engine menggunakan baseline Moving Average 7 hari untuk 30 menu.",
+      "tags": [
+        "fixture",
+        "mock-api",
+        "prediksi-stok",
+        "rekomendasi-restock"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "type": "config",
+      "name": "ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "filePath": "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "summary": "Data fixture ringkasan insight dan KPI utama simulasi Warung Kopi Segoro 401 selama 181 hari, mencakup kategori teratas, top 5 menu omzet, pola waktu, dan stabilitas permintaan.",
+      "tags": [
+        "fixture",
+        "ringkasan-insight",
+        "kpi",
+        "data-simulasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Konfigurasi bahasa output untuk alat analisis kode Understand-Anything yang menetapkan bahasa Indonesia (id).",
+      "tags": [
+        "configuration",
+        "understand-anything",
+        "lokalisasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "type": "document",
+      "name": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "filePath": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "summary": "Dokumen logbook kegiatan program ASAH 2026 milik Kiel Alfarez Limbong dalam format Microsoft Word.",
+      "tags": [
+        "documentation",
+        "logbook",
+        "laporan-kegiatan"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "ai-segoro401/app/insight/__init__.py",
+      "summary": "File penanda paket Python kosong untuk modul insight pada layanan AI Segoro 401.",
+      "tags": [
+        "paket-python",
+        "insight",
+        "modul"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "type": "table",
+      "name": "simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "filePath": "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "summary": "Dataset simulasi agregasi penjualan harian per menu (5.430 baris) lengkap dengan fitur lag, rolling mean, dan target permintaan 3 hari ke depan untuk pelatihan serta evaluasi model.",
+      "tags": [
+        "dataset",
+        "simulasi",
+        "time-series",
+        "data-pipeline"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "table:ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+      "type": "table",
+      "name": "simulasi_master_menu_warkop_segoro401.csv",
+      "filePath": "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+      "summary": "Tabel data master menu simulasi Warung Kopi Segoro 401 berisi daftar menu, kategori, harga satuan, rata-rata penjualan harian, safety stock, dan stok awal.",
+      "tags": [
+        "dataset",
+        "master-data",
+        "simulasi",
+        "inventaris"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/models/demand_model.joblib",
+      "type": "file",
+      "name": "demand_model.joblib",
+      "filePath": "ai-segoro401/models/demand_model.joblib",
+      "summary": "Artefak model machine learning terlatih yang diserialisasi dalam format joblib untuk memprediksi permintaan menu 3 hari ke depan.",
+      "tags": [
+        "machine-learning",
+        "model-terlatih",
+        "prediksi-permintaan"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:ai-segoro401/models/metrics.json",
+      "type": "config",
+      "name": "metrics.json",
+      "filePath": "ai-segoro401/models/metrics.json",
+      "summary": "Metadata hasil evaluasi dan seleksi model prediksi permintaan (v1.0.0), mencakup metrik cross-validation, perbandingan baseline, kalibrasi interval, dan feature importance.",
+      "tags": [
+        "evaluasi-model",
+        "metrik",
+        "machine-learning",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "type": "file",
+      "name": "fallback_insight_ds_original.py",
+      "filePath": "ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "summary": "Skrip referensi Data Science untuk menghasilkan narasi business insight deterministik sebagai fallback ketika API GenAI gagal atau timeout.",
+      "tags": [
+        "referensi",
+        "fallback",
+        "business-insight",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/scripts/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "ai-segoro401/scripts/__init__.py",
+      "summary": "File penanda paket Python kosong untuk direktori skrip utilitas layanan AI Segoro 401.",
+      "tags": [
+        "paket-python",
+        "scripts",
+        "modul"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/scripts/demo_client.py",
+      "type": "file",
+      "name": "demo_client.py",
+      "filePath": "ai-segoro401/scripts/demo_client.py",
+      "summary": "Klien CLI demonstrasi untuk menguji alur end-to-end layanan AI Segoro 401 (/health, /api/v1/recommend, dan /api/v1/insight) menggunakan data simulasi CSV.",
+      "tags": [
+        "cli",
+        "demo",
+        "api-client",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/tests/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "ai-segoro401/tests/__init__.py",
+      "summary": "File penanda paket Python kosong untuk direktori pengujian layanan AI Segoro 401.",
+      "tags": [
+        "paket-python",
+        "test",
+        "modul"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/training/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "ai-segoro401/training/__init__.py",
+      "summary": "File penanda paket Python kosong untuk direktori pelatihan model machine learning layanan AI Segoro 401.",
+      "tags": [
+        "paket-python",
+        "training",
+        "modul"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:backend-segoro401/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "backend-segoro401/.env.example",
+      "summary": "Templat variabel lingkungan untuk backend Express Segoro 401 yang mencakup konfigurasi port, CORS, database MySQL, JWT, kredensial awal, serta koneksi layanan AI.",
+      "tags": [
+        "configuration",
+        "environment",
+        "keamanan",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql",
+      "type": "table",
+      "name": "schema.sql",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "summary": "Skema database MySQL untuk aplikasi kasir dan inventaris Warung Kopi Segoro 401 yang mendefinisikan 6 tabel inti beserta relasi foreign key.",
+      "tags": [
+        "database",
+        "skema-sql",
+        "migration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:users",
+      "type": "table",
+      "name": "users",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        7,
+        14
+      ],
+      "summary": "Tabel pengguna sistem kasir (owner dan kasir) yang menyimpan nama, username, password ter-hash, role, dan waktu pembuatan.",
+      "tags": [
+        "database",
+        "tabel",
+        "autentikasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:categories",
+      "type": "table",
+      "name": "categories",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        16,
+        19
+      ],
+      "summary": "Tabel kategori produk menu untuk pengelompokan item pada aplikasi kasir dan inventaris.",
+      "tags": [
+        "database",
+        "tabel",
+        "katalog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:products",
+      "type": "table",
+      "name": "products",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        21,
+        30
+      ],
+      "summary": "Tabel master produk yang menyimpan relasi kategori, nama, harga, stok saat ini, batas stok aman, dan satuan.",
+      "tags": [
+        "database",
+        "tabel",
+        "inventaris"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:transactions",
+      "type": "table",
+      "name": "transactions",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        32,
+        42
+      ],
+      "summary": "Tabel header transaksi penjualan kasir yang mencatat kode transaksi, kasir, total, pembayaran, kembalian, dan metode pembayaran.",
+      "tags": [
+        "database",
+        "tabel",
+        "transaksi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:transaction_details",
+      "type": "table",
+      "name": "transaction_details",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        44,
+        53
+      ],
+      "summary": "Tabel detail item per transaksi yang menyimpan referensi transaksi, produk, jumlah beli, harga satuan, dan subtotal.",
+      "tags": [
+        "database",
+        "tabel",
+        "transaksi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:stock_movements",
+      "type": "table",
+      "name": "stock_movements",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        55,
+        67
+      ],
+      "summary": "Tabel riwayat pergerakan stok (masuk/keluar) yang mencatat produk, pengguna, transaksi terkait, tipe, jumlah, dan keterangan.",
+      "tags": [
+        "database",
+        "tabel",
+        "inventaris"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:backend-segoro401/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "backend-segoro401/package.json",
+      "summary": "Manifes paket Node.js untuk backend aplikasi kasir Warung Kopi Segoro 401 yang mendefinisikan skrip start/dev serta dependensi Express, MySQL2, JWT, dan bcryptjs.",
+      "tags": [
+        "configuration",
+        "npm",
+        "build-system",
+        "backend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "src/index.css",
+      "summary": "Stylesheet global aplikasi frontend React yang mendefinisikan palet warna desain Warung Segoro 401, token halaman Kasir (POS), tipografi, serta gaya komponen UI.",
+      "tags": [
+        "styling",
+        "css",
+        "design-tokens",
+        "frontend"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Menggunakan CSS custom properties pada :root untuk memisahkan tema halaman manajemen (sage/sand) dan tema khusus halaman Kasir POS."
+    },
+    {
+      "id": "file:vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "vite.config.js",
+      "summary": "Konfigurasi bundler Vite minimal untuk proyek frontend React yang mengaktifkan plugin @vitejs/plugin-react.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "vite",
+        "frontend"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "importEdges": [
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/components/Toast.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Dashboard.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Login.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Omzet.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/POS.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Riwayat.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/StockAdvisor.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Stok.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/routes/ProtectedRoute.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/BottomNav.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/OmzetChart.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Toast.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/layout.jsx",
+      "target": "file:src/components/BottomNav.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/layout.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.jsx",
+      "target": "file:src/App.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.jsx",
+      "target": "file:src/index.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/OmzetChart.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/SimulasiBadge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/stok.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/OmzetChart.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/SimulasiBadge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/BottomNav.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/MenuIllustration.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/stok.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/SimulasiBadge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/services/advisor.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/services/stok.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/ProtectedRoute.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/data/mockData.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/api.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/api.js",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/data/mockData.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/data/mockData.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/forecaster.py",
+      "target": "file:ai-segoro401/app/catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/forecaster.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/facts.py",
+      "target": "file:ai-segoro401/app/advisor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/facts.py",
+      "target": "file:ai-segoro401/app/insight/validator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/fallback.py",
+      "target": "file:ai-segoro401/app/text.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/render.py",
+      "target": "file:ai-segoro401/app/text.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/facts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/fallback.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/llm.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/prompt.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/render.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/validator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/advisor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/errors.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/forecaster.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/insight/facts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/insight/llm.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/insight/service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/schemas.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/text.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/security.py",
+      "target": "file:ai-segoro401/app/errors.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "target": "file:ai-segoro401/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "target": "file:ai-segoro401/app/advisor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_api.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_api.py",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_api.py",
+      "target": "file:ai-segoro401/tests/conftest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_forecaster.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_forecaster.py",
+      "target": "file:ai-segoro401/app/forecaster.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_forecaster.py",
+      "target": "file:ai-segoro401/tests/conftest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/facts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/fallback.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/llm.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/validator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/tests/conftest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/database/seed_demo_history.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/advisorController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/authController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/productController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/reportController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/stockController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/transactionController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/advisorRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/advisorController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/advisorRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/authRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/authController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/authRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/productRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/productController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/productRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/reportRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/reportController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/reportRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/stockRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/stockController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/stockRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/transactionRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/transactionController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/transactionRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/seedUsers.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/advisorRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/authRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/productRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/reportRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/stockRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/transactionRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "allEdges": [
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/components/Toast.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Dashboard.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Login.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Omzet.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/POS.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Riwayat.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/StockAdvisor.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Stok.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/routes/ProtectedRoute.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/BottomNav.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/OmzetChart.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Toast.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/layout.jsx",
+      "target": "file:src/components/BottomNav.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/layout.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.jsx",
+      "target": "file:src/App.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.jsx",
+      "target": "file:src/index.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/OmzetChart.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/SimulasiBadge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/stok.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/OmzetChart.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/SimulasiBadge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/BottomNav.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/MenuIllustration.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/stok.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/SimulasiBadge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/services/advisor.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/services/stok.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/ProtectedRoute.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/data/mockData.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/api.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/api.js",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/data/mockData.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/data/mockData.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/forecaster.py",
+      "target": "file:ai-segoro401/app/catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/forecaster.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/facts.py",
+      "target": "file:ai-segoro401/app/advisor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/facts.py",
+      "target": "file:ai-segoro401/app/insight/validator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/advisor.py",
+      "target": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/features.py",
+      "target": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/forecaster.py",
+      "target": "file:ai-segoro401/tests/test_forecaster.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/features.py",
+      "target": "file:ai-segoro401/tests/test_forecaster.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/facts.py",
+      "target": "file:ai-segoro401/tests/test_insight.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/fallback.py",
+      "target": "file:ai-segoro401/app/text.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/render.py",
+      "target": "file:ai-segoro401/app/text.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/facts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/fallback.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/llm.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/prompt.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/render.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/app/insight/validator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/advisor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/catalog.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/errors.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/forecaster.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/insight/facts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/insight/llm.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/insight/service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/schemas.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/security.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/app/text.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/app/main.py",
+      "target": "file:ai-segoro401/tests/test_api.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/service.py",
+      "target": "file:ai-segoro401/tests/test_insight.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/validator.py",
+      "target": "file:ai-segoro401/tests/test_insight.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/fallback.py",
+      "target": "file:ai-segoro401/tests/test_insight.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/insight/llm.py",
+      "target": "file:ai-segoro401/tests/test_insight.py",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/app/security.py",
+      "target": "file:ai-segoro401/app/errors.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "target": "file:ai-segoro401/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "target": "file:ai-segoro401/app/advisor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_api.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_api.py",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_api.py",
+      "target": "file:ai-segoro401/tests/conftest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_forecaster.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_forecaster.py",
+      "target": "file:ai-segoro401/app/forecaster.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_forecaster.py",
+      "target": "file:ai-segoro401/tests/conftest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/facts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/fallback.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/llm.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/validator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/tests/conftest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/database/seed_demo_history.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/advisorController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/authController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/productController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/reportController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/stockController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/controllers/transactionController.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/advisorRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/advisorController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/advisorRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/authRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/authController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/authRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/productRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/productController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/productRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/reportRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/reportController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/reportRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/stockRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/stockController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/stockRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/transactionRoutes.js",
+      "target": "file:backend-segoro401/src/controllers/transactionController.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/routes/transactionRoutes.js",
+      "target": "file:backend-segoro401/src/middleware/authMiddleware.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/seedUsers.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/config/db.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/advisorRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/authRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/productRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/reportRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/stockRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:backend-segoro401/src/server.js",
+      "target": "file:backend-segoro401/src/routes/transactionRoutes.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "service:ai-segoro401/.dockerignore",
+      "target": "service:ai-segoro401/Dockerfile",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "service:ai-segoro401/Dockerfile",
+      "target": "service:ai-segoro401/Dockerfile:python",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "service:ai-segoro401/Dockerfile",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "deploys",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:index.html",
+      "target": "file:src/main.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:index.html",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:src/main.jsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.oxlintrc.json",
+      "target": "file:src/main.jsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:.oxlintrc.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:ai-segoro401/.env.example",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/.env.example",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/render.yaml",
+      "target": "service:ai-segoro401/Dockerfile",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/render.yaml",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/requirements-dev.txt",
+      "target": "config:ai-segoro401/requirements.txt",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/requirements.txt",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/app/insight/prompt.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/app/insight/validator.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/training/train.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/API_CONTRACT.md",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/DEPLOY.md",
+      "target": "service:ai-segoro401/Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/DEPLOY.md",
+      "target": "config:ai-segoro401/render.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/DEPLOY.md",
+      "target": "config:ai-segoro401/.env.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/PANDUAN_FS.md",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/laporan_pengujian.md",
+      "target": "file:ai-segoro401/scripts/demo_client.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/model_report.md",
+      "target": "file:ai-segoro401/training/train.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:ai-segoro401/reference_ds/ae_edge_cases.json",
+      "target": "config:ai-segoro401/reference_ds/data_contract_summary.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:ai-segoro401/reference_ds/mock_ae_response.json",
+      "target": "config:ai-segoro401/reference_ds/data_contract_summary.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "target": "config:ai-segoro401/reference_ds/data_contract_summary.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:ai-segoro401/scripts/demo_client.py",
+      "target": "table:ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/models/metrics.json",
+      "target": "file:ai-segoro401/models/demand_model.joblib",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:backend-segoro401/.env.example",
+      "target": "config:backend-segoro401/package.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:users",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:categories",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:transactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:transaction_details",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:stock_movements",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    }
+  ]
+}

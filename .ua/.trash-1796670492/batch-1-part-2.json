@@ -1,0 +1,1763 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/pages/Omzet.jsx",
+      "type": "file",
+      "name": "Omzet.jsx",
+      "filePath": "src/pages/Omzet.jsx",
+      "summary": "Halaman laporan omzet yang menampilkan metrik pendapatan dan grafik perbandingan omzet historis serta prediksi per periode.",
+      "tags": [
+        "page",
+        "analytics",
+        "reporting"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/Omzet.jsx:Omzet",
+      "type": "function",
+      "name": "Omzet",
+      "filePath": "src/pages/Omzet.jsx",
+      "lineRange": [
+        16,
+        126
+      ],
+      "summary": "Komponen halaman Omzet yang memuat dan memvisualisasikan data pendapatan historis dan prediksi per periode.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/POS.jsx",
+      "type": "file",
+      "name": "POS.jsx",
+      "filePath": "src/pages/POS.jsx",
+      "summary": "Halaman Point of Sale (kasir) untuk memilih menu, mengelola keranjang belanja, menghitung total pembayaran, dan mencatat transaksi baru.",
+      "tags": [
+        "page",
+        "pos",
+        "transaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/POS.jsx:POS",
+      "type": "function",
+      "name": "POS",
+      "filePath": "src/pages/POS.jsx",
+      "lineRange": [
+        26,
+        699
+      ],
+      "summary": "Komponen halaman kasir (POS) yang mengelola katalog produk, keranjang pesanan, pembayaran, dan pencatatan transaksi.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/pages/Riwayat.jsx",
+      "type": "file",
+      "name": "Riwayat.jsx",
+      "filePath": "src/pages/Riwayat.jsx",
+      "summary": "Halaman riwayat transaksi untuk melihat daftar penjualan, memfilter riwayat, menghapus transaksi tertentu, atau mereset riwayat dengan PIN.",
+      "tags": [
+        "page",
+        "history",
+        "transaction"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Riwayat.jsx:Riwayat",
+      "type": "function",
+      "name": "Riwayat",
+      "filePath": "src/pages/Riwayat.jsx",
+      "lineRange": [
+        11,
+        361
+      ],
+      "summary": "Komponen halaman Riwayat yang menampilkan daftar transaksi serta fitur hapus dan reset transaksi terproteksi PIN.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/pages/StockAdvisor.jsx",
+      "type": "file",
+      "name": "StockAdvisor.jsx",
+      "filePath": "src/pages/StockAdvisor.jsx",
+      "summary": "Halaman penasihat stok berbasis AI yang menampilkan tingkat risiko kehabisan stok dan usulan jumlah restok produk.",
+      "tags": [
+        "page",
+        "ai-advisor",
+        "inventory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/StockAdvisor.jsx:StockAdvisor",
+      "type": "function",
+      "name": "StockAdvisor",
+      "filePath": "src/pages/StockAdvisor.jsx",
+      "lineRange": [
+        26,
+        167
+      ],
+      "summary": "Komponen halaman StockAdvisor yang mengambil rekomendasi restok AI dan menampilkannya beserta status risiko.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/Stok.jsx",
+      "type": "file",
+      "name": "Stok.jsx",
+      "filePath": "src/pages/Stok.jsx",
+      "summary": "Halaman manajemen inventaris stok untuk memantau status ketersediaan bahan/produk, menambah stok, dan membuat produk baru.",
+      "tags": [
+        "page",
+        "inventory",
+        "crud"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/Stok.jsx:Stok",
+      "type": "function",
+      "name": "Stok",
+      "filePath": "src/pages/Stok.jsx",
+      "lineRange": [
+        14,
+        183
+      ],
+      "summary": "Komponen halaman Stok yang menampilkan daftar inventaris serta formulir penambahan stok dan produk baru.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/routes/ProtectedRoute.jsx",
+      "type": "file",
+      "name": "ProtectedRoute.jsx",
+      "filePath": "src/routes/ProtectedRoute.jsx",
+      "summary": "Komponen pembungkus rute (route guard) yang memverifikasi token autentikasi dan hak akses peran sebelum merender halaman.",
+      "tags": [
+        "routing",
+        "middleware",
+        "auth-guard"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/routes/ProtectedRoute.jsx:ProtectedRoute",
+      "type": "function",
+      "name": "ProtectedRoute",
+      "filePath": "src/routes/ProtectedRoute.jsx",
+      "lineRange": [
+        4,
+        17
+      ],
+      "summary": "Komponen React yang memeriksa token dan peran pengguna sebelum mengizinkan akses ke rute anak.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/advisor.js",
+      "type": "file",
+      "name": "advisor.js",
+      "filePath": "src/services/advisor.js",
+      "summary": "Layanan API frontend untuk mengambil dan menormalisasi rekomendasi stok cerdas dari backend atau data mock.",
+      "tags": [
+        "service",
+        "api-client",
+        "ai-advisor"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/advisor.js:getRekomendasi",
+      "type": "function",
+      "name": "getRekomendasi",
+      "filePath": "src/services/advisor.js",
+      "lineRange": [
+        6,
+        18
+      ],
+      "summary": "Fungsi async untuk mengambil data rekomendasi stok dari endpoint advisor atau mockAdvisor dengan normalisasi.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/api.js",
+      "type": "file",
+      "name": "api.js",
+      "filePath": "src/services/api.js",
+      "summary": "Instance Axios terpusat dengan interceptor request untuk menyisipkan token Bearer dan interceptor response untuk menangani error 401.",
+      "tags": [
+        "service",
+        "http-client",
+        "middleware"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/auth.js",
+      "type": "file",
+      "name": "auth.js",
+      "filePath": "src/services/auth.js",
+      "summary": "Layanan autentikasi dan manajemen sesi pengguna meliputi login, login PIN pemilik, penyimpanan token/peran, logout, dan profil pengguna.",
+      "tags": [
+        "service",
+        "authentication",
+        "session"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/services/auth.js:login",
+      "type": "function",
+      "name": "login",
+      "filePath": "src/services/auth.js",
+      "lineRange": [
+        8,
+        18
+      ],
+      "summary": "Fungsi async untuk autentikasi pengguna menggunakan username dan password.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/auth.js:loginPemilikPin",
+      "type": "function",
+      "name": "loginPemilikPin",
+      "filePath": "src/services/auth.js",
+      "lineRange": [
+        20,
+        34
+      ],
+      "summary": "Fungsi async untuk autentikasi pemilik menggunakan PIN.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/auth.js:saveSession",
+      "type": "function",
+      "name": "saveSession",
+      "filePath": "src/services/auth.js",
+      "lineRange": [
+        36,
+        39
+      ],
+      "summary": "Menyimpan token dan peran pengguna hasil login ke localStorage.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/auth.js:getToken",
+      "type": "function",
+      "name": "getToken",
+      "filePath": "src/services/auth.js",
+      "lineRange": [
+        41,
+        43
+      ],
+      "summary": "Mengambil token autentikasi yang tersimpan di localStorage.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/auth.js:getRole",
+      "type": "function",
+      "name": "getRole",
+      "filePath": "src/services/auth.js",
+      "lineRange": [
+        45,
+        47
+      ],
+      "summary": "Mengambil peran (role) pengguna yang tersimpan di localStorage.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/auth.js:logout",
+      "type": "function",
+      "name": "logout",
+      "filePath": "src/services/auth.js",
+      "lineRange": [
+        49,
+        52
+      ],
+      "summary": "Menghapus data sesi pengguna dari localStorage saat keluar.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/auth.js:getProfile",
+      "type": "function",
+      "name": "getProfile",
+      "filePath": "src/services/auth.js",
+      "lineRange": [
+        58,
+        79
+      ],
+      "summary": "Fungsi async untuk mengambil profil pengguna dari API atau penyimpanan lokal mode mock.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/auth.js:updateProfile",
+      "type": "function",
+      "name": "updateProfile",
+      "filePath": "src/services/auth.js",
+      "lineRange": [
+        81,
+        100
+      ],
+      "summary": "Fungsi async untuk memperbarui profil pengguna melalui API atau penyimpanan lokal mode mock.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/helpers.js",
+      "type": "file",
+      "name": "helpers.js",
+      "filePath": "src/services/helpers.js",
+      "summary": "Kumpulan fungsi pembantu layanan API untuk simulasi delay, ekstraksi pesan error, unwrapping respons list, serta normalisasi data produk dan advisor.",
+      "tags": [
+        "utility",
+        "serialization",
+        "error-handling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/services/helpers.js:delay",
+      "type": "function",
+      "name": "delay",
+      "filePath": "src/services/helpers.js",
+      "lineRange": [
+        2,
+        3
+      ],
+      "summary": "Fungsi utilitas yang mengembalikan Promise dengan jeda waktu tertentu untuk simulasi latensi jaringan.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/helpers.js:ambilPesanError",
+      "type": "function",
+      "name": "ambilPesanError",
+      "filePath": "src/services/helpers.js",
+      "lineRange": [
+        5,
+        7
+      ],
+      "summary": "Mengekstrak pesan error yang mudah dibaca dari objek error Axios atau Error standar.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/helpers.js:unwrapList",
+      "type": "function",
+      "name": "unwrapList",
+      "filePath": "src/services/helpers.js",
+      "lineRange": [
+        10,
+        16
+      ],
+      "summary": "Mengekstrak array data dari berbagai bentuk payload respons API (array langsung, data, atau items).",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/helpers.js:normalizeProduk",
+      "type": "function",
+      "name": "normalizeProduk",
+      "filePath": "src/services/helpers.js",
+      "lineRange": [
+        19,
+        30
+      ],
+      "summary": "Menormalisasi struktur objek produk dari backend atau mock agar memiliki properti yang konsisten.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/helpers.js:normalizeAdvisor",
+      "type": "function",
+      "name": "normalizeAdvisor",
+      "filePath": "src/services/helpers.js",
+      "lineRange": [
+        33,
+        63
+      ],
+      "summary": "Menormalisasi payload rekomendasi stok AI menjadi format standar yang siap ditampilkan oleh UI.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/stok.js",
+      "type": "file",
+      "name": "stok.js",
+      "filePath": "src/services/stok.js",
+      "summary": "Layanan API manajemen stok untuk mengambil daftar produk, menambah jumlah stok menu, dan membuat produk baru.",
+      "tags": [
+        "service",
+        "api-client",
+        "inventory"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/services/stok.js:getProduk",
+      "type": "function",
+      "name": "getProduk",
+      "filePath": "src/services/stok.js",
+      "lineRange": [
+        6,
+        13
+      ],
+      "summary": "Fungsi async untuk mengambil daftar produk dari API atau data mockProduk.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/stok.js:tambahStok",
+      "type": "function",
+      "name": "tambahStok",
+      "filePath": "src/services/stok.js",
+      "lineRange": [
+        15,
+        26
+      ],
+      "summary": "Fungsi async untuk menambahkan jumlah stok pada menu tertentu melalui API atau mock.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/stok.js:createProduk",
+      "type": "function",
+      "name": "createProduk",
+      "filePath": "src/services/stok.js",
+      "lineRange": [
+        28,
+        73
+      ],
+      "summary": "Fungsi async untuk membuat item produk baru melalui API atau data mock.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/services/transaksi.js",
+      "type": "file",
+      "name": "transaksi.js",
+      "filePath": "src/services/transaksi.js",
+      "summary": "Layanan API transaksi untuk mengambil riwayat, mencatat transaksi baru, menghapus atau mereset transaksi, serta mengambil data omzet.",
+      "tags": [
+        "service",
+        "api-client",
+        "transaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/services/transaksi.js:getTransaksi",
+      "type": "function",
+      "name": "getTransaksi",
+      "filePath": "src/services/transaksi.js",
+      "lineRange": [
+        7,
+        14
+      ],
+      "summary": "Fungsi async untuk mengambil daftar riwayat transaksi dari API atau data mockTransaksi.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/transaksi.js:createTransaksi",
+      "type": "function",
+      "name": "createTransaksi",
+      "filePath": "src/services/transaksi.js",
+      "lineRange": [
+        16,
+        52
+      ],
+      "summary": "Fungsi async untuk menyimpan transaksi penjualan baru dan memperbarui stok pada mode mock.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/transaksi.js:resetTransaksi",
+      "type": "function",
+      "name": "resetTransaksi",
+      "filePath": "src/services/transaksi.js",
+      "lineRange": [
+        54,
+        69
+      ],
+      "summary": "Fungsi async untuk mereset seluruh riwayat transaksi dengan verifikasi PIN pemilik.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/transaksi.js:deleteTransaksi",
+      "type": "function",
+      "name": "deleteTransaksi",
+      "filePath": "src/services/transaksi.js",
+      "lineRange": [
+        71,
+        96
+      ],
+      "summary": "Fungsi async untuk menghapus satu transaksi berdasarkan ID dengan verifikasi PIN pemilik.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/services/transaksi.js:getOmzet",
+      "type": "function",
+      "name": "getOmzet",
+      "filePath": "src/services/transaksi.js",
+      "lineRange": [
+        98,
+        114
+      ],
+      "summary": "Fungsi async untuk mengambil data omzet historis dan prediksi berdasarkan periode waktu.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/utils/format.js",
+      "type": "file",
+      "name": "format.js",
+      "filePath": "src/utils/format.js",
+      "summary": "Utilitas pemformatan nilai mata uang Rupiah serta tanggal dan waktu sesuai standar lokal Indonesia (id-ID).",
+      "tags": [
+        "utility",
+        "formatting",
+        "localization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/utils/format.js:formatRupiah",
+      "type": "function",
+      "name": "formatRupiah",
+      "filePath": "src/utils/format.js",
+      "lineRange": [
+        1,
+        3
+      ],
+      "summary": "Memformat angka menjadi string mata uang Rupiah dengan pemisah ribuan lokal Indonesia.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/utils/format.js:formatTanggal",
+      "type": "function",
+      "name": "formatTanggal",
+      "filePath": "src/utils/format.js",
+      "lineRange": [
+        5,
+        10
+      ],
+      "summary": "Memformat string tanggal ISO menjadi format tanggal dan waktu lokal Indonesia.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/utils/format.js:formatTanggalPendek",
+      "type": "function",
+      "name": "formatTanggalPendek",
+      "filePath": "src/utils/format.js",
+      "lineRange": [
+        12,
+        21
+      ],
+      "summary": "Memformat string tanggal ISO atau YYYY-MM menjadi format tanggal ringkas lokal Indonesia.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "function:src/pages/Omzet.jsx:Omzet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "function:src/pages/Omzet.jsx:Omzet",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/OmzetChart.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/SimulasiBadge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Omzet.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "function:src/pages/POS.jsx:POS",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "function:src/pages/POS.jsx:POS",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/BottomNav.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/MenuIllustration.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/stok.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/POS.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "function:src/pages/Riwayat.jsx:Riwayat",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "function:src/pages/Riwayat.jsx:Riwayat",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Riwayat.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "function:src/pages/StockAdvisor.jsx:StockAdvisor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "function:src/pages/StockAdvisor.jsx:StockAdvisor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/SimulasiBadge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/services/advisor.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/StockAdvisor.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "function:src/pages/Stok.jsx:Stok",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "function:src/pages/Stok.jsx:Stok",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Stok.jsx",
+      "target": "file:src/services/stok.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/ProtectedRoute.jsx",
+      "target": "function:src/routes/ProtectedRoute.jsx:ProtectedRoute",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/ProtectedRoute.jsx",
+      "target": "function:src/routes/ProtectedRoute.jsx:ProtectedRoute",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/routes/ProtectedRoute.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "function:src/services/advisor.js:getRekomendasi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "function:src/services/advisor.js:getRekomendasi",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/data/mockData.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/advisor.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/api.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/api.js",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:login",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:login",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:loginPemilikPin",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:loginPemilikPin",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:saveSession",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:saveSession",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:getToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:getToken",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:getRole",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:getRole",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:logout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:logout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:getProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:getProfile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:updateProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "function:src/services/auth.js:updateProfile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/auth.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:ambilPesanError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:ambilPesanError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:unwrapList",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:unwrapList",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:normalizeProduk",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:normalizeProduk",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:normalizeAdvisor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/helpers.js",
+      "target": "function:src/services/helpers.js:normalizeAdvisor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "function:src/services/stok.js:getProduk",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "function:src/services/stok.js:getProduk",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "function:src/services/stok.js:tambahStok",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "function:src/services/stok.js:tambahStok",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "function:src/services/stok.js:createProduk",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "function:src/services/stok.js:createProduk",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/data/mockData.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/stok.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:getTransaksi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:getTransaksi",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:createTransaksi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:createTransaksi",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:resetTransaksi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:resetTransaksi",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:deleteTransaksi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:deleteTransaksi",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:getOmzet",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "function:src/services/transaksi.js:getOmzet",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/data/mockData.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/services/api.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/services/transaksi.js",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/utils/format.js",
+      "target": "function:src/utils/format.js:formatRupiah",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/utils/format.js",
+      "target": "function:src/utils/format.js:formatRupiah",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/utils/format.js",
+      "target": "function:src/utils/format.js:formatTanggal",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/utils/format.js",
+      "target": "function:src/utils/format.js:formatTanggal",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/utils/format.js",
+      "target": "function:src/utils/format.js:formatTanggalPendek",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/utils/format.js",
+      "target": "function:src/utils/format.js:formatTanggalPendek",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Omzet.jsx:Omzet",
+      "target": "function:src/services/transaksi.js:getOmzet",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Omzet.jsx:Omzet",
+      "target": "function:src/services/helpers.js:ambilPesanError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Omzet.jsx:Omzet",
+      "target": "function:src/utils/format.js:formatRupiah",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Omzet.jsx:Omzet",
+      "target": "function:src/utils/format.js:formatTanggalPendek",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/POS.jsx:POS",
+      "target": "function:src/services/auth.js:getRole",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/POS.jsx:POS",
+      "target": "function:src/components/toastContext.js:useToast",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/POS.jsx:POS",
+      "target": "function:src/services/stok.js:getProduk",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/POS.jsx:POS",
+      "target": "function:src/services/helpers.js:ambilPesanError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/POS.jsx:POS",
+      "target": "function:src/utils/format.js:formatRupiah",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/POS.jsx:POS",
+      "target": "function:src/utils/format.js:formatTanggal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Riwayat.jsx:Riwayat",
+      "target": "function:src/components/toastContext.js:useToast",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Riwayat.jsx:Riwayat",
+      "target": "function:src/services/transaksi.js:getTransaksi",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Riwayat.jsx:Riwayat",
+      "target": "function:src/services/helpers.js:ambilPesanError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Riwayat.jsx:Riwayat",
+      "target": "function:src/utils/format.js:formatTanggal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Riwayat.jsx:Riwayat",
+      "target": "function:src/utils/format.js:formatRupiah",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/StockAdvisor.jsx:StockAdvisor",
+      "target": "function:src/components/toastContext.js:useToast",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Stok.jsx:Stok",
+      "target": "function:src/components/toastContext.js:useToast",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Stok.jsx:Stok",
+      "target": "function:src/services/stok.js:getProduk",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Stok.jsx:Stok",
+      "target": "function:src/services/helpers.js:ambilPesanError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/routes/ProtectedRoute.jsx:ProtectedRoute",
+      "target": "function:src/services/auth.js:getToken",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/routes/ProtectedRoute.jsx:ProtectedRoute",
+      "target": "function:src/services/auth.js:getRole",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/advisor.js:getRekomendasi",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/advisor.js:getRekomendasi",
+      "target": "function:src/services/helpers.js:normalizeAdvisor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/auth.js:login",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/auth.js:loginPemilikPin",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/auth.js:getProfile",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/auth.js:updateProfile",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/stok.js:getProduk",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/stok.js:getProduk",
+      "target": "function:src/services/helpers.js:normalizeProduk",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/stok.js:getProduk",
+      "target": "function:src/services/helpers.js:unwrapList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/stok.js:tambahStok",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/stok.js:tambahStok",
+      "target": "function:src/services/helpers.js:normalizeProduk",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/stok.js:createProduk",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/stok.js:createProduk",
+      "target": "function:src/services/helpers.js:normalizeProduk",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/transaksi.js:getTransaksi",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/transaksi.js:getTransaksi",
+      "target": "function:src/services/helpers.js:unwrapList",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/transaksi.js:createTransaksi",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/transaksi.js:resetTransaksi",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/transaksi.js:deleteTransaksi",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/services/transaksi.js:getOmzet",
+      "target": "function:src/services/helpers.js:delay",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

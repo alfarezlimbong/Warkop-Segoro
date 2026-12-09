@@ -157,7 +157,7 @@ export default function Login() {
               className="login-submit"
               disabled={loading || pin.length === 0}
             >
-              {loading ? "Memeriksa PIN..." : "Masuk sebagai Pemilik"}
+              {loading ? "Memeriksa PIN..." : "Masuk"}
             </button>
 
             {USE_MOCK && (
@@ -196,7 +196,7 @@ export default function Login() {
             {error && <p className="pesan-error">{error}</p>}
 
             <button type="submit" className="login-submit" disabled={loading}>
-              {loading ? "Memproses..." : "Masuk sebagai Kasir"}
+              {loading ? "Memproses..." : "Masuk"}
             </button>
 
             {USE_MOCK && (

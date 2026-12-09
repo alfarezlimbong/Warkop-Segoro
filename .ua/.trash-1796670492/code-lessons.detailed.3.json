@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-07T19:07:30Z",
+  "files": {
+    "ai-segoro401/app/main.py": {
+      "overview": "Berkas ini merupakan titik masuk utama layanan AI FastAPI untuk Warkop Segoro 401. Ia merakit instance aplikasi melalui `create_app()`, memuat katalog menu, model peramalan, serta layanan insight LLM saat startup, lalu mengekspos endpoint `/health`, `/api/v1/predict`, `/api/v1/recommend`, dan `/api/v1/insight`. Pada langkah tur ke-8, berkas ini menjadi gerbang utama tempat permintaan dari backend Node.js diterima, diautentikasi, dan diarahkan ke pipeline ML atau LLM.",
+      "sections": [
+        {
+          "title": "Deskripsi API dan inisialisasi LLM",
+          "lineRange": [45, 72],
+          "explanation": "Blok ini mendefinisikan dokumentasi OpenAPI (`DESCRIPTION`), peta respons error standar (`ERR_RESPONSES`), serta fungsi helper `_llm_from_settings()`. Jika `llm_provider` bernilai `\"gemini\"` tetapi `gemini_api_key` kosong, fungsi mengembalikan `None` dan mencatat peringatan agar `/insight` otomatis beralih ke narasi fallback deterministik tanpa menghentikan server."
+        },
+        {
+          "title": "Factory aplikasi FastAPI dan lifespan",
+          "lineRange": [74, 112],
+          "explanation": "Fungsi `create_app()` menerima parameter opsional (`settings`, `llm_client`, `forecaster`, `catalog`) sehingga memudahkan dependency injection saat pengujian. Konteks `lifespan` memuat `Catalog`, `Forecaster`, dan `InsightService` ke `app.state` saat startup, lalu `install_error_handlers()` dan `CORSMiddleware` dipasang untuk menyeragamkan format error JSON serta mengizinkan header `X-API-Key`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Endpoint sistem, health, dan katalog",
+          "lineRange": [114, 149],
+          "explanation": "Endpoint `/` dan `/health` dibiarkan terbuka tanpa autentikasi agar platform hosting seperti Render atau Docker healthcheck dapat memantau status model dan circuit breaker LLM. Sementara itu, router `api` berprefiks `/api/v1` dilindungi `Depends(require_api_key)` dan menyediakan `/model-info` serta `/catalog` untuk mengekspos metrik evaluasi dan daftar master menu.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Endpoint prediksi satu menu",
+          "lineRange": [150, 180],
+          "explanation": "Handler `POST /api/v1/predict` memvalidasi keberadaan `menu_id` di katalog dan memanggil `fc.predict_one()`. Jika riwayat penjualan kurang dari batas minimal, pengecualian `InsufficientHistory` diubah menjadi `ApiError(422, \"insufficient_history\", ...)` agar klien menerima envelope error yang konsisten, lalu hasil prediksi dibungkus ke `PredictResponse`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Endpoint rekomendasi Smart Stock Advisor",
+          "lineRange": [181, 285],
+          "explanation": "Handler `POST /api/v1/recommend` memproses seluruh menu secara batch: menu dengan riwayat di bawah `MIN_FALLBACK_HISTORY_DAYS` (7 hari) dipindahkan ke `skipped_items` agar tidak menggagalkan menu lain. Setelah `fc.predict_batch()` mengembalikan estimasi 3 hari, fungsi ini menghitung `recommended_restock`, `risk_status`, dan ringkasan `RecommendSummary` sesuai urutan katalog.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Endpoint insight AI dan helper interval",
+          "lineRange": [286, 316],
+          "explanation": "Handler asinkron `POST /api/v1/insight` meneruskan salinan respons `/recommend` dan `kpi_summary` opsional ke `InsightService.generate()`. Endpoint ini dirancang selalu mengembalikan HTTP 200 dengan fallback deterministik bila layanan Gemini gagal, dan hanya melempar 422 jika struktur inputnya tidak valid (`InsightInputError`). Di bagian akhir, `app = create_app()` mengekspor instance ASGI untuk `uvicorn`.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "ai-segoro401/app/schemas.py": {
+      "overview": "Berkas ini mendefinisikan seluruh skema validasi request dan response berbasis Pydantic v2 untuk kontrak API layanan AI. Ia memastikan respons `/recommend` menjadi superset dari mock kontrak tim Data Science sehingga kompatibel dengan frontend dan backend. Dalam langkah tur ke-8, modul ini berperan sebagai lapisan pertahanan pertama yang menolak tanggal tidak valid, tipe data keliru, atau field tak dikenal sebelum menyentuh model ML.",
+      "sections": [
+        {
+          "title": "Tipe literal dan helper validasi ketat",
+          "lineRange": [11, 52],
+          "explanation": "Bagian ini mendefinisikan tipe `DataLabel`, `RiskStatus`, dan `InputQuality`, serta dua validator khusus: `parse_iso_date()` yang hanya menerima format `YYYY-MM-DD` valid, dan `_check_history()` yang menolak array kosong, nilai `bool`, `NaN`/`Infinity`, angka negatif, atau nilai di atas `MAX_QTY`. Kelas dasar `_StrictModel` mengaktifkan `extra=\"forbid\"` dan `str_strip_whitespace=True` agar salah ketik nama field tidak diabaikan diam-diam.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Skema request prediksi, rekomendasi, dan insight",
+          "lineRange": [54, 123],
+          "explanation": "`PredictRequest`, `RecommendItem`, `RecommendRequest`, dan `InsightRequest` mewarisi `_StrictModel` dan menerapkan validator `@field_validator(..., mode=\"before\")`. Pada `RecommendRequest`, validator `_v_unique` juga memeriksa agar tidak ada `menu_id` duplikat dalam satu batch `items`.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Skema response prediksi dan rekomendasi",
+          "lineRange": [125, 223],
+          "explanation": "Model `PredictResponse`, `Recommendation`, `RecommendSummary`, `ModelInfo`, dan `RecommendResponse` memodelkan struktur keluaran API secara eksplisit. Field opsional seperti `recommended_restock` dan `prediction_interval` bernilai `null` ketika data stok atau riwayat tidak mencukupi, sehingga sistem tidak pernah mengarang angka estimasi.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Skema response insight dan helper tanggal",
+          "lineRange": [225, 240],
+          "explanation": "`InsightResponse` merepresentasikan keluaran narasi bisnis beserta mode (`genai` atau `deterministic_fallback`), hasil verifikasi angka, dan status cache. Fungsi `horizon_dates_for()` menghasilkan daftar tanggal `as_of + 1` hingga `as_of + days` untuk mengisi `horizon_dates`."
+        }
+      ]
+    },
+    "ai-segoro401/app/security.py": {
+      "overview": "Modul ringkas ini menangani autentikasi antar-server antara backend Node.js/Express dan layanan AI FastAPI menggunakan header `X-API-Key`. Sesuai langkah tur ke-8, ia melindungi seluruh endpoint `/api/v1/*` dengan perbandingan kunci secara constant-time sambil tetap mengizinkan mode tanpa kunci untuk pengembangan lokal.",
+      "sections": [
+        {
+          "title": "Dokumentasi modul dan definisi header",
+          "lineRange": [1, 17],
+          "explanation": "Mengimpor `secrets` dan `APIKeyHeader` dari `fastapi.security`. Parameter `auto_error=False` digunakan pada `_header` agar kegagalan autentikasi dapat ditangani secara manual menggunakan `ApiError` sehingga format JSON error tetap seragam dengan seluruh aplikasi."
+        },
+        {
+          "title": "Verifikasi API key constant-time",
+          "lineRange": [19, 24],
+          "explanation": "Dependency `require_api_key` membaca `service_api_key` dari `request.app.state.settings`. Jika kosong, autentikasi dilewati untuk memudahkan pengembangan lokal; jika terisi, kunci dari header dibandingkan dengan `secrets.compare_digest()` untuk mencegah timing attack sebelum melempar `ApiError(401, \"unauthorized\", ...)`.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "ai-segoro401/app/config.py": {
+      "overview": "Berkas ini memuat konfigurasi layanan AI dari environment variable dan file `.env` lokal tanpa menyimpan kredensial di dalam kode sumber. Dalam langkah tur ke-8, `Settings` dan `load_settings()` menjadi sumber tunggal bagi path model, daftar `CORS_ORIGINS`, kunci API layanan, serta parameter timeout dan circuit breaker untuk Gemini LLM.",
+      "sections": [
+        {
+          "title": "Loader file .env dan parser tipe",
+          "lineRange": [16, 40],
+          "explanation": "Fungsi `_load_dotenv()` membaca `.env` dengan encoding `utf-8-sig` (aman terhadap BOM Windows) dan memakai `os.environ.setdefault()` sehingga environment variable sistem yang sudah ada tidak pernah tertimpa. Helper `_float()` dan `_int()` menyediakan fallback ke nilai default jika parsing angka dari environment gagal."
+        },
+        {
+          "title": "Dataclass Settings dan fungsi load_settings",
+          "lineRange": [42, 77],
+          "explanation": "`Settings` didefinisikan sebagai `@dataclass(frozen=True)` agar konfigurasi bersifat immutable setelah dimuat saat startup. Fungsi `load_settings()` mengisi nilai default untuk path artefak `demand_model.joblib`, CSV master menu, model Gemini (`gemini-2.5-flash`), serta ambang batas cache dan circuit breaker LLM.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "ai-segoro401/app/features.py": {
+      "overview": "Modul rekayasa fitur ini digunakan bersama oleh pipeline pelatihan (`training/train.py`) dan layanan inferensi (`app/forecaster.py`) untuk mencegah train/serve skew. Terhubung dengan langkah tur ke-9, `build_features()` mengubah deret penjualan harian menjadi fitur lag, statistik rolling, dan fitur sadar-toko yang menormalisasi target terhadap level 14 hari terakhir.",
+      "sections": [
+        {
+          "title": "Konstanta horizon dan daftar fitur",
+          "lineRange": [24, 52],
+          "explanation": "Menetapkan batas riwayat (`HORIZON_DAYS = 3`, `MIN_HISTORY_DAYS = 14`, `MIN_FALLBACK_HISTORY_DAYS = 7`), daftar `CATEGORIES`, `LEVEL_FLOOR = 0.5`, serta urutan kolom `FEATURE_COLUMNS` dan `STORE_FEATURE_COLUMNS`. Normalisasi rasio terhadap `level` dipilih karena data simulasi memiliki tren kenaikan ~2x sehingga model pohon tidak bisa mengekstrapolasi target absolut.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Helper fitur sadar-toko dan rolling",
+          "lineRange": [54, 78],
+          "explanation": "`_add_store_features()` menghitung tren total toko (`store_trend`, `store_trend3`), tren kategori (`cat_trend`), dan pangsa menu (`menu_share_store14`, `share_in_cat`) yang mengurangi noise per menu saat semua menu tersedia. `_grouped_rolling()` membungkus operasi rolling per `menu_id` dengan menjaga keselarasan indeks."
+        },
+        {
+          "title": "Fungsi utama build_features",
+          "lineRange": [80, 136],
+          "explanation": "`build_features()` mengurutkan data per `(menu_id, date)`, menghitung lag relatif (`r_l0` hingga `r_l13`), rata-rata serta simpangan baku rolling (`r_m3`, `r_m7`, `r_s7`, `r_s14`), fraksi hari tanpa penjualan (`zero_frac14`), `log_level`, fitur kalender `dow_next` dan `weekend_days_in_window`, serta one-hot kategori. Jika `store_aware=True`, fitur level toko turut ditambahkan sebelum indeks dikembalikan sesuai `df.index`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Pembentuk target dan DataFrame riwayat",
+          "lineRange": [138, 153],
+          "explanation": "`add_targets()` menjumlahkan penjualan `t+1..t+3` sebagai target pelatihan tanpa kebocoran data masa depan. `history_to_frame()` mengonversi array kuantitas harian dari request API menjadi DataFrame berindeks tanggal harian agar dapat langsung diproses oleh `build_features()`."
+        }
+      ]
+    },
+    "ai-segoro401/app/forecaster.py": {
+      "overview": "Modul ini menjalankan inferensi prediksi permintaan 3 hari dengan memilih tier model otomatis berdasarkan kelengkapan input dari API. Sesuai langkah tur ke-9, `Forecaster` memuat artefak `joblib` hasil pelatihan dan memilih antara model LightGBM sadar-toko (Tier 1), model satu menu (Tier 2), atau rata-rata bergerak riwayat pendek (Tier 3).",
+      "sections": [
+        {
+          "title": "Label model, exception, dan dataclass Forecast",
+          "lineRange": [37, 73],
+          "explanation": "Mendefinisikan peta `MODEL_LABELS`, exception `InsufficientHistory` untuk riwayat di bawah 7 hari, dataclass `Forecast`, dan helper `split_daily()` yang membagi total prediksi 3 hari ke dalam tiga nilai harian dengan pembulatan konsisten."
+        },
+        {
+          "title": "Inisialisasi Forecaster, info, dan pembentuk Forecast",
+          "lineRange": [75, 147],
+          "explanation": "Konstruktor `Forecaster` memuat artefak `joblib`, memeriksa kecocokan versi `scikit-learn` dan `lightgbm` melalui `_check_libs()`, serta menyediakan `info()` untuk endpoint `/model-info`. Helper `_interval()` menghitung interval prediksi 80% berbasis skala `sqrt(y)`, sedangkan `_trend()` dan `_make()` menghitung tren 7 hari terakhir terhadap 7 hari sebelumnya.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Inferensi Tier 2 dan Tier 3 (satu menu)",
+          "lineRange": [148, 177],
+          "explanation": "`_predict_single_menu()` menolak input di bawah 7 hari, memakai rata-rata sederhana tanpa interval untuk riwayat 7–13 hari (Tier 3), dan mengembalikan estimasi 0 jika 14 hari terakhir kosong. Untuk riwayat >= 14 hari (Tier 2), ia memakai baseline `mean14` atau model satu-menu dengan `build_features(..., store_aware=False)`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Inferensi batch Tier 1 (sadar-toko)",
+          "lineRange": [178, 233],
+          "explanation": "`predict_batch()` mengecek apakah seluruh menu katalog dikirim dan masing-masing memiliki minimal 14 hari riwayat. Jika terpenuhi, `_predict_tier1()` membangun fitur `store_aware=True` secara serentak, memprediksi rasio lewat model `lgbm_store`, lalu mengalikannya dengan `3.0 * level`; jika tidak lengkap, ia otomatis turun ke `_predict_single_menu()` sambil melampirkan `batch_warnings`.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "ai-segoro401/app/advisor.py": {
+      "overview": "Modul deterministik ini mengimplementasikan logika bisnis Smart Stock Advisor untuk menghitung jumlah restok yang disarankan dan status risiko stok setiap menu. Pada langkah tur ke-9, `advisor.py` memastikan hasil prediksi `Forecaster` diterjemahkan menjadi status `KRITIS`, `WASPADA`, atau `AMAN` yang konsisten dengan kontrak frontend dan edge cases tim Data Science.",
+      "sections": [
+        {
+          "title": "Perhitungan restok dan klasifikasi risiko",
+          "lineRange": [23, 37],
+          "explanation": "`ceil_pred()` membulatkan ke atas nilai `predicted_3d` (yang sudah dibulatkan 1 desimal) agar konsisten dengan tampilan UI. `restock_qty()` menerapkan rumus `max(0, ceil(predicted_3d) + safety_stock - current_stock)`, sedangkan `classify_risk()` menetapkan `KRITIS` jika stok `<= safety_stock` atau `< predicted_3d`, `WASPADA` jika `< ceil(predicted_3d) + safety_stock`, dan `AMAN` selain itu.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Format narasi dasar perhitungan",
+          "lineRange": [39, 47],
+          "explanation": "`calculation_basis()` menghasilkan string rumus yang dapat ditelusuri pengguna pada setiap rekomendasi, atau pesan penjelas bahwa restok tidak dihitung bila `current_stock` bernilai `None`."
+        }
+      ]
+    },
+    "ai-segoro401/app/insight/service.py": {
+      "overview": "Modul ini mengorkestrasi pembuatan Generative AI Business Insight berbahasa Indonesia menggunakan LLM Gemini dengan jaminan konsistensi angka. Sesuai langkah tur ke-9, `InsightService` menggabungkan ekstraksi fakta terverifikasi, caching LRU, circuit breaker, validasi ketat angka pada output LLM, dan fallback deterministik sehingga endpoint `/insight` tetap andal.",
+      "sections": [
+        {
+          "title": "Inisialisasi, status, dan circuit breaker",
+          "lineRange": [39, 73],
+          "explanation": "`InsightService` menyimpan konfigurasi, klien LLM opsional, serta state circuit breaker (`_fail_count`, `_open_until`, `_open_kind`). Method `_record_failure()` langsung membuka sirkuit berdurasi panjang untuk error `quota` atau `auth`, sedangkan error transport (`timeout`, `network`, `http`) membuka sirkuit sementara setelah mencapai `llm_failure_threshold`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Cache LRU dengan TTL",
+          "lineRange": [74, 90],
+          "explanation": "Menggunakan `OrderedDict` berkapasitas `CACHE_MAX = 128` untuk menyimpan hasil `genai` yang lolos validasi. `_cache_get()` memeriksa kedaluwarsa berbasis `ttl` dan memindahkan entri ke akhir untuk mempertahankan urutan LRU, sementara `_cache_put()` memangkas entri terlama saat kapasitas penuh.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Orkestrasi generate dengan validasi dan fallback",
+          "lineRange": [91, 171],
+          "explanation": "`generate()` membangun fakta terverifikasi (`build_facts`), menghitung hash SHA-256 sebagai kunci cache, lalu memanggil `client.generate_json()` dengan `asyncio.wait_for`. Keluaran JSON LLM divalidasi lewat `validate_insight()` terhadap daftar angka dan `menu_id` yang diizinkan; jika gagal, timeout, atau sirkuit terbuka, sistem otomatis memakai `generate_fallback()` dan tetap mengembalikan status sukses.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Parser JSON dan penggabungan fakta",
+          "lineRange": [173, 193],
+          "explanation": "`_parse()` membersihkan markdown code fence sebelum mem-parse JSON. `_merge_with_facts()` memastikan urutan dan kelengkapan `prioritas_restok` selalu dikendalikan oleh `facts` sistem, sementara LLM hanya menyumbang teks alasan (dengan fallback per item bila ada menu yang terlewat)."
+        }
+      ]
+    },
+    "ai-segoro401/training/train.py": {
+      "overview": "Skrip ini menjalankan seluruh pipeline pelatihan, pemilihan model, kalibrasi interval prediksi, dan ekspor artefak produksi `demand_model.joblib`. Dalam langkah tur ke-10, `train.py` mendemonstrasikan protokol evaluasi yang ketat—menggunakan split kronologis dengan purge, rolling-origin cross-validation di dalam data train, serta studi ablation—sebelum melatih ulang model terpilih pada seluruh data.",
+      "sections": [
+        {
+          "title": "Konstanta CV dan factory model",
+          "lineRange": [54, 93],
+          "explanation": "Menetapkan parameter cross-validation (`FOLD_DAYS = 14`, `N_FOLDS = 3`, `INTERVAL_Q = (0.10, 0.90)`), fungsi pembuat model `make_lgbm()` dan `make_ridge()` (dengan `StandardScaler`), serta ruang pencarian hyperparameter `LGBM_GRID` dan `RIDGE_GRID`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Loader dataset dan fungsi metrik",
+          "lineRange": [98, 129],
+          "explanation": "`load_dataset()` membaca CSV agregasi harian, memastikan grid `(menu_id, date)` lengkap tanpa celah, dan memverifikasi bahwa kolom `target_next_3d_qty` cocok dengan `add_targets()`. Fungsi `mae()`, `rmse()`, dan `metrics()` menghitung MAE, RMSE, WAPE, serta bias prediksi."
+        },
+        {
+          "title": "Persiapan fitur, split kronologis, dan lipatan CV",
+          "lineRange": [134, 193],
+          "explanation": "`main()` membangun fitur satu-menu dan sadar-toko melalui `build_features()`, lalu memotong `train_label_end` sebesar `HORIZON_DAYS` (purge) agar jendela target latih tidak menyentuh periode test. Selanjutnya dibentuk 3 lipatan rolling-origin CV mundur dari akhir train beserta helper `fit_predict()` dan `cv_eval()` untuk memprediksi rasio terhadap `3 * level`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Evaluasi baseline, grid search, dan seleksi tier",
+          "lineRange": [194, 295],
+          "explanation": "Bagian ini mengevaluasi tiga baseline naif, menjalankan grid search CV untuk `ridge_menu`, `lgbm_menu`, `ridge_store`, dan `lgbm_store`, serta mendokumentasikan eksperimen ablation (target absolut dan replikasi Ridge dry-run DS). Model terbaik untuk Tier 1 dan Tier 2 dipilih murni berdasarkan skor MAE rata-rata CV tanpa menyentuh data test.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Kalibrasi interval, refit produksi, dan ekspor joblib",
+          "lineRange": [296, 392],
+          "explanation": "Menghitung kuantil residual terstandardisasi `sqrt(pred)` dari hasil out-of-fold CV untuk mengukur cakupan test, lalu menggabungkan residual CV dan holdout untuk kalibrasi produksi. Model Tier 1 dan Tier 2 kemudian dilatih ulang pada seluruh baris valid dan disimpan bersama metadata evaluasi ke `demand_model.joblib` serta `metrics.json`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Generator laporan Markdown dan CLI entrypoint",
+          "lineRange": [394, 453],
+          "explanation": "`write_markdown_report()` menyusun tabel perbandingan model dan catatan evaluasi ke `docs/model_report.md`, sedangkan blok `__main__` menyediakan argumen CLI `--data` dan `--out`."
+        }
+      ]
+    },
+    "ai-segoro401/tests/test_api.py": {
+      "overview": "Suite pengujian pytest ini memverifikasi kontrak API, validasi input ketat, autentikasi `X-API-Key`, serta kasus batas bisnis menggunakan `TestClient` FastAPI. Sesuai langkah tur ke-10, berkas ini memastikan respons `/recommend` tetap menjadi superset mock Data Science dan seluruh skenario error `ERR-01..04` menghasilkan envelope error yang rapi tanpa traceback.",
+      "sections": [
+        {
+          "title": "Helper klien uji dan asersi error",
+          "lineRange": [13, 45],
+          "explanation": "Menyediakan `make_client()` yang mematikan LLM dan API key secara default lewat `dataclasses.replace()`, fixture `client`, `hist`, `stock`, pembentuk payload `full_body()`, serta `assert_error()` untuk memvalidasi struktur JSON `{\"status\": \"error\", \"error\": {\"code\", \"message\", \"details\"}}`."
+        },
+        {
+          "title": "Uji sistem, rute tak dikenal, dan API key",
+          "lineRange": [47, 78],
+          "explanation": "Memeriksa endpoint `/health`, `/openapi.json`, `/docs`, `/api/v1/model-info`, dan `/api/v1/catalog` (30 menu). `test_api_key_enforced_when_configured()` memastikan header `X-API-Key` yang salah atau hilang ditolak dengan status 401 sementara `/health` tetap terbuka.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Uji kontrak dan validasi endpoint /predict",
+          "lineRange": [80, 136],
+          "explanation": "Menguji prediksi normal, skenario `ERR-01..04` dari kontrak DS, penolakan tanggal mustahil (`31-02-2023`, `2023-02-31`), tipe elemen salah (`bool`, `None`, `1e9`), field asing (`extra=\"forbid\"`), `menu_id` tidak dikenal, serta penandaan `riwayat_pendek` untuk input 7–13 hari.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Uji kontrak, edge case, dan validasi /recommend",
+          "lineRange": [138, 240],
+          "explanation": "Memverifikasi bahwa respons `/recommend` mencakup seluruh key dan tipe data dari mock DS, rumus `recommended_restock` konsisten dengan `calculation_basis`, determinisme hasil, perilaku saat `current_stock` hilang (`DATA_TIDAK_LENGKAP`), penurunan ke model satu-menu pada batch parsial, serta pemindahan menu berriwayat < 7 hari ke `skipped_items`.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "ai-segoro401/Dockerfile": {
+      "overview": "Berkas konfigurasi Docker ini mengemas layanan AI FastAPI menjadi image container siap produksi berbasis `python:3.12-slim`. Pada langkah tur ke-10, `Dockerfile` menangani dependensi sistem spesifik ML—khususnya pustaka OpenMP untuk LightGBM—serta menjalankan server `uvicorn` dengan pengguna non-root dan healthcheck bawaan.",
+      "sections": [
+        {
+          "title": "Base image, dependensi sistem, dan pip install",
+          "lineRange": [1, 13],
+          "explanation": "Memulai dari `python:3.12-slim` dan menginstal `libgomp1` yang wajib dibutuhkan oleh runtime OpenMP LightGBM. Variabel `PYTHONDONTWRITEBYTECODE=1` dan `PYTHONUNBUFFERED=1` diset, user non-root `appuser` dibuat, lalu `requirements.txt` diinstal terlebih dahulu sebelum menyalin kode aplikasi agar layer cache Docker optimal.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Penyalinan kode, healthcheck, dan perintah uvicorn",
+          "lineRange": [14, 23],
+          "explanation": "Menyalin direktori `app`, artefak `models`, dan CSV master menu dengan kepemilikan `appuser`, lalu beralih ke `USER appuser`. `HEALTHCHECK` memeriksa endpoint `/health` secara berkala, dan `CMD` menjalankan `uvicorn app.main:app` pada `$PORT` (default `7860`) dengan `--proxy-headers` untuk kompatibilitas reverse proxy cloud.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "ai-segoro401/render.yaml": {
+      "overview": "Berkas Blueprint Render ini mendefinisikan infrastruktur deployment layanan web Docker `warkop-segoro401-ai` di platform Render. Terhubung dengan langkah tur ke-10, ia menghubungkan image Docker layanan AI dengan endpoint `/health`, auto-deploy, serta deklarasi variabel lingkungan rahasia (`SERVICE_API_KEY` dan `GEMINI_API_KEY`) yang diisi langsung di dashboard Render.",
+      "sections": [
+        {
+          "title": "Definisi layanan web Docker di Render",
+          "lineRange": [1, 9],
+          "explanation": "Mendeklarasikan layanan bertipe `web` bernama `warkop-segoro401-ai` dengan runtime `docker`, paket `free`, jalur pemeriksaan kesehatan `/health`, dan `autoDeploy: true`.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Variabel lingkungan dan rahasia layanan",
+          "lineRange": [10, 20],
+          "explanation": "Menandai `SERVICE_API_KEY` dan `GEMINI_API_KEY` dengan `sync: false` agar nilai rahasia tidak pernah tersimpan di repositori Git, serta menetapkan nilai default `LLM_PROVIDER`, `GEMINI_MODEL`, dan `LLM_TIMEOUT_SECONDS`.",
+          "tourOrder": 10
+        }
+      ]
+    }
+  }
+}

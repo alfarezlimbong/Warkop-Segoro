@@ -1,0 +1,168 @@
+{
+  "projectRoot": "c:/frontend-segoro3/frontend-segoro",
+  "batchFiles": [
+    {
+      "path": "backend-segoro401/database/seed_demo_history.js",
+      "language": "javascript",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/config/db.js",
+      "language": "javascript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/advisorController.js",
+      "language": "javascript",
+      "sizeLines": 269,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/authController.js",
+      "language": "javascript",
+      "sizeLines": 208,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/productController.js",
+      "language": "javascript",
+      "sizeLines": 244,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/reportController.js",
+      "language": "javascript",
+      "sizeLines": 81,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/stockController.js",
+      "language": "javascript",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/transactionController.js",
+      "language": "javascript",
+      "sizeLines": 388,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/middleware/authMiddleware.js",
+      "language": "javascript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/advisorRoutes.js",
+      "language": "javascript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/authRoutes.js",
+      "language": "javascript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/productRoutes.js",
+      "language": "javascript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/reportRoutes.js",
+      "language": "javascript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/stockRoutes.js",
+      "language": "javascript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/transactionRoutes.js",
+      "language": "javascript",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/seedUsers.js",
+      "language": "javascript",
+      "sizeLines": 77,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/server.js",
+      "language": "javascript",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "backend-segoro401/database/seed_demo_history.js": [
+      "backend-segoro401/src/config/db.js"
+    ],
+    "backend-segoro401/src/config/db.js": [],
+    "backend-segoro401/src/controllers/advisorController.js": [
+      "backend-segoro401/src/config/db.js"
+    ],
+    "backend-segoro401/src/controllers/authController.js": [
+      "backend-segoro401/src/config/db.js"
+    ],
+    "backend-segoro401/src/controllers/productController.js": [
+      "backend-segoro401/src/config/db.js"
+    ],
+    "backend-segoro401/src/controllers/reportController.js": [
+      "backend-segoro401/src/config/db.js"
+    ],
+    "backend-segoro401/src/controllers/stockController.js": [
+      "backend-segoro401/src/config/db.js"
+    ],
+    "backend-segoro401/src/controllers/transactionController.js": [
+      "backend-segoro401/src/config/db.js"
+    ],
+    "backend-segoro401/src/middleware/authMiddleware.js": [],
+    "backend-segoro401/src/routes/advisorRoutes.js": [
+      "backend-segoro401/src/controllers/advisorController.js",
+      "backend-segoro401/src/middleware/authMiddleware.js"
+    ],
+    "backend-segoro401/src/routes/authRoutes.js": [
+      "backend-segoro401/src/controllers/authController.js",
+      "backend-segoro401/src/middleware/authMiddleware.js"
+    ],
+    "backend-segoro401/src/routes/productRoutes.js": [
+      "backend-segoro401/src/controllers/productController.js",
+      "backend-segoro401/src/middleware/authMiddleware.js"
+    ],
+    "backend-segoro401/src/routes/reportRoutes.js": [
+      "backend-segoro401/src/controllers/reportController.js",
+      "backend-segoro401/src/middleware/authMiddleware.js"
+    ],
+    "backend-segoro401/src/routes/stockRoutes.js": [
+      "backend-segoro401/src/controllers/stockController.js",
+      "backend-segoro401/src/middleware/authMiddleware.js"
+    ],
+    "backend-segoro401/src/routes/transactionRoutes.js": [
+      "backend-segoro401/src/controllers/transactionController.js",
+      "backend-segoro401/src/middleware/authMiddleware.js"
+    ],
+    "backend-segoro401/src/seedUsers.js": [
+      "backend-segoro401/src/config/db.js"
+    ],
+    "backend-segoro401/src/server.js": [
+      "backend-segoro401/src/config/db.js",
+      "backend-segoro401/src/routes/advisorRoutes.js",
+      "backend-segoro401/src/routes/authRoutes.js",
+      "backend-segoro401/src/routes/productRoutes.js",
+      "backend-segoro401/src/routes/reportRoutes.js",
+      "backend-segoro401/src/routes/stockRoutes.js",
+      "backend-segoro401/src/routes/transactionRoutes.js"
+    ]
+  }
+}

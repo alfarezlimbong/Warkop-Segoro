@@ -1,0 +1,129 @@
+{
+  "nodes": [
+    {
+      "id": "document:ai-segoro401/docs/API_CONTRACT.md",
+      "type": "document",
+      "name": "API_CONTRACT.md",
+      "filePath": "ai-segoro401/docs/API_CONTRACT.md",
+      "summary": "Dokumen kontrak API antara modul AI Engine (AE) dan Full-Stack (FS) untuk layanan AI Warkop Segoro 401, mencakup prinsip integrasi, autentikasi, skema endpoint (/recommend, /predict, /insight), format error seragam, dan pemetaan skenario edge case.",
+      "tags": [
+        "dokumentasi",
+        "kontrak-api",
+        "integrasi",
+        "endpoint",
+        "autentikasi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:ai-segoro401/docs/DEPLOY.md",
+      "type": "document",
+      "name": "DEPLOY.md",
+      "filePath": "ai-segoro401/docs/DEPLOY.md",
+      "summary": "Panduan deployment layanan AI menggunakan Docker di Render atau demo lokal sementara, lengkap dengan daftar variabel lingkungan dan catatan operasional.",
+      "tags": [
+        "dokumentasi",
+        "deployment",
+        "docker",
+        "render",
+        "konfigurasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:ai-segoro401/docs/PANDUAN_FS.md",
+      "type": "document",
+      "name": "PANDUAN_FS.md",
+      "filePath": "ai-segoro401/docs/PANDUAN_FS.md",
+      "summary": "Panduan praktis bagi tim Full-Stack untuk men-deploy dan mengintegrasikan layanan AI dari backend, termasuk contoh pemanggilan endpoint /recommend dan /insight, penanganan error, serta troubleshooting masalah umum.",
+      "tags": [
+        "dokumentasi",
+        "panduan-integrasi",
+        "backend",
+        "deployment",
+        "troubleshooting"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:ai-segoro401/docs/laporan_pengujian.md",
+      "type": "document",
+      "name": "laporan_pengujian.md",
+      "filePath": "ai-segoro401/docs/laporan_pengujian.md",
+      "summary": "Laporan hasil pengujian modul AI yang merangkum pemetaan rencana pengujian, evaluasi kualitas model dan keamanan, cakupan yang belum diuji, serta hasil uji live Gemini menggunakan demo_client.py.",
+      "tags": [
+        "dokumentasi",
+        "pengujian",
+        "laporan",
+        "kualitas-model",
+        "keamanan"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:ai-segoro401/docs/model_report.md",
+      "type": "document",
+      "name": "model_report.md",
+      "filePath": "ai-segoro401/docs/model_report.md",
+      "summary": "Laporan evaluasi performa model machine learning yang dihasilkan secara otomatis oleh skrip training/train.py.",
+      "tags": [
+        "dokumentasi",
+        "evaluasi-model",
+        "machine-learning",
+        "laporan"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:ai-segoro401/docs/API_CONTRACT.md",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/DEPLOY.md",
+      "target": "service:ai-segoro401/Dockerfile",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/DEPLOY.md",
+      "target": "config:ai-segoro401/render.yaml",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/DEPLOY.md",
+      "target": "config:ai-segoro401/.env.example",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/PANDUAN_FS.md",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/laporan_pengujian.md",
+      "target": "file:ai-segoro401/scripts/demo_client.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/docs/model_report.md",
+      "target": "file:ai-segoro401/training/train.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

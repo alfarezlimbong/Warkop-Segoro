@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-08T02:07:00+07:00",
+  "files": {
+    "README.md": {
+      "overview": "Berkas dokumentasi bawaan template React + Vite untuk repositori `frontend-segoro`. Berkas ini menjelaskan plugin Vite yang tersedia untuk React serta catatan mengenai React Compiler dan konfigurasi linter Oxlint. Dalam konteks tur langkah pertama, berkas ini menjadi titik awal pengenalan perkakas build frontend.",
+      "sections": [
+        {
+          "title": "Gambaran template React + Vite",
+          "lineRange": [1, 9],
+          "explanation": "Bagian ini memperkenalkan setup minimal untuk menjalankan React dengan Hot Module Replacement (HMR) di Vite serta aturan dasar Oxlint. Disebutkan dua opsi plugin resmi, yaitu `@vitejs/plugin-react` yang memakai Oxc dan `@vitejs/plugin-react-swc` yang memakai SWC untuk transformasi kode.",
+          "tourOrder": 1
+        },
+        {
+          "title": "React Compiler dan perluasan Oxlint",
+          "lineRange": [10, 16],
+          "explanation": "Menjelaskan bahwa React Compiler tidak diaktifkan secara default karena dampaknya terhadap performa pengembangan dan build. Bagian akhir menyarankan penggunaan TypeScript beserta aturan lint type-aware pada Oxlint apabila proyek dikembangkan lebih lanjut ke skala produksi.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "ai-segoro401/README.md": {
+      "overview": "Dokumentasi teknis utama untuk modul AI Engineer (`ai-segoro401`) pada aplikasi kasir pintar Warung Kopi Segoro 401. Berkas ini merangkum arsitektur layanan FastAPI, pipeline rekayasa fitur, hasil evaluasi model LightGBM, aturan Smart Stock Advisor, serta mekanisme Generative AI Business Insight dengan fallback deterministik. Merupakan referensi inti pada langkah pertama tur untuk memahami peran layanan AI di balik sistem.",
+      "sections": [
+        {
+          "title": "Pengguna sasaran dan arsitektur singkat",
+          "lineRange": [1, 22],
+          "explanation": "Menjelaskan bahwa modul AI ditujukan bagi pemilik UMKM untuk keputusan belanja stok, sedangkan kasir tidak berinteraksi langsung dengannya. Diagram arsitektur memperlihatkan alur dari Frontend FS ke Backend FS lalu ke layanan FastAPI menggunakan header `X-API-Key` agar rahasia API tetap aman di server.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Sumber data simulasi dan pipeline",
+          "lineRange": [24, 40],
+          "explanation": "Merinci dataset simulasi berbasis Kaggle *Coffee Shop Sales* yang dipetakan ke 30 menu dan dibagi secara kronologis 80:20. Pipeline di `app/features.py` digunakan bersama antara tahap pelatihan dan inferensi untuk mencegah train/serve skew, memanfaatkan fitur sadar-toko serta target relatif terhadap level 14 hari guna mengatasi drift penjualan.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Hasil evaluasi dan tiga tingkat model",
+          "lineRange": [41, 61],
+          "explanation": "Membandingkan metrik CV MAE, Test MAE, dan Test RMSE dari berbagai baseline hingga model terpilih `LightGBM` dengan target relatif dan fitur menu+toko (CV MAE 7,83 dan Test MAE 9,13). Dijelaskan pula strategi tiga tingkat model berdasarkan kelengkapan riwayat (semua menu ≥14 hari, satu menu ≥14 hari, atau 7–13 hari) serta interval prediksi 80%.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Smart Stock Advisor dan Generative Insight",
+          "lineRange": [62, 71],
+          "explanation": "Menjabarkan rumus deterministik restok `max(0, ceil(predicted_3d_qty) + safety_stock − current_stock)` serta penentuan status `KRITIS`, `WASPADA`, atau `AMAN`. Pada fitur insight generatif, LLM Gemini hanya menerima fakta JSON hasil hitung dan seluruh angka keluarannya diperiksa oleh validator sebelum disajikan atau dialihkan ke fallback.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Panduan eksekusi, pengujian, dan keterbatasan",
+          "lineRange": [72, 95],
+          "explanation": "Berisi perintah langkah demi langkah untuk menyiapkan virtual environment Python 3.12, melatih ulang model, menjalankan `pytest`, dan menjalankan server `uvicorn` atau container Docker. Bagian penutup mencatat keterbatasan penting seperti penggunaan data simulasi, efek drift pada `safety_stock`, dan potensi *cold start* pada hosting gratis.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "ai-segoro401/docs/API_CONTRACT.md": {
+      "overview": "Dokumen kontrak API resmi antara tim AI Engineer (AE) dan Full-Stack (FS) untuk layanan AI Warkop Segoro 401. Berkas ini menetapkan aturan integrasi, skema autentikasi `X-API-Key`, struktur payload serta respons endpoint `/recommend`, `/predict`, dan `/insight`, hingga format error seragam. Berperan penting pada langkah pertama tur sebagai jembatan komunikasi antara backend Express dan layanan FastAPI.",
+      "sections": [
+        {
+          "title": "Prinsip integrasi dan autentikasi",
+          "lineRange": [1, 16],
+          "explanation": "Menegaskan bahwa hanya Backend FS yang boleh memanggil layanan AI dengan membawa header `X-API-Key`, bukan browser secara langsung. Backend FS wajib mengirimkan riwayat penjualan harian berurutan untuk minimal 14 hari (mengisi hari kosong dengan `0`) dan menyertakan `current_stock` agar perhitungan restok tidak menghasilkan `DATA_TIDAK_LENGKAP`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Daftar endpoint layanan AI",
+          "lineRange": [17, 27],
+          "explanation": "Menyajikan tabel ringkas enam endpoint utama yang tersedia pada layanan FastAPI. Terdapat tiga endpoint GET informasional (`/health`, `/api/v1/model-info`, `/api/v1/catalog`) dan tiga endpoint POST komputasi (`/api/v1/predict`, `/api/v1/recommend`, `/api/v1/insight`).",
+          "tourOrder": 1
+        },
+        {
+          "title": "Kontrak endpoint /recommend dan catatan UI",
+          "lineRange": [28, 72],
+          "explanation": "Memberikan contoh payload request dan respons lengkap untuk `POST /api/v1/recommend`, termasuk rumus `recommended_restock` dan aturan status risiko `KRITIS`, `WASPADA`, dan `AMAN`. Catatan UI menekankan agar `prediction_interval` ditampilkan sebagai kisaran, `recommended_restock: null` tidak dianggap `0`, serta item berriwayat <7 hari masuk ke `skipped_items`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Kontrak /predict, /insight, dan saran timeout",
+          "lineRange": [73, 88],
+          "explanation": "Menjelaskan penggunaan `/predict` untuk estimasi satu menu serta `/insight` yang menerima salinan utuh respons `/recommend` untuk menghasilkan narasi AI dengan caching TTL 10 menit dan fallback deterministik tetap berstatus HTTP 200. Disarankan agar FS memasang timeout ≥15 detik untuk `/insight` dan melakukan `GET /health` saat startup untuk mengantisipasi *cold start*.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Format error seragam dan pemetaan uji",
+          "lineRange": [89, 107],
+          "explanation": "Mendefinisikan struktur JSON error yang konsisten dengan kode seperti `unauthorized` (401), `validation_error` (422), `unknown_menu_id` (422), `insufficient_history` (422), dan `invalid_insight_input` (422). Bagian akhir memetakan skenario edge case DS (`RST-01..04` dan `ERR-01..04`) ke berkas pengujian `pytest` terkait.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "package.json": {
+      "overview": "Manifest proyek Node.js untuk aplikasi frontend `frontend-segoro` yang dibangun menggunakan React 19 dan Vite 8. Berkas ini mendefinisikan skrip pengembangan, build produksi, linting, serta daftar pustaka inti seperti `axios`, `react-router-dom`, dan `recharts`. Pada langkah pertama tur, berkas ini memberikan gambaran cepat stack teknologi di sisi klien.",
+      "sections": [
+        {
+          "title": "Metadata proyek dan skrip Vite",
+          "lineRange": [1, 11],
+          "explanation": "Menetapkan nama paket `frontend-segoro`, menandainya sebagai paket privat dengan `\"type\": \"module\"` (ES Modules), dan mendaftarkan empat skrip utama. Skrip `dev` dan `preview` menjalankan server Vite, `build` mengemas aset produksi, sedangkan `lint` menjalankan `oxlint`.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Dependensi runtime dan pengembangan",
+          "lineRange": [12, 26],
+          "explanation": "Daftar `dependencies` mencakup `react` dan `react-dom` versi 19, `react-router-dom` v7 untuk perutean SPA, `axios` untuk komunikasi HTTP ke backend, dan `recharts` untuk visualisasi grafik omzet serta penjualan. Bagian `devDependencies` berisi tipe React, `@vitejs/plugin-react`, `oxlint`, dan `vite`.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "src/main.jsx": {
+      "overview": "Titik masuk (entry point) utama aplikasi frontend React yang dimuat oleh Vite. Berkas ini mengimpor stylesheet global dan me-render komponen root `App` ke elemen DOM `#root`. Berkaitan langsung dengan langkah kedua tur mengenai bagaimana antarmuka pengguna dimulai di sisi klien.",
+      "sections": [
+        {
+          "title": "Impor modul inti dan stylesheet",
+          "lineRange": [1, 4],
+          "explanation": "Mengimpor `StrictMode` dari `react` dan `createRoot` dari `react-dom/client` untuk API rendering React modern. Berkas `index.css` dimuat lebih awal agar gaya dasar tersedia sebelum komponen `App` dirender.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Inisialisasi root DOM dan StrictMode",
+          "lineRange": [6, 10],
+          "explanation": "Memanggil `createRoot` pada elemen ber-ID `root` dan merender `<App />` di dalam `<StrictMode>`. Pembungkusan `StrictMode` membantu mendeteksi potensi bug atau efek samping yang tidak aman selama mode pengembangan.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "src/App.jsx": {
+      "overview": "Komponen root aplikasi yang mengatur pembungkus konteks global dan peta seluruh rute halaman menggunakan `react-router-dom`. Setiap halaman operasional dibatasi aksesnya melalui `ProtectedRoute` berdasarkan peran `kasir` atau `pemilik`. Menjadi inti pembahasan pada langkah kedua tur tentang perutean dan kontrol akses UI.",
+      "sections": [
+        {
+          "title": "Impor komponen halaman dan konstanta peran",
+          "lineRange": [1, 15],
+          "explanation": "Mengimpor komponen router, `ProtectedRoute`, `ToastProvider`, serta tujuh komponen halaman (`Login`, `POS`, `Riwayat`, `Stok`, `Dashboard`, `Omzet`, dan `StockAdvisor`). Konstanta `SEMUA` (`[\"kasir\", \"pemilik\"]`) dan `PEMILIK` (`[\"pemilik\"]`) didefinisikan untuk mempermudah penetapan hak akses tiap rute.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Hierarki provider dan definisi rute",
+          "lineRange": [16, 38],
+          "explanation": "Membungkus seluruh aplikasi dengan `ToastProvider` dan `BrowserRouter` agar notifikasi toast dan navigasi tersedia di semua halaman. Rute `/login` terbuka untuk umum, `/pos` dapat diakses oleh kasir maupun pemilik, sedangkan rute manajemen dan analitik dikhususkan bagi pemilik; rute `/` maupun `*` diarahkan ke `/pos`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "src/routes/ProtectedRoute.jsx": {
+      "overview": "Komponen *route guard* yang membungkus rute terproteksi di `App.jsx` untuk memastikan hanya pengguna terautentikasi dengan peran yang sesuai yang dapat mengakses halaman tertentu. Berkas ini membaca token dan peran aktif dari layanan `auth`. Merupakan bagian penutup pada langkah kedua tur.",
+      "sections": [
+        {
+          "title": "Verifikasi keberadaan token autentikasi",
+          "lineRange": [1, 10],
+          "explanation": "Mengambil `token` dan `role` melalui `getToken()` serta `getRole()` dari `../services/auth`. Jika `token` tidak ditemukan, pengguna langsung dialihkan ke `/login` dengan `<Navigate to=\"/login\" replace />` agar tidak meninggalkan riwayat halaman terproteksi di browser.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Validasi peran dan render children",
+          "lineRange": [12, 17],
+          "explanation": "Jika prop `roles` diberikan dan peran pengguna saat ini tidak termasuk di dalamnya, komponen mengalihkan pengguna ke `/pos` sebagai halaman aman default. Apabila seluruh pemeriksaan lolos, `children` dirender secara normal.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "src/components/layout.jsx": {
+      "overview": "Komponen tata letak bersama (`Layout`) yang menyediakan kerangka header atas, navigasi desktop berbasis peran, slot judul/hero yang fleksibel, area konten utama, dan navigasi bawah (`BottomNav`). Komponen ini dipakai oleh halaman seperti `Dashboard` dan `StockAdvisor` untuk menjaga konsistensi antarmuka. Menjadi pembuka langkah ketiga tur mengenai struktur antarmuka pengguna.",
+      "sections": [
+        {
+          "title": "Ikon logout dan konfigurasi menu peran",
+          "lineRange": [1, 25],
+          "explanation": "Mendefinisikan komponen SVG `IconLogout` serta dua daftar tautan navigasi: `MENU_PEMILIK` berisi enam menu lengkap dan `MENU_KASIR` hanya berisi akses ke `/pos`. Pemisahan array ini menjaga agar kasir tidak melihat tautan halaman manajemen pemilik di bilah navigasi.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Inisialisasi peran dan handler keluar",
+          "lineRange": [26, 35],
+          "explanation": "Memilih daftar menu yang sesuai berdasarkan nilai `getRole()` dan menyiapkan fungsi `handleLogout` yang membersihkan sesi via `logout()` sebelum mengarahkan pengguna ke `/login`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Struktur header, hero slot, dan konten",
+          "lineRange": [36, 83],
+          "explanation": "Merender `app-shell` dengan header bertema sage yang memuat slot kiri opsional (`leftSlot`), chip peran, tautan `NavLink` desktop, dan tombol keluar. Bagian bawah header mendukung prop `hero` kustom (seperti di `Dashboard`) atau fallback judul standar (`title` dan `subtitle`), diikuti elemen `<main>` untuk `children` dan `<BottomNav />` untuk layar mobile.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/pages/POS.jsx": {
+      "overview": "Halaman utama Point of Sale (Kasir) untuk memilih menu, mengelola keranjang belanja, dan memproses pembayaran Tunai maupun QRIS Dinamis. Berkas ini berinteraksi langsung dengan layanan `stok` dan `transaksi` serta mendukung tampilan responsif untuk desktop, tablet, dan mobile. Merupakan komponen antarmuka sentral pada langkah ketiga tur.",
+      "sections": [
+        {
+          "title": "Impor modul dan konfigurasi menu drawer",
+          "lineRange": [1, 25],
+          "explanation": "Mengimpor hook React, komponen pendukung seperti `MenuIllustration`, `Skeleton`, dan `BottomNav`, serta fungsi layanan produk dan transaksi. Konstanta `DRAWER_MENU_PEMILIK`, `DRAWER_MENU_KASIR`, dan `NOMINAL_CEPAT` disiapkan untuk navigasi drawer dan tombol cepat uang tunai.",
+          "tourOrder": 3
+        },
+        {
+          "title": "State kasir dan pemuatan katalog produk",
+          "lineRange": [26, 83],
+          "explanation": "Mengelola state katalog `produk`, filter `cari` dan `kategori`, `modeTampilan` (`grid` atau `list`), `keranjang`, serta status buka/tutup drawer dan modal pembayaran/struk. Efek `useEffect` memuat daftar produk saat komponen dipasang dengan flag `aktif` untuk mencegah pembaruan state setelah unmount.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Memoisasi kategori, filter, dan total keranjang",
+          "lineRange": [85, 109],
+          "explanation": "Menggunakan `useMemo` untuk mengekstrak daftar kategori unik, menyaring produk berdasarkan kata kunci dan kategori, serta membentuk `qtyMap` agar kartu menu cepat mengetahui jumlah item di keranjang. `totalItem` dan `totalHarga` dihitung langsung dari array `keranjang`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Operasi keranjang dan validasi pembayaran",
+          "lineRange": [110, 187],
+          "explanation": "Fungsi `tambahKeKeranjang`, `ubahQty`, `hapusItem`, dan `kosongkanKeranjang` selalu memeriksa batas `current_stock` produk dan menampilkan toast peringatan jika stok habis atau kurang. Bagian akhir menghitung `nominalBayarNum`, `kembalian`, dan `bayarValid` dengan membedakan antara pembayaran QRIS (otomatis pas) dan Tunai.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Pengiriman transaksi dan penanganan logout",
+          "lineRange": [188, 226],
+          "explanation": "Handler `prosesPembayaran` mengirim payload keranjang dan detail pembayaran melalui `createTransaksi`, mengosongkan keranjang, membuka modal struk (`setStrukSelesai`), dan memanggil `muatProduk()` untuk menyegarkan stok terbaru dari server.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Panel kiri katalog menu dan bar mobile",
+          "lineRange": [228, 401],
+          "explanation": "Merender bilah atas dengan tombol drawer dan tombol keranjang mobile, bar pencarian/filter kategori, chip kategori ramah sentuh, serta grid/daftar kartu produk lengkap dengan indikator stok (`Habis`, menipis, atau aman). Saat ada item terpilih di layar kecil, floating bar mobile muncul di bagian bawah.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Panel kanan detail penjualan dan tombol bayar",
+          "lineRange": [403, 503],
+          "explanation": "Menampilkan ringkasan total tagihan besar di atas, daftar item keranjang dengan kontrol `+`/`−`/hapus per baris, subtotal, dan tombol aksi `Hapus` serta `Bayar Sekarang` di bagian bawah panel.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Drawer navigasi dan modal pembayaran",
+          "lineRange": [505, 641],
+          "explanation": "Merender dua overlay kondisional: drawer navigasi hamburger sesuai peran pengguna dan modal pembayaran yang menyediakan pilihan metode `Tunai` atau `QRIS Dinamis`, tombol nominal cepat, serta indikator kembalian atau uang kurang secara real-time.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Modal struk transaksi dan navigasi bawah",
+          "lineRange": [643, 699],
+          "explanation": "Menampilkan rincian struk setelah transaksi sukses lengkap dengan tombol `Cetak Struk` (`window.print()`) dan `Transaksi Baru`, lalu diakhiri dengan komponen `BottomNav` yang selalu terlihat.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/pages/Dashboard.jsx": {
+      "overview": "Halaman ringkasan bisnis (`Beranda`) khusus pemilik yang menampilkan pemasukan harian/bulanan, daftar orderan terbaru, indikator risiko stok, serta grafik tren omzet dan penjualan per menu. Halaman ini juga menyediakan akses cepat melalui drawer dan modal untuk mengubah profil maupun menambah menu baru. Bagian penting dari langkah ketiga tur untuk memantau kesehatan operasional warung.",
+      "sections": [
+        {
+          "title": "Impor komponen, layanan, dan daftar menu",
+          "lineRange": [1, 25],
+          "explanation": "Mengimpor komponen grafik dari `recharts`, `Layout`, `OmzetChart`, `SimulasiBadge`, serta layanan `auth`, `transaksi`, dan `stok`. Konstanta `KATEGORI_DEFAULT`, `SATUAN_DEFAULT`, dan `DRAWER_MENU_PEMILIK` disiapkan untuk form tambah menu dan navigasi drawer.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Komponen ikon dan fungsi utilitas bisnis",
+          "lineRange": [27, 75],
+          "explanation": "Mendefinisikan `EyeIcon` untuk toggle visibilitas omzet bulanan, `hitungPerMenu` untuk mengagregasi dan mengurutkan jumlah terjual tiap menu, `getInisial` untuk avatar profil, serta `getKelasMenipis` dan `getKelasHabis` guna menentukan kelas warna kartu risiko stok.",
+          "tourOrder": 3
+        },
+        {
+          "title": "State dashboard dan pemuatan paralel data",
+          "lineRange": [77, 120],
+          "explanation": "Menyiapkan state untuk transaksi, omzet harian/bulanan, produk, profil, serta kontrol modal profil dan tambah menu. Di dalam `useEffect`, `Promise.all` mengambil lima sumber data sekaligus secara paralel agar waktu tunggu pemuatan halaman lebih singkat.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Handler profil, tambah menu, dan logout",
+          "lineRange": [122, 195],
+          "explanation": "Mengelola pembukaan dan pengiriman form modal profil (`updateProfile`) serta modal tambah menu baru (`createProduk`), termasuk memperbarui state lokal `produk` secara langsung saat menu baru berhasil disimpan. Juga mendefinisikan `leftTopMenuButton` yang disisipkan ke `leftSlot` komponen `Layout`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Guard loading/error dan kalkulasi metrik",
+          "lineRange": [197, 236],
+          "explanation": "Menangani kondisi `loading` dengan `Skeleton` dan kondisi `error` dengan pesan galat. Setelah data siap, bagian ini mengekstrak pemasukan historis terbaru, menghitung menu terlaris, mengambil 6 orderan terbaru, serta menghitung jumlah menu berstatus habis, menipis, dan aman.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Hero card ringkasan pemasukan dan terlaris",
+          "lineRange": [237, 305],
+          "explanation": "Menyusun `heroContent` yang menampilkan tombol profil dan `+ Tambah Menu`, dilanjutkan kartu ringkasan berisi pemasukan harian, 4 barang terlaris, serta pemasukan bulanan yang nominalnya dapat disembunyikan atau ditampilkan dengan tombol mata.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Orderan masuk dan indikator risiko stok",
+          "lineRange": [307, 385],
+          "explanation": "Merender `SimulasiBadge` bila data simulasi aktif, daftar `Orderan Masuk` terbaru dengan tautan ke `/riwayat`, serta empat kartu `Indikator Risiko Stok` yang dilengkapi legenda parameter warna risiko di bawahnya.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Grafik tren omzet dan penjualan per menu",
+          "lineRange": [386, 426],
+          "explanation": "Menampilkan dua kartu grafik berdampingan: komponen `OmzetChart` untuk tren omzet harian dan `BarChart` dari Recharts untuk kuantitas terjual per menu. Batang grafik milik menu dengan penjualan tertinggi disorot warna hijau tua (`#166534`) dibandingkan menu lainnya (`#c2ceb0`).",
+          "tourOrder": 3
+        },
+        {
+          "title": "Drawer navigasi serta modal profil dan tambah menu",
+          "lineRange": [428, 647],
+          "explanation": "Menyediakan drawer kiri atas berisi ringkasan akun, tombol aksi cepat, tautan navigasi pemilik, dan tombol keluar. Di bagian akhir terdapat dua form modal terpisah untuk memperbarui nama tampilan profil dan menambahkan menu baru lengkap dengan kategori, satuan, harga, stok awal, dan batas stok aman.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/pages/StockAdvisor.jsx": {
+      "overview": "Halaman Smart Stock Advisor yang menampilkan hasil prediksi permintaan 3 hari ke depan, status risiko stok, narasi penjelasan AI/otomatis, dan tabel usulan jumlah restok per menu. Halaman ini memanggil layanan `advisor.js` secara manual saat tombol ditekan dan tetap menjaga aplikasi kasir berjalan meski layanan AI gagal. Melengkapi langkah ketiga tur untuk fitur cerdas berbasis AI.",
+      "sections": [
+        {
+          "title": "Komponen badge risiko dan usulan restok",
+          "lineRange": [1, 24],
+          "explanation": "Mendefinisikan dua komponen tampilan kecil: `BadgeRisiko` untuk memetakan status `KRITIS`, `WASPADA`, dan `AMAN` ke warna badge masing-masing, serta `UsulanRestok` yang menangani kondisi `null` (data stok/parameter belum lengkap), `0` (tidak perlu restok), atau nilai positif penambahan stok.",
+          "tourOrder": 3
+        },
+        {
+          "title": "State advisor, pemanggilan API, dan filter risiko",
+          "lineRange": [26, 53],
+          "explanation": "Mengelola state `hasil`, `loading`, `error`, dan `filterRisiko`. Fungsi `handleHitung` memanggil `getRekomendasi()`, menampilkan toast sukses atau error sesuai hasil, dan daftar `rekomendasiTersaring` menyaring item berdasarkan chip status risiko yang dipilih pengguna.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Kartu pemicu hitung, ringkasan, dan narasi AI",
+          "lineRange": [54, 112],
+          "explanation": "Menyediakan tombol `Hitung Rekomendasi Restok` serta pesan error yang menegaskan bahwa aplikasi kasir tetap berfungsi normal bila layanan AI gagal. Saat hasil tersedia, ditampilkan `SimulasiBadge`, empat kartu ringkasan jumlah menu per status beserta total restok, dan kotak `Penjelasan AI` atau `Ringkasan Otomatis`.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Filter status dan tabel rekomendasi per menu",
+          "lineRange": [114, 167],
+          "explanation": "Menampilkan bar chip filter (`SEMUA`, `KRITIS`, `WASPADA`, `AMAN`) di atas tabel rekomendasi. Tabel memuat kolom nama menu, badge risiko, estimasi 3 hari, stok saat ini, stok aman, dan komponen `UsulanRestok`.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "src/config.js": {
+      "overview": "Berkas konfigurasi terpusat di sisi frontend yang membaca environment variable Vite untuk menentukan mode data tiruan (mock) dan alamat dasar API backend. Berkas ini menjadi fondasi bagi lapisan layanan HTTP pada langkah keempat tur.",
+      "sections": [
+        {
+          "title": "Saklar mode mock dari environment",
+          "lineRange": [1, 2],
+          "explanation": "Mengekspor konstanta boolean `USE_MOCK` yang bernilai `true` hanya apabila `import.meta.env.VITE_USE_MOCK` diset ke string `\"true\"`. Mekanisme ini memungkinkan pengembang menguji antarmuka dengan data tiruan tanpa menjalankan server backend.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Konfigurasi URL dasar API backend",
+          "lineRange": [4, 5],
+          "explanation": "Mengekspor `API_URL` dari `import.meta.env.VITE_API_URL` dengan nilai cadangan (fallback) `http://localhost:3000/api` untuk pengembangan lokal. Nilai ini digunakan oleh klien Axios saat berkomunikasi dengan backend Express.",
+          "tourOrder": 4
+        }
+      ]
+    }
+  }
+}

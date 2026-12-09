@@ -1,0 +1,143 @@
+{
+  "batchImportData": {
+    "src/App.jsx": [
+      "src/components/Toast.jsx",
+      "src/pages/Dashboard.jsx",
+      "src/pages/Login.jsx",
+      "src/pages/Omzet.jsx",
+      "src/pages/POS.jsx",
+      "src/pages/Riwayat.jsx",
+      "src/pages/StockAdvisor.jsx",
+      "src/pages/Stok.jsx",
+      "src/routes/ProtectedRoute.jsx"
+    ],
+    "src/components/BottomNav.jsx": [
+      "src/services/auth.js"
+    ],
+    "src/components/MenuIllustration.jsx": [],
+    "src/components/OmzetChart.jsx": [
+      "src/utils/format.js"
+    ],
+    "src/components/SimulasiBadge.jsx": [],
+    "src/components/Skeleton.jsx": [],
+    "src/components/Toast.jsx": [
+      "src/components/toastContext.js"
+    ],
+    "src/components/layout.jsx": [
+      "src/components/BottomNav.jsx",
+      "src/services/auth.js"
+    ],
+    "src/components/toastContext.js": [],
+    "src/config.js": [],
+    "src/data/mockData.js": [],
+    "src/main.jsx": [
+      "src/App.jsx",
+      "src/index.css"
+    ],
+    "src/pages/Dashboard.jsx": [
+      "src/components/OmzetChart.jsx",
+      "src/components/SimulasiBadge.jsx",
+      "src/components/Skeleton.jsx",
+      "src/components/layout.jsx",
+      "src/components/toastContext.js",
+      "src/services/auth.js",
+      "src/services/helpers.js",
+      "src/services/stok.js",
+      "src/services/transaksi.js",
+      "src/utils/format.js"
+    ],
+    "src/pages/Login.jsx": [
+      "src/components/toastContext.js",
+      "src/config.js",
+      "src/services/auth.js",
+      "src/services/helpers.js"
+    ],
+    "src/pages/Omzet.jsx": [
+      "src/components/OmzetChart.jsx",
+      "src/components/SimulasiBadge.jsx",
+      "src/components/Skeleton.jsx",
+      "src/components/layout.jsx",
+      "src/services/helpers.js",
+      "src/services/transaksi.js",
+      "src/utils/format.js"
+    ],
+    "src/pages/POS.jsx": [
+      "src/components/BottomNav.jsx",
+      "src/components/MenuIllustration.jsx",
+      "src/components/Skeleton.jsx",
+      "src/components/toastContext.js",
+      "src/services/auth.js",
+      "src/services/helpers.js",
+      "src/services/stok.js",
+      "src/services/transaksi.js",
+      "src/utils/format.js"
+    ],
+    "src/pages/Riwayat.jsx": [
+      "src/components/Skeleton.jsx",
+      "src/components/layout.jsx",
+      "src/components/toastContext.js",
+      "src/config.js",
+      "src/services/auth.js",
+      "src/services/helpers.js",
+      "src/services/transaksi.js",
+      "src/utils/format.js"
+    ],
+    "src/pages/StockAdvisor.jsx": [
+      "src/components/SimulasiBadge.jsx",
+      "src/components/Skeleton.jsx",
+      "src/components/layout.jsx",
+      "src/components/toastContext.js",
+      "src/services/advisor.js",
+      "src/services/helpers.js"
+    ],
+    "src/pages/Stok.jsx": [
+      "src/components/Skeleton.jsx",
+      "src/components/layout.jsx",
+      "src/components/toastContext.js",
+      "src/services/helpers.js",
+      "src/services/stok.js"
+    ],
+    "src/routes/ProtectedRoute.jsx": [
+      "src/services/auth.js"
+    ],
+    "src/services/advisor.js": [
+      "src/config.js",
+      "src/data/mockData.js",
+      "src/services/api.js",
+      "src/services/helpers.js"
+    ],
+    "src/services/api.js": [
+      "src/config.js",
+      "src/services/auth.js"
+    ],
+    "src/services/auth.js": [
+      "src/config.js",
+      "src/services/api.js",
+      "src/services/helpers.js"
+    ],
+    "src/services/helpers.js": [],
+    "src/services/stok.js": [
+      "src/config.js",
+      "src/data/mockData.js",
+      "src/services/api.js",
+      "src/services/helpers.js"
+    ],
+    "src/services/transaksi.js": [
+      "src/config.js",
+      "src/data/mockData.js",
+      "src/services/api.js",
+      "src/services/auth.js",
+      "src/services/helpers.js"
+    ],
+    "src/utils/format.js": []
+  },
+  "neighborMap": {
+    "src/main.jsx": [
+      {
+        "path": "src/index.css",
+        "batchIndex": 10,
+        "symbols": []
+      }
+    ]
+  }
+}

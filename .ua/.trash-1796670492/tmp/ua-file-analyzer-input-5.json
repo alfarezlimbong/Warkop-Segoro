@@ -1,0 +1,35 @@
+{
+  "projectRoot": "c:/frontend-segoro3/frontend-segoro",
+  "batchFiles": [
+    {
+      "path": ".oxlintrc.json",
+      "language": "json",
+      "sizeLines": 8,
+      "fileCategory": "config"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 16,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "index.html",
+      "language": "html",
+      "sizeLines": 19,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 26,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    ".oxlintrc.json": [],
+    "README.md": [],
+    "index.html": [],
+    "package.json": []
+  }
+}

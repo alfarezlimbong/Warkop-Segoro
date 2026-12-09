@@ -1,0 +1,1418 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 108,
+  "totalBatches": 10,
+  "exportsByPath": {
+    "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx": [],
+    "ai-segoro401/app/__init__.py": [],
+    "ai-segoro401/app/advisor.py": [
+      "ceil_pred",
+      "restock_qty",
+      "classify_risk",
+      "calculation_basis"
+    ],
+    "ai-segoro401/app/catalog.py": [
+      "MenuItem",
+      "Catalog"
+    ],
+    "ai-segoro401/app/config.py": [
+      "_load_dotenv",
+      "_float",
+      "_int",
+      "Settings",
+      "load_settings"
+    ],
+    "ai-segoro401/app/errors.py": [
+      "ApiError",
+      "error_body",
+      "_clean_msg",
+      "install_error_handlers"
+    ],
+    "ai-segoro401/app/features.py": [
+      "_add_store_features",
+      "_grouped_rolling",
+      "build_features",
+      "add_targets",
+      "history_to_frame"
+    ],
+    "ai-segoro401/app/forecaster.py": [
+      "InsufficientHistory",
+      "Forecast",
+      "split_daily",
+      "Forecaster"
+    ],
+    "ai-segoro401/app/insight/__init__.py": [],
+    "ai-segoro401/app/insight/facts.py": [
+      "InsightInputError",
+      "_clean_str",
+      "_augment_kpi",
+      "build_facts",
+      "allowed_numbers",
+      "mask_terms",
+      "allowed_menu_ids",
+      "facts_json",
+      "as_date_str"
+    ],
+    "ai-segoro401/app/insight/fallback.py": [
+      "_kpi_sentence",
+      "_reason",
+      "generate_fallback"
+    ],
+    "ai-segoro401/app/insight/llm.py": [
+      "LLMError",
+      "LLMClient",
+      "GeminiClient"
+    ],
+    "ai-segoro401/app/insight/prompt.py": [
+      "build_user_prompt"
+    ],
+    "ai-segoro401/app/insight/render.py": [
+      "render_text"
+    ],
+    "ai-segoro401/app/insight/service.py": [
+      "InsightService"
+    ],
+    "ai-segoro401/app/insight/validator.py": [
+      "_parse_token",
+      "extract_numbers",
+      "date_components",
+      "collect_allowed",
+      "_expand",
+      "NumberCheck",
+      "_mask",
+      "check_numbers",
+      "InsightValidation",
+      "validate_insight"
+    ],
+    "ai-segoro401/app/main.py": [
+      "_llm_from_settings",
+      "create_app",
+      "_interval"
+    ],
+    "ai-segoro401/app/schemas.py": [
+      "parse_iso_date",
+      "_check_history",
+      "_StrictModel",
+      "PredictRequest",
+      "RecommendItem",
+      "RecommendRequest",
+      "InsightRequest",
+      "DailyForecast",
+      "PredictionInterval",
+      "RecentTrend",
+      "PredictResponse",
+      "Recommendation",
+      "RecommendSummary",
+      "ModelInfo",
+      "SkippedItem",
+      "RecommendResponse",
+      "InsightResponse",
+      "horizon_dates_for"
+    ],
+    "ai-segoro401/app/security.py": [
+      "require_api_key"
+    ],
+    "ai-segoro401/app/text.py": [
+      "disclaimer_for",
+      "fmt_int",
+      "fmt_num",
+      "fmt_rupiah"
+    ],
+    "ai-segoro401/models/demand_model.joblib": [],
+    "ai-segoro401/reference_ds/fallback_insight_ds_original.py": [
+      "format_rupiah",
+      "generate_fallback_insight"
+    ],
+    "ai-segoro401/scripts/__init__.py": [],
+    "ai-segoro401/scripts/demo_client.py": [
+      "build_payload",
+      "main"
+    ],
+    "ai-segoro401/tests/__init__.py": [],
+    "ai-segoro401/tests/conftest.py": [
+      "daily_df",
+      "catalog",
+      "forecaster",
+      "edge_cases",
+      "mock_response",
+      "kpi_summary",
+      "history_until"
+    ],
+    "ai-segoro401/tests/test_advisor_and_features.py": [
+      "test_restock_cases_from_ds_edge_cases",
+      "test_advisor_matches_every_row_of_ds_mock",
+      "test_restock_property_never_negative_and_matches_formula",
+      "test_stock_zero_with_demand_is_critical_and_restocks_full_need",
+      "test_float_artifacts_do_not_inflate_ceil",
+      "test_features_are_causal",
+      "test_target_is_sum_of_next_three_days_and_matches_ds",
+      "test_features_nan_when_history_shorter_than_14",
+      "test_store_features_have_sane_ranges"
+    ],
+    "ai-segoro401/tests/test_api.py": [
+      "make_client",
+      "client",
+      "hist",
+      "stock",
+      "full_body",
+      "assert_error",
+      "test_health_and_openapi",
+      "test_unknown_route_uses_error_envelope",
+      "test_model_info_and_catalog",
+      "test_api_key_enforced_when_configured",
+      "test_predict_ok",
+      "test_ds_invalid_payload_cases",
+      "test_predict_error_messages_are_specific",
+      "test_predict_short_history_7_to_13_days_is_flagged",
+      "test_predict_label_riil_changes_disclaimer",
+      "test_recommend_contract_is_superset_of_ds_mock",
+      "test_recommend_numbers_are_traceable_and_consistent",
+      "test_recommend_is_deterministic",
+      "test_recommend_stock_edge_cases",
+      "test_recommend_missing_stock_gives_no_invented_number",
+      "test_recommend_partial_batch_uses_single_menu_model_with_warning",
+      "test_recommend_skips_short_history_menu_without_failing_others",
+      "test_recommend_validation_errors"
+    ],
+    "ai-segoro401/tests/test_forecaster.py": [
+      "test_train_serve_parity_tier1",
+      "test_history_longer_than_14_days_gives_identical_result",
+      "test_predictions_non_negative_and_sane",
+      "test_partial_batch_falls_back_to_single_menu_model",
+      "test_short_history_uses_moving_average_without_interval",
+      "test_too_short_history_rejected",
+      "test_all_zero_history_predicts_zero_with_warning",
+      "test_trend_fields",
+      "test_store_aware_beats_naive_on_holdout"
+    ],
+    "ai-segoro401/tests/test_insight.py": [
+      "recommendation",
+      "facts_from_prompt",
+      "FakeLLM",
+      "make_output",
+      "run",
+      "numbers_in_text_are_from_data",
+      "test_extract_numbers_indonesian_formats",
+      "test_check_numbers_allows_rounding_but_not_new_numbers",
+      "test_validate_insight_structure_problems",
+      "test_facts_only_contain_verified_numbers",
+      "test_inconsistent_recommendation_is_rejected",
+      "test_fallback_passes_same_validator_in_all_situations",
+      "test_digits_injected_via_menu_name_cannot_launder_numbers",
+      "test_digits_inside_legitimate_menu_name_are_not_false_positives",
+      "test_genai_happy_path_numbers_come_from_data",
+      "test_genai_result_is_cached",
+      "test_fenced_json_is_accepted",
+      "test_bad_llm_output_is_rejected_and_replaced_by_fallback",
+      "test_not_configured_uses_fallback",
+      "test_real_timeout_falls_back",
+      "test_transport_failures_open_circuit_then_recover",
+      "test_quota_exhaustion_opens_circuit_immediately_with_long_cooldown",
+      "test_bad_output_does_not_open_circuit",
+      "gemini",
+      "ok_payload",
+      "test_gemini_request_shape_and_key_handling",
+      "test_gemini_http_errors_are_classified",
+      "test_gemini_network_and_timeout_errors",
+      "test_gemini_unusable_responses",
+      "test_gemini_thought_parts_are_ignored",
+      "test_missing_api_key_raises",
+      "insight_client",
+      "test_endpoint_returns_200_with_fallback_when_llm_down",
+      "test_endpoint_genai_and_no_secret_leak",
+      "test_endpoint_end_to_end_through_real_gemini_client_never_leaks_key",
+      "test_endpoint_with_gemini_quota_error_is_graceful",
+      "test_endpoint_rejects_tampered_or_malformed_input",
+      "test_endpoint_accepts_ds_mock_directly"
+    ],
+    "ai-segoro401/training/__init__.py": [],
+    "ai-segoro401/training/train.py": [
+      "make_lgbm",
+      "make_ridge",
+      "load_dataset",
+      "mae",
+      "rmse",
+      "metrics",
+      "main",
+      "write_markdown_report"
+    ],
+    "backend-segoro401/database/seed_demo_history.js": [],
+    "backend-segoro401/src/config/db.js": [],
+    "backend-segoro401/src/controllers/advisorController.js": [],
+    "backend-segoro401/src/controllers/authController.js": [],
+    "backend-segoro401/src/controllers/productController.js": [],
+    "backend-segoro401/src/controllers/reportController.js": [],
+    "backend-segoro401/src/controllers/stockController.js": [],
+    "backend-segoro401/src/controllers/transactionController.js": [],
+    "backend-segoro401/src/middleware/authMiddleware.js": [],
+    "backend-segoro401/src/routes/advisorRoutes.js": [],
+    "backend-segoro401/src/routes/authRoutes.js": [],
+    "backend-segoro401/src/routes/productRoutes.js": [],
+    "backend-segoro401/src/routes/reportRoutes.js": [],
+    "backend-segoro401/src/routes/stockRoutes.js": [],
+    "backend-segoro401/src/routes/transactionRoutes.js": [],
+    "backend-segoro401/src/seedUsers.js": [],
+    "backend-segoro401/src/server.js": [],
+    "src/App.jsx": [
+      "App"
+    ],
+    "src/components/BottomNav.jsx": [
+      "BottomNav"
+    ],
+    "src/components/MenuIllustration.jsx": [
+      "MenuIllustration"
+    ],
+    "src/components/OmzetChart.jsx": [
+      "OmzetChart"
+    ],
+    "src/components/SimulasiBadge.jsx": [
+      "SimulasiBadge"
+    ],
+    "src/components/Skeleton.jsx": [
+      "Skeleton"
+    ],
+    "src/components/Toast.jsx": [
+      "ToastProvider"
+    ],
+    "src/components/layout.jsx": [
+      "Layout"
+    ],
+    "src/components/toastContext.js": [
+      "ToastContext",
+      "useToast"
+    ],
+    "src/config.js": [
+      "USE_MOCK",
+      "API_URL"
+    ],
+    "src/data/mockData.js": [
+      "mockProduk",
+      "mockTransaksi",
+      "mockOmzetByPeriode",
+      "mockOmzet",
+      "mockAdvisor"
+    ],
+    "src/main.jsx": [],
+    "src/pages/Dashboard.jsx": [
+      "Dashboard"
+    ],
+    "src/pages/Login.jsx": [
+      "Login"
+    ],
+    "src/pages/Omzet.jsx": [
+      "Omzet"
+    ],
+    "src/pages/POS.jsx": [
+      "POS"
+    ],
+    "src/pages/Riwayat.jsx": [
+      "Riwayat"
+    ],
+    "src/pages/StockAdvisor.jsx": [
+      "StockAdvisor"
+    ],
+    "src/pages/Stok.jsx": [
+      "Stok"
+    ],
+    "src/routes/ProtectedRoute.jsx": [
+      "ProtectedRoute"
+    ],
+    "src/services/advisor.js": [
+      "getRekomendasi"
+    ],
+    "src/services/api.js": [],
+    "src/services/auth.js": [
+      "MOCK_OWNER_PIN",
+      "login",
+      "loginPemilikPin",
+      "saveSession",
+      "getToken",
+      "getRole",
+      "logout",
+      "getProfile",
+      "updateProfile"
+    ],
+    "src/services/helpers.js": [
+      "delay",
+      "ambilPesanError",
+      "unwrapList",
+      "normalizeProduk",
+      "normalizeAdvisor"
+    ],
+    "src/services/stok.js": [
+      "getProduk",
+      "tambahStok",
+      "createProduk"
+    ],
+    "src/services/transaksi.js": [
+      "getTransaksi",
+      "createTransaksi",
+      "resetTransaksi",
+      "deleteTransaksi",
+      "getOmzet"
+    ],
+    "src/utils/format.js": [
+      "formatRupiah",
+      "formatTanggal",
+      "formatTanggalPendek"
+    ],
+    "vite.config.js": []
+  },
+  "batches": [
+    {
+      "batchIndex": 1,
+      "files": [
+        {
+          "path": "src/App.jsx",
+          "language": "javascript",
+          "sizeLines": 38,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/BottomNav.jsx",
+          "language": "javascript",
+          "sizeLines": 92,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/MenuIllustration.jsx",
+          "language": "javascript",
+          "sizeLines": 157,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/OmzetChart.jsx",
+          "language": "javascript",
+          "sizeLines": 128,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/SimulasiBadge.jsx",
+          "language": "javascript",
+          "sizeLines": 11,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/Skeleton.jsx",
+          "language": "javascript",
+          "sizeLines": 9,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/Toast.jsx",
+          "language": "javascript",
+          "sizeLines": 32,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/layout.jsx",
+          "language": "javascript",
+          "sizeLines": 83,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/toastContext.js",
+          "language": "javascript",
+          "sizeLines": 11,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/config.js",
+          "language": "javascript",
+          "sizeLines": 4,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/data/mockData.js",
+          "language": "javascript",
+          "sizeLines": 178,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/main.jsx",
+          "language": "javascript",
+          "sizeLines": 10,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/pages/Dashboard.jsx",
+          "language": "javascript",
+          "sizeLines": 647,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/pages/Login.jsx",
+          "language": "javascript",
+          "sizeLines": 212,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/pages/Omzet.jsx",
+          "language": "javascript",
+          "sizeLines": 126,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/pages/POS.jsx",
+          "language": "javascript",
+          "sizeLines": 699,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/pages/Riwayat.jsx",
+          "language": "javascript",
+          "sizeLines": 361,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/pages/StockAdvisor.jsx",
+          "language": "javascript",
+          "sizeLines": 167,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/pages/Stok.jsx",
+          "language": "javascript",
+          "sizeLines": 183,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/routes/ProtectedRoute.jsx",
+          "language": "javascript",
+          "sizeLines": 17,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/services/advisor.js",
+          "language": "javascript",
+          "sizeLines": 18,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/services/api.js",
+          "language": "javascript",
+          "sizeLines": 31,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/services/auth.js",
+          "language": "javascript",
+          "sizeLines": 100,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/services/helpers.js",
+          "language": "javascript",
+          "sizeLines": 63,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/services/stok.js",
+          "language": "javascript",
+          "sizeLines": 73,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/services/transaksi.js",
+          "language": "javascript",
+          "sizeLines": 114,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/utils/format.js",
+          "language": "javascript",
+          "sizeLines": 20,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "src/App.jsx": [
+          "src/components/Toast.jsx",
+          "src/pages/Dashboard.jsx",
+          "src/pages/Login.jsx",
+          "src/pages/Omzet.jsx",
+          "src/pages/POS.jsx",
+          "src/pages/Riwayat.jsx",
+          "src/pages/StockAdvisor.jsx",
+          "src/pages/Stok.jsx",
+          "src/routes/ProtectedRoute.jsx"
+        ],
+        "src/components/BottomNav.jsx": [
+          "src/services/auth.js"
+        ],
+        "src/components/MenuIllustration.jsx": [],
+        "src/components/OmzetChart.jsx": [
+          "src/utils/format.js"
+        ],
+        "src/components/SimulasiBadge.jsx": [],
+        "src/components/Skeleton.jsx": [],
+        "src/components/Toast.jsx": [
+          "src/components/toastContext.js"
+        ],
+        "src/components/layout.jsx": [
+          "src/components/BottomNav.jsx",
+          "src/services/auth.js"
+        ],
+        "src/components/toastContext.js": [],
+        "src/config.js": [],
+        "src/data/mockData.js": [],
+        "src/main.jsx": [
+          "src/App.jsx",
+          "src/index.css"
+        ],
+        "src/pages/Dashboard.jsx": [
+          "src/components/OmzetChart.jsx",
+          "src/components/SimulasiBadge.jsx",
+          "src/components/Skeleton.jsx",
+          "src/components/layout.jsx",
+          "src/components/toastContext.js",
+          "src/services/auth.js",
+          "src/services/helpers.js",
+          "src/services/stok.js",
+          "src/services/transaksi.js",
+          "src/utils/format.js"
+        ],
+        "src/pages/Login.jsx": [
+          "src/components/toastContext.js",
+          "src/config.js",
+          "src/services/auth.js",
+          "src/services/helpers.js"
+        ],
+        "src/pages/Omzet.jsx": [
+          "src/components/OmzetChart.jsx",
+          "src/components/SimulasiBadge.jsx",
+          "src/components/Skeleton.jsx",
+          "src/components/layout.jsx",
+          "src/services/helpers.js",
+          "src/services/transaksi.js",
+          "src/utils/format.js"
+        ],
+        "src/pages/POS.jsx": [
+          "src/components/BottomNav.jsx",
+          "src/components/MenuIllustration.jsx",
+          "src/components/Skeleton.jsx",
+          "src/components/toastContext.js",
+          "src/services/auth.js",
+          "src/services/helpers.js",
+          "src/services/stok.js",
+          "src/services/transaksi.js",
+          "src/utils/format.js"
+        ],
+        "src/pages/Riwayat.jsx": [
+          "src/components/Skeleton.jsx",
+          "src/components/layout.jsx",
+          "src/components/toastContext.js",
+          "src/config.js",
+          "src/services/auth.js",
+          "src/services/helpers.js",
+          "src/services/transaksi.js",
+          "src/utils/format.js"
+        ],
+        "src/pages/StockAdvisor.jsx": [
+          "src/components/SimulasiBadge.jsx",
+          "src/components/Skeleton.jsx",
+          "src/components/layout.jsx",
+          "src/components/toastContext.js",
+          "src/services/advisor.js",
+          "src/services/helpers.js"
+        ],
+        "src/pages/Stok.jsx": [
+          "src/components/Skeleton.jsx",
+          "src/components/layout.jsx",
+          "src/components/toastContext.js",
+          "src/services/helpers.js",
+          "src/services/stok.js"
+        ],
+        "src/routes/ProtectedRoute.jsx": [
+          "src/services/auth.js"
+        ],
+        "src/services/advisor.js": [
+          "src/config.js",
+          "src/data/mockData.js",
+          "src/services/api.js",
+          "src/services/helpers.js"
+        ],
+        "src/services/api.js": [
+          "src/config.js",
+          "src/services/auth.js"
+        ],
+        "src/services/auth.js": [
+          "src/config.js",
+          "src/services/api.js",
+          "src/services/helpers.js"
+        ],
+        "src/services/helpers.js": [],
+        "src/services/stok.js": [
+          "src/config.js",
+          "src/data/mockData.js",
+          "src/services/api.js",
+          "src/services/helpers.js"
+        ],
+        "src/services/transaksi.js": [
+          "src/config.js",
+          "src/data/mockData.js",
+          "src/services/api.js",
+          "src/services/auth.js",
+          "src/services/helpers.js"
+        ],
+        "src/utils/format.js": []
+      },
+      "neighborMap": {
+        "src/main.jsx": [
+          {
+            "path": "src/index.css",
+            "batchIndex": 10,
+            "symbols": []
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 2,
+      "files": [
+        {
+          "path": "ai-segoro401/app/__init__.py",
+          "language": "python",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/advisor.py",
+          "language": "python",
+          "sizeLines": 47,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/catalog.py",
+          "language": "python",
+          "sizeLines": 57,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/config.py",
+          "language": "python",
+          "sizeLines": 77,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/errors.py",
+          "language": "python",
+          "sizeLines": 53,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/features.py",
+          "language": "python",
+          "sizeLines": 153,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/forecaster.py",
+          "language": "python",
+          "sizeLines": 233,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/insight/facts.py",
+          "language": "python",
+          "sizeLines": 189,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/insight/fallback.py",
+          "language": "python",
+          "sizeLines": 71,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/insight/llm.py",
+          "language": "python",
+          "sizeLines": 80,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/insight/prompt.py",
+          "language": "python",
+          "sizeLines": 30,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/insight/render.py",
+          "language": "python",
+          "sizeLines": 28,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/insight/service.py",
+          "language": "python",
+          "sizeLines": 193,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/insight/validator.py",
+          "language": "python",
+          "sizeLines": 178,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/main.py",
+          "language": "python",
+          "sizeLines": 316,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/schemas.py",
+          "language": "python",
+          "sizeLines": 240,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/security.py",
+          "language": "python",
+          "sizeLines": 24,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/text.py",
+          "language": "python",
+          "sizeLines": 34,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/tests/conftest.py",
+          "language": "python",
+          "sizeLines": 52,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/tests/test_advisor_and_features.py",
+          "language": "python",
+          "sizeLines": 91,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/tests/test_api.py",
+          "language": "python",
+          "sizeLines": 240,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/tests/test_forecaster.py",
+          "language": "python",
+          "sizeLines": 97,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/tests/test_insight.py",
+          "language": "python",
+          "sizeLines": 444,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/training/train.py",
+          "language": "python",
+          "sizeLines": 453,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "ai-segoro401/app/__init__.py": [],
+        "ai-segoro401/app/advisor.py": [],
+        "ai-segoro401/app/catalog.py": [],
+        "ai-segoro401/app/config.py": [],
+        "ai-segoro401/app/errors.py": [],
+        "ai-segoro401/app/features.py": [],
+        "ai-segoro401/app/forecaster.py": [
+          "ai-segoro401/app/catalog.py",
+          "ai-segoro401/app/features.py"
+        ],
+        "ai-segoro401/app/insight/facts.py": [
+          "ai-segoro401/app/advisor.py",
+          "ai-segoro401/app/insight/validator.py"
+        ],
+        "ai-segoro401/app/insight/fallback.py": [
+          "ai-segoro401/app/text.py"
+        ],
+        "ai-segoro401/app/insight/llm.py": [],
+        "ai-segoro401/app/insight/prompt.py": [],
+        "ai-segoro401/app/insight/render.py": [
+          "ai-segoro401/app/text.py"
+        ],
+        "ai-segoro401/app/insight/service.py": [
+          "ai-segoro401/app/config.py",
+          "ai-segoro401/app/insight/facts.py",
+          "ai-segoro401/app/insight/fallback.py",
+          "ai-segoro401/app/insight/llm.py",
+          "ai-segoro401/app/insight/prompt.py",
+          "ai-segoro401/app/insight/render.py",
+          "ai-segoro401/app/insight/validator.py"
+        ],
+        "ai-segoro401/app/insight/validator.py": [],
+        "ai-segoro401/app/main.py": [
+          "ai-segoro401/app/__init__.py",
+          "ai-segoro401/app/advisor.py",
+          "ai-segoro401/app/catalog.py",
+          "ai-segoro401/app/config.py",
+          "ai-segoro401/app/errors.py",
+          "ai-segoro401/app/features.py",
+          "ai-segoro401/app/forecaster.py",
+          "ai-segoro401/app/insight/facts.py",
+          "ai-segoro401/app/insight/llm.py",
+          "ai-segoro401/app/insight/service.py",
+          "ai-segoro401/app/schemas.py",
+          "ai-segoro401/app/security.py",
+          "ai-segoro401/app/text.py"
+        ],
+        "ai-segoro401/app/schemas.py": [],
+        "ai-segoro401/app/security.py": [
+          "ai-segoro401/app/errors.py"
+        ],
+        "ai-segoro401/app/text.py": [],
+        "ai-segoro401/tests/conftest.py": [],
+        "ai-segoro401/tests/test_advisor_and_features.py": [
+          "ai-segoro401/app/__init__.py",
+          "ai-segoro401/app/advisor.py",
+          "ai-segoro401/app/features.py"
+        ],
+        "ai-segoro401/tests/test_api.py": [
+          "ai-segoro401/app/config.py",
+          "ai-segoro401/app/main.py",
+          "ai-segoro401/tests/conftest.py"
+        ],
+        "ai-segoro401/tests/test_forecaster.py": [
+          "ai-segoro401/app/features.py",
+          "ai-segoro401/app/forecaster.py",
+          "ai-segoro401/tests/conftest.py"
+        ],
+        "ai-segoro401/tests/test_insight.py": [
+          "ai-segoro401/app/config.py",
+          "ai-segoro401/app/insight/facts.py",
+          "ai-segoro401/app/insight/fallback.py",
+          "ai-segoro401/app/insight/llm.py",
+          "ai-segoro401/app/insight/service.py",
+          "ai-segoro401/app/insight/validator.py",
+          "ai-segoro401/app/main.py",
+          "ai-segoro401/tests/conftest.py"
+        ],
+        "ai-segoro401/training/train.py": [
+          "ai-segoro401/app/features.py"
+        ]
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 3,
+      "files": [
+        {
+          "path": "backend-segoro401/database/seed_demo_history.js",
+          "language": "javascript",
+          "sizeLines": 43,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/config/db.js",
+          "language": "javascript",
+          "sizeLines": 18,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/controllers/advisorController.js",
+          "language": "javascript",
+          "sizeLines": 269,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/controllers/authController.js",
+          "language": "javascript",
+          "sizeLines": 208,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/controllers/productController.js",
+          "language": "javascript",
+          "sizeLines": 244,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/controllers/reportController.js",
+          "language": "javascript",
+          "sizeLines": 81,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/controllers/stockController.js",
+          "language": "javascript",
+          "sizeLines": 87,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/controllers/transactionController.js",
+          "language": "javascript",
+          "sizeLines": 388,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/middleware/authMiddleware.js",
+          "language": "javascript",
+          "sizeLines": 51,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/routes/advisorRoutes.js",
+          "language": "javascript",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/routes/authRoutes.js",
+          "language": "javascript",
+          "sizeLines": 28,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/routes/productRoutes.js",
+          "language": "javascript",
+          "sizeLines": 21,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/routes/reportRoutes.js",
+          "language": "javascript",
+          "sizeLines": 20,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/routes/stockRoutes.js",
+          "language": "javascript",
+          "sizeLines": 22,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/routes/transactionRoutes.js",
+          "language": "javascript",
+          "sizeLines": 49,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/seedUsers.js",
+          "language": "javascript",
+          "sizeLines": 77,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/src/server.js",
+          "language": "javascript",
+          "sizeLines": 85,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "backend-segoro401/database/seed_demo_history.js": [
+          "backend-segoro401/src/config/db.js"
+        ],
+        "backend-segoro401/src/config/db.js": [],
+        "backend-segoro401/src/controllers/advisorController.js": [
+          "backend-segoro401/src/config/db.js"
+        ],
+        "backend-segoro401/src/controllers/authController.js": [
+          "backend-segoro401/src/config/db.js"
+        ],
+        "backend-segoro401/src/controllers/productController.js": [
+          "backend-segoro401/src/config/db.js"
+        ],
+        "backend-segoro401/src/controllers/reportController.js": [
+          "backend-segoro401/src/config/db.js"
+        ],
+        "backend-segoro401/src/controllers/stockController.js": [
+          "backend-segoro401/src/config/db.js"
+        ],
+        "backend-segoro401/src/controllers/transactionController.js": [
+          "backend-segoro401/src/config/db.js"
+        ],
+        "backend-segoro401/src/middleware/authMiddleware.js": [],
+        "backend-segoro401/src/routes/advisorRoutes.js": [
+          "backend-segoro401/src/controllers/advisorController.js",
+          "backend-segoro401/src/middleware/authMiddleware.js"
+        ],
+        "backend-segoro401/src/routes/authRoutes.js": [
+          "backend-segoro401/src/controllers/authController.js",
+          "backend-segoro401/src/middleware/authMiddleware.js"
+        ],
+        "backend-segoro401/src/routes/productRoutes.js": [
+          "backend-segoro401/src/controllers/productController.js",
+          "backend-segoro401/src/middleware/authMiddleware.js"
+        ],
+        "backend-segoro401/src/routes/reportRoutes.js": [
+          "backend-segoro401/src/controllers/reportController.js",
+          "backend-segoro401/src/middleware/authMiddleware.js"
+        ],
+        "backend-segoro401/src/routes/stockRoutes.js": [
+          "backend-segoro401/src/controllers/stockController.js",
+          "backend-segoro401/src/middleware/authMiddleware.js"
+        ],
+        "backend-segoro401/src/routes/transactionRoutes.js": [
+          "backend-segoro401/src/controllers/transactionController.js",
+          "backend-segoro401/src/middleware/authMiddleware.js"
+        ],
+        "backend-segoro401/src/seedUsers.js": [
+          "backend-segoro401/src/config/db.js"
+        ],
+        "backend-segoro401/src/server.js": [
+          "backend-segoro401/src/config/db.js",
+          "backend-segoro401/src/routes/advisorRoutes.js",
+          "backend-segoro401/src/routes/authRoutes.js",
+          "backend-segoro401/src/routes/productRoutes.js",
+          "backend-segoro401/src/routes/reportRoutes.js",
+          "backend-segoro401/src/routes/stockRoutes.js",
+          "backend-segoro401/src/routes/transactionRoutes.js"
+        ]
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 4,
+      "files": [
+        {
+          "path": "ai-segoro401/.dockerignore",
+          "language": "unknown",
+          "sizeLines": 12,
+          "fileCategory": "infra"
+        },
+        {
+          "path": "ai-segoro401/Dockerfile",
+          "language": "dockerfile",
+          "sizeLines": 23,
+          "fileCategory": "infra"
+        }
+      ],
+      "batchImportData": {
+        "ai-segoro401/.dockerignore": [],
+        "ai-segoro401/Dockerfile": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 5,
+      "files": [
+        {
+          "path": ".oxlintrc.json",
+          "language": "json",
+          "sizeLines": 8,
+          "fileCategory": "config"
+        },
+        {
+          "path": "README.md",
+          "language": "markdown",
+          "sizeLines": 16,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "index.html",
+          "language": "html",
+          "sizeLines": 19,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "package.json",
+          "language": "json",
+          "sizeLines": 26,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        ".oxlintrc.json": [],
+        "README.md": [],
+        "index.html": [],
+        "package.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 6,
+      "files": [
+        {
+          "path": "ai-segoro401/.env.example",
+          "language": "config",
+          "sizeLines": 17,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ai-segoro401/README.md",
+          "language": "markdown",
+          "sizeLines": 95,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "ai-segoro401/render.yaml",
+          "language": "yaml",
+          "sizeLines": 20,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ai-segoro401/requirements-dev.txt",
+          "language": "txt",
+          "sizeLines": 2,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "ai-segoro401/requirements.txt",
+          "language": "txt",
+          "sizeLines": 9,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "ai-segoro401/.env.example": [],
+        "ai-segoro401/README.md": [],
+        "ai-segoro401/render.yaml": [],
+        "ai-segoro401/requirements-dev.txt": [],
+        "ai-segoro401/requirements.txt": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 7,
+      "files": [
+        {
+          "path": "ai-segoro401/docs/API_CONTRACT.md",
+          "language": "markdown",
+          "sizeLines": 107,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "ai-segoro401/docs/DEPLOY.md",
+          "language": "markdown",
+          "sizeLines": 43,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "ai-segoro401/docs/PANDUAN_FS.md",
+          "language": "markdown",
+          "sizeLines": 105,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "ai-segoro401/docs/laporan_pengujian.md",
+          "language": "markdown",
+          "sizeLines": 50,
+          "fileCategory": "docs"
+        },
+        {
+          "path": "ai-segoro401/docs/model_report.md",
+          "language": "markdown",
+          "sizeLines": 41,
+          "fileCategory": "docs"
+        }
+      ],
+      "batchImportData": {
+        "ai-segoro401/docs/API_CONTRACT.md": [],
+        "ai-segoro401/docs/DEPLOY.md": [],
+        "ai-segoro401/docs/PANDUAN_FS.md": [],
+        "ai-segoro401/docs/laporan_pengujian.md": [],
+        "ai-segoro401/docs/model_report.md": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 8,
+      "files": [
+        {
+          "path": "ai-segoro401/reference_ds/ae_edge_cases.json",
+          "language": "json",
+          "sizeLines": 123,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ai-segoro401/reference_ds/data_contract_summary.json",
+          "language": "json",
+          "sizeLines": 305,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ai-segoro401/reference_ds/mock_ae_response.json",
+          "language": "json",
+          "sizeLines": 865,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+          "language": "json",
+          "sizeLines": 100,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "ai-segoro401/reference_ds/ae_edge_cases.json": [],
+        "ai-segoro401/reference_ds/data_contract_summary.json": [],
+        "ai-segoro401/reference_ds/mock_ae_response.json": [],
+        "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 9,
+      "files": [
+        {
+          "path": "ai-segoro401/tests/fixtures/ae_edge_cases.json",
+          "language": "json",
+          "sizeLines": 123,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ai-segoro401/tests/fixtures/mock_ae_response.json",
+          "language": "json",
+          "sizeLines": 865,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json",
+          "language": "json",
+          "sizeLines": 100,
+          "fileCategory": "config"
+        }
+      ],
+      "batchImportData": {
+        "ai-segoro401/tests/fixtures/ae_edge_cases.json": [],
+        "ai-segoro401/tests/fixtures/mock_ae_response.json": [],
+        "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json": []
+      },
+      "neighborMap": {}
+    },
+    {
+      "batchIndex": 10,
+      "files": [
+        {
+          "path": ".ua/config.json",
+          "language": "json",
+          "sizeLines": 1,
+          "fileCategory": "config"
+        },
+        {
+          "path": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+          "language": "docx",
+          "sizeLines": 20712,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/app/insight/__init__.py",
+          "language": "python",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+          "language": "csv",
+          "sizeLines": 5431,
+          "fileCategory": "data"
+        },
+        {
+          "path": "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+          "language": "csv",
+          "sizeLines": 31,
+          "fileCategory": "data"
+        },
+        {
+          "path": "ai-segoro401/models/demand_model.joblib",
+          "language": "joblib",
+          "sizeLines": 914,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/models/metrics.json",
+          "language": "json",
+          "sizeLines": 252,
+          "fileCategory": "config"
+        },
+        {
+          "path": "ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+          "language": "python",
+          "sizeLines": 86,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/scripts/__init__.py",
+          "language": "python",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/scripts/demo_client.py",
+          "language": "python",
+          "sizeLines": 65,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/tests/__init__.py",
+          "language": "python",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "ai-segoro401/training/__init__.py",
+          "language": "python",
+          "sizeLines": 0,
+          "fileCategory": "code"
+        },
+        {
+          "path": "backend-segoro401/.env.example",
+          "language": "config",
+          "sizeLines": 19,
+          "fileCategory": "config"
+        },
+        {
+          "path": "backend-segoro401/database/schema.sql",
+          "language": "sql",
+          "sizeLines": 105,
+          "fileCategory": "data"
+        },
+        {
+          "path": "backend-segoro401/package.json",
+          "language": "json",
+          "sizeLines": 26,
+          "fileCategory": "config"
+        },
+        {
+          "path": "src/index.css",
+          "language": "css",
+          "sizeLines": 2283,
+          "fileCategory": "markup"
+        },
+        {
+          "path": "vite.config.js",
+          "language": "javascript",
+          "sizeLines": 7,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        ".ua/config.json": [],
+        "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx": [],
+        "ai-segoro401/app/insight/__init__.py": [],
+        "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv": [],
+        "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv": [],
+        "ai-segoro401/models/demand_model.joblib": [],
+        "ai-segoro401/models/metrics.json": [],
+        "ai-segoro401/reference_ds/fallback_insight_ds_original.py": [],
+        "ai-segoro401/scripts/__init__.py": [],
+        "ai-segoro401/scripts/demo_client.py": [],
+        "ai-segoro401/tests/__init__.py": [],
+        "ai-segoro401/training/__init__.py": [],
+        "backend-segoro401/.env.example": [],
+        "backend-segoro401/database/schema.sql": [],
+        "backend-segoro401/package.json": [],
+        "src/index.css": [],
+        "vite.config.js": []
+      },
+      "neighborMap": {
+        "src/index.css": [
+          {
+            "path": "src/main.jsx",
+            "batchIndex": 1,
+            "symbols": []
+          }
+        ]
+      }
+    }
+  ]
+}
