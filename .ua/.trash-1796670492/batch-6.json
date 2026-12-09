@@ -1,0 +1,128 @@
+{
+  "nodes": [
+    {
+      "id": "config:ai-segoro401/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "ai-segoro401/.env.example",
+      "summary": "Templat konfigurasi variabel lingkungan untuk layanan AI FastAPI, mencakup kunci API layanan, penyedia serta model Gemini, batas waktu LLM, cache TTL, circuit breaker, dan origin CORS.",
+      "tags": ["konfigurasi", "environment-variables", "llm", "keamanan"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:ai-segoro401/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "ai-segoro401/README.md",
+      "summary": "Dokumentasi teknis utama modul Layanan AI Warkop Segoro 401 yang menjelaskan arsitektur FastAPI, pipeline rekayasa fitur dan evaluasi model LightGBM, aturan Smart Stock Advisor, validasi insight generatif, serta panduan menjalankan dan menguji layanan.",
+      "tags": ["dokumentasi", "entry-point", "arsitektur", "evaluasi-model"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:ai-segoro401/render.yaml",
+      "type": "config",
+      "name": "render.yaml",
+      "filePath": "ai-segoro401/render.yaml",
+      "summary": "Konfigurasi Render Blueprint untuk men-deploy layanan web AI Warkop Segoro 401 menggunakan runtime Docker pada instance gratis dengan health check /health dan variabel lingkungan Gemini.",
+      "tags": ["konfigurasi", "deployment", "docker", "render"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:ai-segoro401/requirements-dev.txt",
+      "type": "config",
+      "name": "requirements-dev.txt",
+      "filePath": "ai-segoro401/requirements-dev.txt",
+      "summary": "Daftar dependensi pengembangan dan pengujian Python untuk layanan AI yang mewarisi requirements.txt serta menambahkan pytest 8.4.1.",
+      "tags": ["konfigurasi", "dependensi", "testing", "python"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:ai-segoro401/requirements.txt",
+      "type": "config",
+      "name": "requirements.txt",
+      "filePath": "ai-segoro401/requirements.txt",
+      "summary": "Daftar dependensi runtime Python yang dipin untuk layanan AI, meliputi FastAPI, Uvicorn, Pydantic, httpx, NumPy, Pandas, scikit-learn, LightGBM, dan joblib.",
+      "tags": ["konfigurasi", "dependensi", "runtime", "python"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:ai-segoro401/.env.example",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/.env.example",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/render.yaml",
+      "target": "service:ai-segoro401/Dockerfile",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/render.yaml",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/requirements-dev.txt",
+      "target": "config:ai-segoro401/requirements.txt",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/requirements.txt",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/app/insight/prompt.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/app/insight/validator.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:ai-segoro401/README.md",
+      "target": "file:ai-segoro401/training/train.py",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

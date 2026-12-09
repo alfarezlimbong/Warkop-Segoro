@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-07T19:07:00.000Z",
+  "files": {
+    "src/services/api.js": {
+      "overview": "Berkas ini menginisialisasi instance Axios terpusat yang digunakan oleh seluruh lapisan layanan frontend untuk berkomunikasi dengan backend Express. Di dalamnya terdapat request interceptor untuk menyisipkan token autentikasi Bearer secara otomatis serta response interceptor untuk menangani sesi kedaluwarsa (401 Unauthorized), sesuai dengan langkah tur layanan frontend & klien HTTP.",
+      "sections": [
+        {
+          "title": "Inisialisasi instance Axios",
+          "lineRange": [1, 7],
+          "explanation": "Mengimpor `axios`, `API_URL` dari `config.js`, dan fungsi `logout` dari `auth.js`, lalu membuat instance `api` dengan `baseURL: API_URL`. Dengan memusatkan konfigurasi `baseURL` di satu tempat, seluruh modul layanan cukup menuliskan path relatif endpoint tanpa mengulang alamat server.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Request interceptor token Bearer",
+          "lineRange": [9, 16],
+          "explanation": "Mendaftarkan request interceptor yang berjalan sebelum setiap permintaan HTTP dikirim. Interceptor membaca `token` dari `localStorage` dan, jika tersedia, menyisipkannya ke header `Authorization` dengan format `Bearer ${token}` agar endpoint backend yang terproteksi JWT dapat memverifikasi identitas pengguna.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Response interceptor penanganan 401",
+          "lineRange": [18, 32],
+          "explanation": "Mendaftarkan response interceptor untuk memantau error HTTP di seluruh aplikasi. Jika server mengembalikan status `401`, interceptor memanggil `logout()` untuk membersihkan sesi di `localStorage` dan mengarahkan pengguna ke `/login` (kecuali sudah berada di halaman login), sebelum meneruskan penolakan promise via `Promise.reject(error)`.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/services/auth.js": {
+      "overview": "Berkas ini mengelola seluruh alur autentikasi dan profil pengguna di sisi frontend, mencakup login kredensial kasir/pemilik, login cepat menggunakan PIN pemilik, penyimpanan sesi di `localStorage`, serta pengambilan dan pembaruan profil. Setiap fungsi mendukung mode simulasi (`USE_MOCK`) agar UI dapat diuji tanpa backend aktif, sejalan dengan langkah tur layanan frontend.",
+      "sections": [
+        {
+          "title": "Konstanta dan impor layanan",
+          "lineRange": [1, 6],
+          "explanation": "Mengimpor instance `api`, flag `USE_MOCK`, serta helper `delay`, lalu mengekspor `MOCK_OWNER_PIN` bernilai `\"123456\"`. Konstanta PIN ini juga dipakai ulang oleh layanan lain seperti `transaksi.js` saat memverifikasi aksi sensitif dalam mode simulasi.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Login kredensial dan PIN pemilik",
+          "lineRange": [8, 34],
+          "explanation": "Menyediakan dua metode masuk: `login(username, password)` dan `loginPemilikPin(pin)`. Pada mode mock, keduanya memvalidasi input terhadap akun bawaan (`kasir` atau `pemilik`) atau `MOCK_OWNER_PIN` setelah jeda simulasi; pada mode produksi, keduanya mengirim request `POST` ke `/auth/login` dan `/auth/login-pin`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Manajemen sesi di localStorage",
+          "lineRange": [36, 52],
+          "explanation": "Menyediakan helper sinkron `saveSession`, `getToken`, `getRole`, dan `logout` untuk membaca, menyimpan, dan menghapus kunci `token` serta `role` di `localStorage`. Pemisahan fungsi ini menjaga agar komponen UI dan route guard tidak mengakses `localStorage` secara langsung.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pengambilan dan pembaruan profil",
+          "lineRange": [54, 100],
+          "explanation": "Fungsi `getProfile` dan `updateProfile` mengambil serta mengubah nama profil pengguna yang sedang aktif. Pada mode mock, perubahan profil disimpan secara lokal per peran melalui kunci `mock_profile_${role}` dengan blok `try/catch` sebagai fallback jika JSON rusak; pada mode backend nyata, keduanya memanggil `GET /auth/me` dan `PUT /auth/me`.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/services/transaksi.js": {
+      "overview": "Berkas ini menangani operasi transaksi kasir (POS) dan laporan omzet dari sisi frontend, mulai dari mengambil histori transaksi, membuat transaksi baru, mereset atau menghapus transaksi dengan verifikasi PIN pemilik, hingga mengambil data omzet periodik. Seperti layanan lainnya pada langkah tur keempat, berkas ini mendukung mode mock lokal maupun pemanggilan API backend.",
+      "sections": [
+        {
+          "title": "Impor dan pengambilan riwayat transaksi",
+          "lineRange": [1, 14],
+          "explanation": "Mengimpor klien `api`, `USE_MOCK`, helper `delay` dan `unwrapList`, `MOCK_OWNER_PIN`, serta data simulasi dari `mockData.js`. Fungsi `getTransaksi` mengembalikan salinan array `mockTransaksi` saat mode mock aktif atau memanggil `GET /transaksi` dan mengekstrak daftarnya via `unwrapList`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pembuatan transaksi kasir",
+          "lineRange": [16, 52],
+          "explanation": "Fungsi `createTransaksi` memproses pembayaran keranjang belanja. Pada mode mock, fungsi ini memeriksa ketersediaan seluruh item dan stok di `mockProduk` terlebih dahulu sebelum mengurangi `current_stock` dan menyisipkan objek transaksi baru ke awal `mockTransaksi`; pada mode backend, payload dikirim ke `POST /transaksi`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Reset dan hapus transaksi ber-PIN",
+          "lineRange": [54, 96],
+          "explanation": "Menyediakan `resetTransaksi(pin)` dan `deleteTransaksi(id, pin)` untuk menghapus histori transaksi secara keseluruhan atau per ID. Kedua fungsi memvalidasi keberadaan PIN terlebih dahulu di sisi klien; pada mode backend, `deleteTransaksi` mengirimkan PIN melalui opsi `data` pada `api.delete` karena request `DELETE` membawa body.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pengambilan laporan omzet",
+          "lineRange": [98, 114],
+          "explanation": "Fungsi `getOmzet(periode)` mengambil ringkasan omzet berdasarkan parameter `periode` (bawaan `\"harian\"`). Saat menggunakan backend nyata (`GET /laporan/omzet`), fungsi ini menormalisasi nilai field `tipe` dari `\"aktual\"` menjadi `\"historis\"` agar konsisten dengan komponen grafik di dashboard.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "src/services/advisor.js": {
+      "overview": "Berkas ini menjadi jembatan frontend menuju fitur Smart Stock Advisor untuk memperoleh rekomendasi restok dan narasi analisis dari backend. Sesuai langkah tur keempat, layanan ini juga menyediakan simulasi jeda dan skenario kegagalan pada mode mock agar UI dapat menampilkan state loading maupun error dengan baik.",
+      "sections": [
+        {
+          "title": "Impor utilitas dan data mock",
+          "lineRange": [1, 5],
+          "explanation": "Mengimpor instance `api`, flag `USE_MOCK`, helper `delay` dan `normalizeAdvisor`, serta objek `mockAdvisor`. Penggunaan `normalizeAdvisor` memastikan struktur data yang diterima komponen `StockAdvisor.jsx` selalu seragam baik dari mock maupun dari backend.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Pengambilan rekomendasi Smart Stock Advisor",
+          "lineRange": [6, 18],
+          "explanation": "Fungsi `getRekomendasi()` memicu analisis stok melalui `POST /advisor/rekomendasi` pada mode produksi, lalu menormalisasi hasilnya. Pada mode mock, fungsi mensimulasikan latensi 1500 ms dan memeriksa `localStorage.getItem(\"advisor_gagal\") === \"1\"` untuk memudahkan pengujian tampilan error layanan AI di browser.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "backend-segoro401/src/server.js": {
+      "overview": "Berkas ini merupakan titik masuk utama server backend Node.js/Express yang menerima seluruh permintaan HTTP dari frontend. Ia memuat variabel lingkungan, mengonfigurasi middleware CORS dan parser JSON, mendaftarkan seluruh kelompok rute API, serta menyediakan endpoint health check sebelum mulai mendengarkan koneksi pada port yang ditentukan.",
+      "sections": [
+        {
+          "title": "Impor modul dan inisialisasi Express",
+          "lineRange": [2, 15],
+          "explanation": "Memanggil `dotenv.config()` di awal agar variabel lingkungan tersedia sebelum modul lain dimuat, lalu mengimpor `express`, `cors`, koneksi `db`, serta enam modul rute (`authRoutes`, `productRoutes`, `stockRoutes`, `transactionRoutes`, `reportRoutes`, dan `advisorRoutes`) sebelum membuat instance `app`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Konfigurasi CORS dan parser JSON",
+          "lineRange": [17, 32],
+          "explanation": "Memasang middleware CORS dan `express.json()` sebelum definisi rute. Daftar `allowedOrigins` diparsing dari variabel `CLIENT_URL` (dengan fallback `localhost:5173` dan `127.0.0.1:5173`), dan permintaan tanpa header `origin` (seperti dari Postman atau curl) atau yang berasal dari whitelist diizinkan lewat.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pendaftaran seluruh rute API",
+          "lineRange": [34, 48],
+          "explanation": "Memetakan setiap modul router ke prefix `/api/...` masing-masing. Perhatikan bahwa `productRoutes` dipasang pada dua prefix sekaligus (`/api/produk` dan `/api/menus`) untuk menjaga kompatibilitas penamaan endpoint antara kontrak API lama dan baru.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Endpoint health check dan startup server",
+          "lineRange": [49, 85],
+          "explanation": "Menyediakan `GET /api/health` untuk memeriksa status server Express dan `GET /api/db-health` yang mengeksekusi kueri ringan `SELECT 1 AS hasil` guna memverifikasi konektivitas MySQL. Di bagian akhir, server dijalankan pada `process.env.PORT || 3000`.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "backend-segoro401/src/config/db.js": {
+      "overview": "Berkas ini mengonfigurasi dan mengekspor connection pool MySQL menggunakan paket `mysql2/promise`. Dengan memakai pool alih-alih koneksi tunggal, seluruh kontroler backend pada langkah tur kelima dan keenam dapat menjalankan kueri asinkron maupun transaksi database secara efisien dan aman terhadap konkurensi.",
+      "sections": [
+        {
+          "title": "Impor mysql2/promise dan dotenv",
+          "lineRange": [2, 3],
+          "explanation": "Mengimpor varian berbasis Promise dari `mysql2` agar kontroler dapat menggunakan sintaks `async/await` pada kueri dan transaksi, serta memanggil `dotenv.config()` untuk memastikan kredensial database dari berkas `.env` terbaca.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Pembuatan connection pool MySQL",
+          "lineRange": [5, 18],
+          "explanation": "Membuat pool koneksi dengan parameter `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, dan `DB_PORT` (default `3306`). Pengaturan `waitForConnections: true`, `connectionLimit: 10`, dan `queueLimit: 0` membuat permintaan koneksi baru menunggu dalam antrean tanpa batas saat seluruh 10 koneksi sedang dipakai.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "backend-segoro401/src/middleware/authMiddleware.js": {
+      "overview": "Berkas ini menyediakan dua middleware keamanan Express untuk melindungi rute backend: `authenticateToken` untuk memverifikasi token JWT dan `authorizeRole` untuk membatasi akses berdasarkan peran pengguna (`kasir` atau `pemilik`). Kedua middleware ini menjadi gerbang utama sebelum permintaan diteruskan ke kontroler bisnis.",
+      "sections": [
+        {
+          "title": "Verifikasi token JWT (authenticateToken)",
+          "lineRange": [2, 32],
+          "explanation": "Memeriksa header `Authorization` agar diawali prefiks `'Bearer '`, lalu mengekstrak token dan memverifikasinya memakai `jwt.verify` dengan `process.env.JWT_SECRET`. Jika valid, payload hasil dekode disimpan ke `req.user` dan eksekusi dilanjutkan via `next()`; jika tidak ada atau kedaluwarsa, middleware mengembalikan status `401`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Otorisasi peran pengguna (authorizeRole)",
+          "lineRange": [34, 51],
+          "explanation": "Fungsi higher-order yang menerima daftar peran (`...allowedRoles`) dan mengembalikan middleware Express. Middleware ini memeriksa apakah `req.user` ada dan `req.user.role` termasuk dalam `allowedRoles`, serta mengembalikan status `403 Forbidden` jika peran pengguna tidak diizinkan.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "backend-segoro401/src/routes/authRoutes.js": {
+      "overview": "Berkas ini mendefinisikan rute HTTP di bawah prefix `/api/auth` untuk keperluan autentikasi dan manajemen profil pengguna. Rute publik (`/login` dan `/login-pin`) dibuka tanpa middleware, sedangkan rute profil (`/me`) dilindungi oleh `authenticateToken`, menghubungkan permintaan klien ke `authController`.",
+      "sections": [
+        {
+          "title": "Inisialisasi router dan impor dependensi",
+          "lineRange": [2, 14],
+          "explanation": "Membuat instance `express.Router()` dan mengimpor empat handler (`login`, `loginByPin`, `getMe`, `updateMe`) dari `authController` bersama middleware `authenticateToken` dari `authMiddleware`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Definisi endpoint autentikasi dan profil",
+          "lineRange": [16, 28],
+          "explanation": "Mendaftarkan `POST /login` dan `POST /login-pin` sebagai endpoint publik untuk masuk dengan username/password atau PIN pemilik. Sementara itu, `GET /me` dan `PUT /me` dipasangi `authenticateToken` agar hanya pengguna dengan JWT valid yang dapat melihat atau memperbarui namanya.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "backend-segoro401/src/controllers/transactionController.js": {
+      "overview": "Kontroler ini menangani seluruh siklus hidup transaksi penjualan kasir di backend: membuat transaksi baru secara atomik, mengambil riwayat transaksi, mereset seluruh histori, serta menghapus transaksi tertentu dengan verifikasi PIN pemilik. Sesuai langkah tur keenam, pemrosesan transaksi menggunakan penguncian baris MySQL (`FOR UPDATE`) agar stok produk tetap konsisten saat terjadi transaksi bersamaan.",
+      "sections": [
+        {
+          "title": "Validasi input dan agregasi item transaksi",
+          "lineRange": [2, 58],
+          "explanation": "Memvalidasi bahwa `items` tidak kosong dan `payment_method` bernilai `'Tunai'` atau `'QRIS Dinamis'`. Item dalam keranjang divalidasi ID produk dan kuantitas bulat positifnya, lalu digabungkan ke dalam `itemMap` agar jika ada `menu_id` yang sama dikirim terpisah, kuantitasnya dijumlahkan sebelum mengecek stok.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Penguncian baris stok dan perhitungan total",
+          "lineRange": [60, 118],
+          "explanation": "Memulai transaksi database dengan `connection.beginTransaction()` dan menjalankan `SELECT ... FOR UPDATE` yang diurutkan berdasarkan `id` untuk mengunci baris produk dari modifikasi paralel sekaligus mencegah deadlock. Harga dan stok selalu dihitung ulang dari database—bukan mempercayai angka dari klien—lalu nominal `bayar` divalidasi (untuk `'QRIS Dinamis'` otomatis disamakan dengan `total`).",
+          "tourOrder": 6
+        },
+        {
+          "title": "Penyimpanan transaksi atomik dan rollback",
+          "lineRange": [120, 215],
+          "explanation": "Membuat `kode_transaksi` unik dengan `crypto.randomBytes`, menyisipkan header ke tabel `transactions`, lalu untuk setiap item menyisipkan `transaction_details`, mengurangi `products.stok`, dan mencatat mutasi `'keluar'` ke `stock_movements`. Jika seluruh langkah sukses, transaksi di-commit dan diformat sesuai ekspektasi frontend; jika gagal, dilakukan `rollback()` dan koneksi selalu dilepas di blok `finally`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Pengambilan riwayat transaksi",
+          "lineRange": [218, 271],
+          "explanation": "Fungsi `getTransactions` mengambil maksimal 100 transaksi terbaru dari tabel `transactions` beserta seluruh baris `transaction_details` yang di-join dengan `products`. Data kemudian digabungkan di memori menjadi format respons terstruktur yang berisi `id` (`kode_transaksi`), `tanggal`, `payment_method`, daftar `items`, `total`, `bayar`, dan `kembalian`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Reset seluruh histori transaksi",
+          "lineRange": [273, 314],
+          "explanation": "Fungsi `resetTransactions` memverifikasi `pin` terhadap `process.env.OWNER_PIN` (fallback `'123456'`). Di dalam transaksi database, fungsi ini terlebih dahulu mengosongkan `transaction_id` pada `stock_movements` agar riwayat mutasi stok tetap terjaga dan tidak terhalang foreign key sebelum menghapus `transaction_details` dan `transactions`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Hapus transaksi tunggal dan ekspor",
+          "lineRange": [316, 388],
+          "explanation": "Fungsi `deleteTransaction` memvalidasi PIN pemilik dan mencari transaksi berdasarkan `kode_transaksi` atau `id` numerik dengan `FOR UPDATE`. Setelah memutus tautan `transaction_id` di `stock_movements`, detail dan header transaksi dihapus secara atomik dalam satu transaksi database.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "backend-segoro401/src/controllers/stockController.js": {
+      "overview": "Kontroler ini mengelola penambahan stok produk oleh pengguna berwenang melalui endpoint stok masuk. Seperti `transactionController.js` pada langkah tur keenam, seluruh pembaruan saldo stok dan pencatatan riwayat mutasi dijalankan dalam satu transaksi database atomik dengan penguncian baris `FOR UPDATE`.",
+      "sections": [
+        {
+          "title": "Validasi input penambahan stok",
+          "lineRange": [2, 20],
+          "explanation": "Fungsi `addStock` menerima `produk_id` (atau alias `menu_id` untuk kompatibilitas frontend) dan `jumlah`. Keduanya divalidasi agar berupa bilangan bulat positif sebelum membuka koneksi database, sehingga input tidak valid langsung ditolak dengan status `400`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Pembaruan stok dan pencatatan mutasi atomik",
+          "lineRange": [22, 69],
+          "explanation": "Membuka transaksi database, mengunci baris produk dengan `SELECT id FROM products WHERE id = ? FOR UPDATE`, dan mengembalikan `404` jika produk tidak ditemukan. Setelah itu, stok produk ditambah, catatan mutasi bertipe `'masuk'` disimpan ke `stock_movements` beserta `req.user.id`, lalu stok terbaru diambil kembali setelah `commit()`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Penanganan error transaksi dan ekspor",
+          "lineRange": [70, 87],
+          "explanation": "Jika terjadi kegagalan kueri di tengah proses, blok `catch` menjalankan `connection.rollback()` agar perubahan parsial tidak tersimpan dan mengembalikan status `500`. Blok `finally` memastikan koneksi pool selalu dilepas kembali via `connection.release()`.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "backend-segoro401/src/controllers/advisorController.js": {
+      "overview": "Kontroler ini berperan sebagai jembatan antara backend Express, basis data MySQL, dan layanan AI Python FastAPI untuk fitur Smart Stock Advisor. Ia mengumpulkan riwayat penjualan 14 hari terakhir, mengirimkannya ke endpoint `/api/v1/recommend` dan `/api/v1/insight`, serta menyediakan mekanisme fallback berbasis moving average 30 hari apabila layanan AI tidak tersedia.",
+      "sections": [
+        {
+          "title": "Kueri penjualan 30 hari dan kalkulasi baseline",
+          "lineRange": [2, 76],
+          "explanation": "Fungsi `buildBaselinePayload` mengambil daftar produk beserta total penjualan 30 hari terakhir dari `transaction_details` dan `transactions`. Untuk setiap produk, dihitung rata-rata harian, prediksi kebutuhan 3 hari (`predictedQty`), jumlah restok yang disarankan (`max(0, ceil(predictedQty) + stokAman - stok)`), serta status risiko (`KRITIS`, `WASPADA`, atau `AMAN`).",
+          "tourOrder": 6
+        },
+        {
+          "title": "Ringkasan dan narasi fallback baseline",
+          "lineRange": [78, 130],
+          "explanation": "Menghitung agregat jumlah menu berstatus `KRITIS`, `WASPADA`, `AMAN`, serta total unit restok yang dibutuhkan. Berdasarkan hitungan tersebut, disusun kalimat `narasi` bawaan dan objek respons lengkap berlabel `data_label: 'aktual'` yang strukturnya kompatibel dengan respons layanan AI.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Helper klien HTTP ke layanan AI",
+          "lineRange": [138, 162],
+          "explanation": "Mendefinisikan `AI_URL`, `AI_API_KEY`, dan helper `aiFetch` menggunakan `fetch` bawaan Node.js. Helper ini otomatis menyisipkan header `X-API-Key` jika dikonfigurasi, menerapkan batas waktu tunggu melalui `AbortSignal.timeout(timeoutMs)`, dan melempar error deskriptif bila status HTTP bukan `2xx`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Penyusunan payload 14 hari untuk AI",
+          "lineRange": [163, 215],
+          "explanation": "Fungsi `buildAiPayload` membangun deret tanggal 14 hari terakhir hingga kemarin (`as_of_date`), lalu mengagregasi kuantitas penjualan harian per produk dari MySQL. Produk di database dipetakan ke `menu_id` milik layanan AI dengan mencocokkan nama menu dari `/api/v1/catalog` secara case-insensitive.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Orkestrasi rekomendasi AI dengan fallback",
+          "lineRange": [217, 269],
+          "explanation": "Handler `getRecommendations` terlebih dahulu mencoba jalur utama dengan memanggil `/api/v1/recommend`, lalu memperkaya hasilnya dengan narasi dari `/api/v1/insight` (yang tidak membatalkan rekomendasi jika gagal). Apabila layanan AI mati atau timeout, kontroler otomatis beralih ke `buildBaselinePayload()` dengan menyertakan array `warnings` agar fitur advisor dan kasir tetap berjalan.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "backend-segoro401/database/schema.sql": {
+      "overview": "Berkas SQL ini mendefinisikan skema lengkap basis data relasional `segoro401_db` pada MySQL beserta data awal (seed) untuk kategori dan 30 menu produk Warkop Segoro 401. Sesuai langkah tur ketujuh, enam tabel inti dihubungkan dengan batasan `FOREIGN KEY` untuk menjamin integritas referensial antara pengguna, katalog produk, transaksi penjualan, dan riwayat mutasi stok.",
+      "sections": [
+        {
+          "title": "Pembuatan database, tabel users, dan categories",
+          "lineRange": [1, 19],
+          "explanation": "Membuat database `segoro401_db` dengan charset `utf8mb4` dan kolasi `utf8mb4_unicode_ci`. Tabel `users` menyimpan akun dengan `username` unik serta kolom `role` bertipe `ENUM('pemilik', 'kasir')`, sementara `categories` menyimpan daftar kategori menu unik.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Definisi tabel products dan transactions",
+          "lineRange": [21, 42],
+          "explanation": "Tabel `products` menyimpan harga, saldo `stok`, batas `stok_aman`, dan `satuan` dengan foreign key ke `categories(id)`. Tabel `transactions` mencatat `kode_transaksi` unik, nominal `total`, `bayar`, `kembalian`, `payment_method`, dan referensi `user_id` dengan `ON DELETE SET NULL` agar histori transaksi tidak hilang jika akun kasir dihapus.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Definisi tabel transaction_details dan stock_movements",
+          "lineRange": [44, 67],
+          "explanation": "Tabel `transaction_details` merekam rincian item per transaksi dengan `ON DELETE CASCADE` terhadap `transactions(id)` dan kunci ke `products(id)`. Tabel `stock_movements` berfungsi sebagai audit trail keluar-masuk stok (`ENUM('masuk', 'keluar')`) dengan `ON DELETE SET NULL` untuk `user_id` dan `transaction_id`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Data awal (seed) kategori dan 30 menu produk",
+          "lineRange": [69, 105],
+          "explanation": "Menggunakan `INSERT IGNORE INTO` agar skrip bersifat idempoten saat dijalankan ulang tanpa menimpa data yang sudah ada. Bagian ini mengisi 4 kategori (`Minuman Panas`, `Minuman Dingin`, `Mie Instan`, `Nasi Segoro`) beserta 30 menu produk lengkap dengan harga, stok awal, dan batas stok aman.",
+          "tourOrder": 7
+        }
+      ]
+    }
+  }
+}

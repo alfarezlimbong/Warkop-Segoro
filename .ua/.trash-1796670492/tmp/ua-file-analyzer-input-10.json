@@ -1,0 +1,126 @@
+{
+  "projectRoot": "c:\\frontend-segoro3\\frontend-segoro",
+  "batchFiles": [
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "sizeLines": 1,
+      "fileCategory": "config"
+    },
+    {
+      "path": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "language": "docx",
+      "sizeLines": 20712,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/insight/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "language": "csv",
+      "sizeLines": 5431,
+      "fileCategory": "data"
+    },
+    {
+      "path": "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+      "language": "csv",
+      "sizeLines": 31,
+      "fileCategory": "data"
+    },
+    {
+      "path": "ai-segoro401/models/demand_model.joblib",
+      "language": "joblib",
+      "sizeLines": 914,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/models/metrics.json",
+      "language": "json",
+      "sizeLines": 252,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "language": "python",
+      "sizeLines": 86,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/scripts/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/scripts/demo_client.py",
+      "language": "python",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/tests/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/training/__init__.py",
+      "language": "python",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/.env.example",
+      "language": "config",
+      "sizeLines": 19,
+      "fileCategory": "config"
+    },
+    {
+      "path": "backend-segoro401/database/schema.sql",
+      "language": "sql",
+      "sizeLines": 105,
+      "fileCategory": "data"
+    },
+    {
+      "path": "backend-segoro401/package.json",
+      "language": "json",
+      "sizeLines": 26,
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/index.css",
+      "language": "css",
+      "sizeLines": 2283,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "vite.config.js",
+      "language": "javascript",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    ".ua/config.json": [],
+    "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx": [],
+    "ai-segoro401/app/insight/__init__.py": [],
+    "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv": [],
+    "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv": [],
+    "ai-segoro401/models/demand_model.joblib": [],
+    "ai-segoro401/models/metrics.json": [],
+    "ai-segoro401/reference_ds/fallback_insight_ds_original.py": [],
+    "ai-segoro401/scripts/__init__.py": [],
+    "ai-segoro401/scripts/demo_client.py": [],
+    "ai-segoro401/tests/__init__.py": [],
+    "ai-segoro401/training/__init__.py": [],
+    "backend-segoro401/.env.example": [],
+    "backend-segoro401/database/schema.sql": [],
+    "backend-segoro401/package.json": [],
+    "src/index.css": [],
+    "vite.config.js": []
+  }
+}

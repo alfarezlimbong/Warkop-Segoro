@@ -1,0 +1,540 @@
+{
+  "nodes": [
+    {
+      "id": "config:.ua/config.json",
+      "type": "config",
+      "name": "config.json",
+      "filePath": ".ua/config.json",
+      "summary": "Konfigurasi bahasa output untuk alat analisis kode Understand-Anything yang menetapkan bahasa Indonesia (id).",
+      "tags": [
+        "configuration",
+        "understand-anything",
+        "lokalisasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "type": "document",
+      "name": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "filePath": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "summary": "Dokumen logbook kegiatan program ASAH 2026 milik Kiel Alfarez Limbong dalam format Microsoft Word.",
+      "tags": [
+        "documentation",
+        "logbook",
+        "laporan-kegiatan"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:ai-segoro401/app/insight/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "ai-segoro401/app/insight/__init__.py",
+      "summary": "File penanda paket Python kosong untuk modul insight pada layanan AI Segoro 401.",
+      "tags": [
+        "paket-python",
+        "insight",
+        "modul"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "type": "table",
+      "name": "simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "filePath": "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "summary": "Dataset simulasi agregasi penjualan harian per menu (5.430 baris) lengkap dengan fitur lag, rolling mean, dan target permintaan 3 hari ke depan untuk pelatihan serta evaluasi model.",
+      "tags": [
+        "dataset",
+        "simulasi",
+        "time-series",
+        "data-pipeline"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "table:ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+      "type": "table",
+      "name": "simulasi_master_menu_warkop_segoro401.csv",
+      "filePath": "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+      "summary": "Tabel data master menu simulasi Warung Kopi Segoro 401 berisi daftar menu, kategori, harga satuan, rata-rata penjualan harian, safety stock, dan stok awal.",
+      "tags": [
+        "dataset",
+        "master-data",
+        "simulasi",
+        "inventaris"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/models/demand_model.joblib",
+      "type": "file",
+      "name": "demand_model.joblib",
+      "filePath": "ai-segoro401/models/demand_model.joblib",
+      "summary": "Artefak model machine learning terlatih yang diserialisasi dalam format joblib untuk memprediksi permintaan menu 3 hari ke depan.",
+      "tags": [
+        "machine-learning",
+        "model-terlatih",
+        "prediksi-permintaan"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:ai-segoro401/models/metrics.json",
+      "type": "config",
+      "name": "metrics.json",
+      "filePath": "ai-segoro401/models/metrics.json",
+      "summary": "Metadata hasil evaluasi dan seleksi model prediksi permintaan (v1.0.0), mencakup metrik cross-validation, perbandingan baseline, kalibrasi interval, dan feature importance.",
+      "tags": [
+        "evaluasi-model",
+        "metrik",
+        "machine-learning",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "type": "file",
+      "name": "fallback_insight_ds_original.py",
+      "filePath": "ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "summary": "Skrip referensi Data Science untuk menghasilkan narasi business insight deterministik sebagai fallback ketika API GenAI gagal atau timeout.",
+      "tags": [
+        "referensi",
+        "fallback",
+        "business-insight",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:format_rupiah",
+      "type": "function",
+      "name": "format_rupiah",
+      "filePath": "ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "lineRange": [
+        14,
+        15
+      ],
+      "summary": "Memformat nilai numerik nominal menjadi string mata uang Rupiah dengan pemisah ribuan titik.",
+      "tags": [
+        "utility",
+        "formatting",
+        "mata-uang"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:generate_fallback_insight",
+      "type": "function",
+      "name": "generate_fallback_insight",
+      "filePath": "ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "lineRange": [
+        18,
+        75
+      ],
+      "summary": "Menyusun teks ringkasan kinerja historis, status risiko stok 3 hari ke depan, dan daftar prioritas restok teratas secara deterministik dari ringkasan KPI serta payload rekomendasi.",
+      "tags": [
+        "business-insight",
+        "fallback",
+        "inventaris"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/scripts/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "ai-segoro401/scripts/__init__.py",
+      "summary": "File penanda paket Python kosong untuk direktori skrip utilitas layanan AI Segoro 401.",
+      "tags": [
+        "paket-python",
+        "scripts",
+        "modul"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/scripts/demo_client.py",
+      "type": "file",
+      "name": "demo_client.py",
+      "filePath": "ai-segoro401/scripts/demo_client.py",
+      "summary": "Klien CLI demonstrasi untuk menguji alur end-to-end layanan AI Segoro 401 (/health, /api/v1/recommend, dan /api/v1/insight) menggunakan data simulasi CSV.",
+      "tags": [
+        "cli",
+        "demo",
+        "api-client",
+        "pengujian"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:ai-segoro401/scripts/demo_client.py:build_payload",
+      "type": "function",
+      "name": "build_payload",
+      "filePath": "ai-segoro401/scripts/demo_client.py",
+      "lineRange": [
+        23,
+        31
+      ],
+      "summary": "Membaca data agregasi harian simulasi dan mock stok saat ini untuk menyusun payload permintaan ke endpoint rekomendasi restok.",
+      "tags": [
+        "payload",
+        "simulasi",
+        "data-processing"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/scripts/demo_client.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "ai-segoro401/scripts/demo_client.py",
+      "lineRange": [
+        34,
+        61
+      ],
+      "summary": "Titik masuk CLI yang mem-parsing argumen, memanggil endpoint health, recommend, dan insight melalui HTTP, lalu mencetak hasilnya ke konsol.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "http-client"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/tests/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "ai-segoro401/tests/__init__.py",
+      "summary": "File penanda paket Python kosong untuk direktori pengujian layanan AI Segoro 401.",
+      "tags": [
+        "paket-python",
+        "test",
+        "modul"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/training/__init__.py",
+      "type": "file",
+      "name": "__init__.py",
+      "filePath": "ai-segoro401/training/__init__.py",
+      "summary": "File penanda paket Python kosong untuk direktori pelatihan model machine learning layanan AI Segoro 401.",
+      "tags": [
+        "paket-python",
+        "training",
+        "modul"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:backend-segoro401/.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": "backend-segoro401/.env.example",
+      "summary": "Templat variabel lingkungan untuk backend Express Segoro 401 yang mencakup konfigurasi port, CORS, database MySQL, JWT, kredensial awal, serta koneksi layanan AI.",
+      "tags": [
+        "configuration",
+        "environment",
+        "keamanan",
+        "database"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql",
+      "type": "table",
+      "name": "schema.sql",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "summary": "Skema database MySQL untuk aplikasi kasir dan inventaris Warung Kopi Segoro 401 yang mendefinisikan 6 tabel inti beserta relasi foreign key.",
+      "tags": [
+        "database",
+        "skema-sql",
+        "migration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:users",
+      "type": "table",
+      "name": "users",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        7,
+        14
+      ],
+      "summary": "Tabel pengguna sistem kasir (owner dan kasir) yang menyimpan nama, username, password ter-hash, role, dan waktu pembuatan.",
+      "tags": [
+        "database",
+        "tabel",
+        "autentikasi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:categories",
+      "type": "table",
+      "name": "categories",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        16,
+        19
+      ],
+      "summary": "Tabel kategori produk menu untuk pengelompokan item pada aplikasi kasir dan inventaris.",
+      "tags": [
+        "database",
+        "tabel",
+        "katalog"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:products",
+      "type": "table",
+      "name": "products",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        21,
+        30
+      ],
+      "summary": "Tabel master produk yang menyimpan relasi kategori, nama, harga, stok saat ini, batas stok aman, dan satuan.",
+      "tags": [
+        "database",
+        "tabel",
+        "inventaris"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:transactions",
+      "type": "table",
+      "name": "transactions",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        32,
+        42
+      ],
+      "summary": "Tabel header transaksi penjualan kasir yang mencatat kode transaksi, kasir, total, pembayaran, kembalian, dan metode pembayaran.",
+      "tags": [
+        "database",
+        "tabel",
+        "transaksi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:transaction_details",
+      "type": "table",
+      "name": "transaction_details",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        44,
+        53
+      ],
+      "summary": "Tabel detail item per transaksi yang menyimpan referensi transaksi, produk, jumlah beli, harga satuan, dan subtotal.",
+      "tags": [
+        "database",
+        "tabel",
+        "transaksi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:backend-segoro401/database/schema.sql:stock_movements",
+      "type": "table",
+      "name": "stock_movements",
+      "filePath": "backend-segoro401/database/schema.sql",
+      "lineRange": [
+        55,
+        67
+      ],
+      "summary": "Tabel riwayat pergerakan stok (masuk/keluar) yang mencatat produk, pengguna, transaksi terkait, tipe, jumlah, dan keterangan.",
+      "tags": [
+        "database",
+        "tabel",
+        "inventaris"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:backend-segoro401/package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "backend-segoro401/package.json",
+      "summary": "Manifes paket Node.js untuk backend aplikasi kasir Warung Kopi Segoro 401 yang mendefinisikan skrip start/dev serta dependensi Express, MySQL2, JWT, dan bcryptjs.",
+      "tags": [
+        "configuration",
+        "npm",
+        "build-system",
+        "backend"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "src/index.css",
+      "summary": "Stylesheet global aplikasi frontend React yang mendefinisikan palet warna desain Warung Segoro 401, token halaman Kasir (POS), tipografi, serta gaya komponen UI.",
+      "tags": [
+        "styling",
+        "css",
+        "design-tokens",
+        "frontend"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Menggunakan CSS custom properties pada :root untuk memisahkan tema halaman manajemen (sage/sand) dan tema khusus halaman Kasir POS."
+    },
+    {
+      "id": "file:vite.config.js",
+      "type": "file",
+      "name": "vite.config.js",
+      "filePath": "vite.config.js",
+      "summary": "Konfigurasi bundler Vite minimal untuk proyek frontend React yang mengaktifkan plugin @vitejs/plugin-react.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "vite",
+        "frontend"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "target": "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:format_rupiah",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "target": "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:format_rupiah",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "target": "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:generate_fallback_insight",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "target": "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:generate_fallback_insight",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:generate_fallback_insight",
+      "target": "function:ai-segoro401/reference_ds/fallback_insight_ds_original.py:format_rupiah",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/scripts/demo_client.py",
+      "target": "function:ai-segoro401/scripts/demo_client.py:build_payload",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ai-segoro401/scripts/demo_client.py",
+      "target": "function:ai-segoro401/scripts/demo_client.py:build_payload",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/scripts/demo_client.py",
+      "target": "function:ai-segoro401/scripts/demo_client.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:ai-segoro401/scripts/demo_client.py",
+      "target": "function:ai-segoro401/scripts/demo_client.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:ai-segoro401/scripts/demo_client.py:main",
+      "target": "function:ai-segoro401/scripts/demo_client.py:build_payload",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/scripts/demo_client.py",
+      "target": "table:ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:ai-segoro401/models/metrics.json",
+      "target": "file:ai-segoro401/models/demand_model.joblib",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:backend-segoro401/.env.example",
+      "target": "config:backend-segoro401/package.json",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:users",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:categories",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:products",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:transactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:transaction_details",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "table:backend-segoro401/database/schema.sql",
+      "target": "table:backend-segoro401/database/schema.sql:stock_movements",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    }
+  ]
+}

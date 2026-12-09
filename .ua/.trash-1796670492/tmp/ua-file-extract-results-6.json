@@ -1,0 +1,200 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [
+    "ai-segoro401/requirements-dev.txt",
+    "ai-segoro401/requirements.txt"
+  ],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": "ai-segoro401/.env.example",
+      "language": "config",
+      "fileCategory": "config",
+      "totalLines": 17,
+      "nonEmptyLines": 14,
+      "definitions": [
+        {
+          "name": "SERVICE_API_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "LLM_PROVIDER",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 7,
+          "endLine": 7
+        },
+        {
+          "name": "GEMINI_API_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 8,
+          "endLine": 8
+        },
+        {
+          "name": "GEMINI_MODEL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 9,
+          "endLine": 9
+        },
+        {
+          "name": "LLM_TIMEOUT_SECONDS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 10,
+          "endLine": 10
+        },
+        {
+          "name": "LLM_CACHE_TTL_SECONDS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "LLM_FAILURE_THRESHOLD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "LLM_COOLDOWN_SECONDS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        },
+        {
+          "name": "LLM_QUOTA_COOLDOWN_SECONDS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 14,
+          "endLine": 14
+        },
+        {
+          "name": "CORS_ORIGINS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 17,
+          "endLine": 17
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 10
+      }
+    },
+    {
+      "path": "ai-segoro401/README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 95,
+      "nonEmptyLines": 76,
+      "sections": [
+        {
+          "heading": "Layanan AI — Aplikasi Kasir Pintar Warung Kopi Segoro 401 (Modul AI Engineer)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Pengguna sasaran dan kondisi sebelum solusi",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "2. Arsitektur singkat",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "3. Sumber data dan izin",
+          "level": 2,
+          "line": 24
+        },
+        {
+          "heading": "4. Pipeline",
+          "level": 2,
+          "line": 33
+        },
+        {
+          "heading": "5. Hasil evaluasi (test kronologis, n = 1.020 baris menu-hari, unit per menu per 3 hari)",
+          "level": 2,
+          "line": 41
+        },
+        {
+          "heading": "6. Smart Stock Advisor",
+          "level": 2,
+          "line": 62
+        },
+        {
+          "heading": "7. Generative AI Business Insight",
+          "level": 2,
+          "line": 65
+        },
+        {
+          "heading": "8. Menjalankan",
+          "level": 2,
+          "line": 72
+        },
+        {
+          "heading": "9. Pengujian",
+          "level": 2,
+          "line": 87
+        },
+        {
+          "heading": "10. Keterbatasan",
+          "level": 2,
+          "line": 90
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 11
+      }
+    },
+    {
+      "path": "ai-segoro401/render.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 20,
+      "nonEmptyLines": 20,
+      "sections": [
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    }
+  ]
+}

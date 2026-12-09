@@ -1,0 +1,5447 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "c806a99ebe1281dba44a43bdaf8b25e0a0e034bb",
+  "generatedAt": "2026-12-07T19:08:08.640Z",
+  "files": {
+    ".oxlintrc.json": {
+      "filePath": ".oxlintrc.json",
+      "contentHash": "1be899e45c49b2a2edc715bc3bfb31d8ed8e866ed7ebab2065ff6e55e88c2396",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/config.json": {
+      "filePath": ".ua/config.json",
+      "contentHash": "155849ed27971508f9fd12e4a3eab910cdd830d946580aebb8d8f84151a9c0ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx": {
+      "filePath": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "contentHash": "0278904839bd35fd9d8a7964e0e8c030464462a0c0ce9f5a7bbab6ec4cecf8f0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20713,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "1f8fa46483b514305f44e34a47e85e88428c3a667c9494e1583628ef18d7bc79",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/.dockerignore": {
+      "filePath": "ai-segoro401/.dockerignore",
+      "contentHash": "1851d0ee224457e119655da3bda864427b8f78e4e42840044baa540e0fe0f1c4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/.env.example": {
+      "filePath": "ai-segoro401/.env.example",
+      "contentHash": "dabffb459f25d3478b90b1142948d76072c701878fd2907d4f003d995a58a827",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/Dockerfile": {
+      "filePath": "ai-segoro401/Dockerfile",
+      "contentHash": "ab458a2850bd586f3302386eeeb98db293abde3d5292e7a3eb1607f9421841b6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/README.md": {
+      "filePath": "ai-segoro401/README.md",
+      "contentHash": "0535c5e12180e2742a8e3d8259469744b00644feb56cd828ef7107beecd34f2c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/app/__init__.py": {
+      "filePath": "ai-segoro401/app/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/advisor.py": {
+      "filePath": "ai-segoro401/app/advisor.py",
+      "contentHash": "00a8d5d413bd1366c76bba40465881912717131ff1f7a1e1775d18e427ba2c1a",
+      "functions": [
+        {
+          "name": "ceil_pred",
+          "params": [
+            "predicted_3d"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "restock_qty",
+          "params": [
+            "predicted_3d",
+            "safety_stock",
+            "current_stock"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "classify_risk",
+          "params": [
+            "current_stock",
+            "predicted_3d",
+            "safety_stock"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "calculation_basis",
+          "params": [
+            "predicted_3d",
+            "safety_stock",
+            "current_stock",
+            "restock",
+            "unit"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Optional"
+          ]
+        }
+      ],
+      "exports": [
+        "ceil_pred",
+        "restock_qty",
+        "classify_risk",
+        "calculation_basis"
+      ],
+      "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/catalog.py": {
+      "filePath": "ai-segoro401/app/catalog.py",
+      "contentHash": "0b96da38af4b37382cb4bd71acdcafbf2b1f25f76888bd7f5830b239456a752f",
+      "functions": [],
+      "classes": [
+        {
+          "name": "MenuItem",
+          "methods": [],
+          "properties": [
+            "menu_id",
+            "menu_name",
+            "category",
+            "unit",
+            "unit_price",
+            "safety_stock",
+            "initial_stock"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "Catalog",
+          "methods": [
+            "__init__",
+            "from_csv",
+            "get",
+            "menu_ids",
+            "items",
+            "__len__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 37
+        }
+      ],
+      "imports": [
+        {
+          "source": "csv",
+          "specifiers": [
+            "csv"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "MenuItem",
+        "Catalog"
+      ],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/config.py": {
+      "filePath": "ai-segoro401/app/config.py",
+      "contentHash": "69fb1bfe04849358940682d0525712fc6f26fe5a2794c0708737d8ef18a3cccb",
+      "functions": [
+        {
+          "name": "_load_dotenv",
+          "params": [
+            "path"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "_float",
+          "params": [
+            "name",
+            "default"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "_int",
+          "params": [
+            "name",
+            "default"
+          ],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "load_settings",
+          "params": [],
+          "returnType": "Settings",
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "Settings",
+          "methods": [],
+          "properties": [
+            "model_path",
+            "master_menu_path",
+            "service_api_key",
+            "cors_origins",
+            "llm_provider",
+            "gemini_api_key",
+            "gemini_model",
+            "llm_timeout_seconds",
+            "llm_cache_ttl_seconds",
+            "llm_failure_threshold",
+            "llm_cooldown_seconds",
+            "llm_quota_cooldown_seconds"
+          ],
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "imports": [
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        }
+      ],
+      "exports": [
+        "_load_dotenv",
+        "_float",
+        "_int",
+        "Settings",
+        "load_settings"
+      ],
+      "totalLines": 78,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/errors.py": {
+      "filePath": "ai-segoro401/app/errors.py",
+      "contentHash": "722af526c6b590475de84e9404159c3b9bebaa6fcc8be1bfba2ab407ce717380",
+      "functions": [
+        {
+          "name": "error_body",
+          "params": [
+            "code",
+            "message",
+            "details"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "_clean_msg",
+          "params": [
+            "msg"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "install_error_handlers",
+          "params": [
+            "app"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "FastAPI",
+            "Request"
+          ]
+        },
+        {
+          "source": "fastapi.exceptions",
+          "specifiers": [
+            "RequestValidationError"
+          ]
+        },
+        {
+          "source": "fastapi.responses",
+          "specifiers": [
+            "JSONResponse"
+          ]
+        },
+        {
+          "source": "starlette.exceptions",
+          "specifiers": [
+            "HTTPException"
+          ]
+        }
+      ],
+      "exports": [
+        "ApiError",
+        "error_body",
+        "_clean_msg",
+        "install_error_handlers"
+      ],
+      "totalLines": 54,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/features.py": {
+      "filePath": "ai-segoro401/app/features.py",
+      "contentHash": "8beb395d0a4d45f261ac70511d067ba75c7648f1607d980f1a0dbc90a8750eb6",
+      "functions": [
+        {
+          "name": "_add_store_features",
+          "params": [
+            "d",
+            "out",
+            "m7",
+            "m14"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "_grouped_rolling",
+          "params": [
+            "g",
+            "window",
+            "how"
+          ],
+          "returnType": "pd.Series",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "build_features",
+          "params": [
+            "df",
+            "store_aware"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 56
+        },
+        {
+          "name": "add_targets",
+          "params": [
+            "df"
+          ],
+          "returnType": "pd.Series",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "history_to_frame",
+          "params": [
+            "menu_id",
+            "category",
+            "as_of_date",
+            "qty"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        }
+      ],
+      "exports": [
+        "_add_store_features",
+        "_grouped_rolling",
+        "build_features",
+        "add_targets",
+        "history_to_frame"
+      ],
+      "totalLines": 154,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/forecaster.py": {
+      "filePath": "ai-segoro401/app/forecaster.py",
+      "contentHash": "7f624d15f7578345bb8a1335d67704fd835d795073162e0a4a3c5112ad2190d3",
+      "functions": [
+        {
+          "name": "split_daily",
+          "params": [
+            "total_1dp"
+          ],
+          "returnType": "list[float]",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "InsufficientHistory",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "Forecast",
+          "methods": [],
+          "properties": [
+            "menu_id",
+            "predicted_3d",
+            "daily",
+            "interval",
+            "model_used",
+            "input_quality",
+            "recent_7d_avg",
+            "prev_7d_avg",
+            "trend_pct",
+            "warnings"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "Forecaster",
+          "methods": [
+            "__init__",
+            "_check_libs",
+            "version",
+            "info",
+            "_interval",
+            "_trend",
+            "_make",
+            "_predict_single_menu",
+            "predict_one",
+            "predict_batch",
+            "_predict_tier1"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 156
+        }
+      ],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass",
+            "field"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "app.catalog",
+          "specifiers": [
+            "Catalog"
+          ]
+        },
+        {
+          "source": "app.features",
+          "specifiers": [
+            "FEATURE_COLUMNS",
+            "FEATURE_COLUMNS_STORE",
+            "HORIZON_DAYS",
+            "MIN_FALLBACK_HISTORY_DAYS",
+            "MIN_HISTORY_DAYS",
+            "build_features",
+            "history_to_frame"
+          ]
+        }
+      ],
+      "exports": [
+        "InsufficientHistory",
+        "Forecast",
+        "split_daily",
+        "Forecaster"
+      ],
+      "totalLines": 234,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/insight/__init__.py": {
+      "filePath": "ai-segoro401/app/insight/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/insight/facts.py": {
+      "filePath": "ai-segoro401/app/insight/facts.py",
+      "contentHash": "6673441734c39cefdac09f5a160fdfdc9232f856f7a857b19419121491beb6a3",
+      "functions": [
+        {
+          "name": "_clean_str",
+          "params": [
+            "s",
+            "limit"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "_augment_kpi",
+          "params": [
+            "obj"
+          ],
+          "returnType": "Any",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "build_facts",
+          "params": [
+            "recommendation",
+            "kpi_summary"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 101
+        },
+        {
+          "name": "allowed_numbers",
+          "params": [
+            "facts"
+          ],
+          "returnType": "set[float]",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "mask_terms",
+          "params": [
+            "facts"
+          ],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "allowed_menu_ids",
+          "params": [
+            "facts"
+          ],
+          "returnType": "list[str]",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "facts_json",
+          "params": [
+            "facts"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "as_date_str",
+          "params": [
+            "d"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [
+        {
+          "name": "InsightInputError",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "app.advisor",
+          "specifiers": [
+            "classify_risk",
+            "restock_qty"
+          ]
+        },
+        {
+          "source": "app.insight.validator",
+          "specifiers": [
+            "collect_allowed"
+          ]
+        }
+      ],
+      "exports": [
+        "InsightInputError",
+        "_clean_str",
+        "_augment_kpi",
+        "build_facts",
+        "allowed_numbers",
+        "mask_terms",
+        "allowed_menu_ids",
+        "facts_json",
+        "as_date_str"
+      ],
+      "totalLines": 190,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/insight/fallback.py": {
+      "filePath": "ai-segoro401/app/insight/fallback.py",
+      "contentHash": "0039040f209d1299f0beabb9835714db7c3b526536cfbfeb0d18d62df6ac4457",
+      "functions": [
+        {
+          "name": "_kpi_sentence",
+          "params": [
+            "kpi"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "_reason",
+          "params": [
+            "p"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "generate_fallback",
+          "params": [
+            "facts"
+          ],
+          "returnType": "dict[str, Any]",
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "app.text",
+          "specifiers": [
+            "fmt_int",
+            "fmt_num",
+            "fmt_rupiah"
+          ]
+        }
+      ],
+      "exports": [
+        "_kpi_sentence",
+        "_reason",
+        "generate_fallback"
+      ],
+      "totalLines": 72,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/insight/llm.py": {
+      "filePath": "ai-segoro401/app/insight/llm.py",
+      "contentHash": "42c753c94d0600c16724ff891fea2990969f279558beb2b9c4860a4def17aea5",
+      "functions": [],
+      "classes": [
+        {
+          "name": "LLMError",
+          "methods": [
+            "__init__"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "LLMClient",
+          "methods": [
+            "generate_json"
+          ],
+          "properties": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "GeminiClient",
+          "methods": [
+            "__init__",
+            "generate_json"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 52
+        }
+      ],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Protocol"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        }
+      ],
+      "exports": [
+        "LLMError",
+        "LLMClient",
+        "GeminiClient"
+      ],
+      "totalLines": 81,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/insight/prompt.py": {
+      "filePath": "ai-segoro401/app/insight/prompt.py",
+      "contentHash": "f9f520ce046a982c965024c085d34b73fe74fa11a35f00b0a46fbbc1b2c35614",
+      "functions": [
+        {
+          "name": "build_user_prompt",
+          "params": [
+            "facts_json"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "build_user_prompt"
+      ],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/insight/render.py": {
+      "filePath": "ai-segoro401/app/insight/render.py",
+      "contentHash": "4641140e21e451f10cf9b75941ce4a8bbf01ffee06231e5e6fad0fe6fbbb4d6e",
+      "functions": [
+        {
+          "name": "render_text",
+          "params": [
+            "insight",
+            "facts",
+            "mode"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "app.text",
+          "specifiers": [
+            "disclaimer_for",
+            "fmt_num"
+          ]
+        }
+      ],
+      "exports": [
+        "render_text"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/insight/service.py": {
+      "filePath": "ai-segoro401/app/insight/service.py",
+      "contentHash": "13197b2683138818c7d6638cd8d50e9535a6cc615d4a46da2a0f19a92dd77a5a",
+      "functions": [],
+      "classes": [
+        {
+          "name": "InsightService",
+          "methods": [
+            "__init__",
+            "status",
+            "_record_failure",
+            "_cache_get",
+            "_cache_put",
+            "generate",
+            "_parse",
+            "_merge_with_facts"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 155
+        }
+      ],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "hashlib",
+          "specifiers": [
+            "hashlib"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "time",
+          "specifiers": [
+            "time"
+          ]
+        },
+        {
+          "source": "collections",
+          "specifiers": [
+            "OrderedDict"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any",
+            "Callable"
+          ]
+        },
+        {
+          "source": "app.config",
+          "specifiers": [
+            "Settings"
+          ]
+        },
+        {
+          "source": "app.insight.facts",
+          "specifiers": [
+            "allowed_menu_ids",
+            "allowed_numbers",
+            "build_facts",
+            "facts_json",
+            "mask_terms"
+          ]
+        },
+        {
+          "source": "app.insight.fallback",
+          "specifiers": [
+            "generate_fallback"
+          ]
+        },
+        {
+          "source": "app.insight.llm",
+          "specifiers": [
+            "LLMClient",
+            "LLMError"
+          ]
+        },
+        {
+          "source": "app.insight.prompt",
+          "specifiers": [
+            "SYSTEM_PROMPT",
+            "build_user_prompt"
+          ]
+        },
+        {
+          "source": "app.insight.render",
+          "specifiers": [
+            "render_text"
+          ]
+        },
+        {
+          "source": "app.insight.validator",
+          "specifiers": [
+            "validate_insight"
+          ]
+        }
+      ],
+      "exports": [
+        "InsightService"
+      ],
+      "totalLines": 194,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/insight/validator.py": {
+      "filePath": "ai-segoro401/app/insight/validator.py",
+      "contentHash": "d27a15e55f31f66390af851ff632d48ec62a54add562d9965cb3c7cb557d2200",
+      "functions": [
+        {
+          "name": "_parse_token",
+          "params": [
+            "tok"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "extract_numbers",
+          "params": [
+            "text"
+          ],
+          "returnType": "list[float]",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "date_components",
+          "params": [
+            "text"
+          ],
+          "returnType": "list[float]",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "collect_allowed",
+          "params": [
+            "obj",
+            "skip_keys"
+          ],
+          "returnType": "set[float]",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "_expand",
+          "params": [
+            "allowed"
+          ],
+          "returnType": "list[float]",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "_mask",
+          "params": [
+            "text",
+            "terms"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "check_numbers",
+          "params": [
+            "texts",
+            "allowed",
+            "mask_terms"
+          ],
+          "returnType": "NumberCheck",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "validate_insight",
+          "params": [
+            "obj",
+            "allowed_numbers",
+            "allowed_menu_ids",
+            "max_priority",
+            "mask_terms"
+          ],
+          "returnType": "InsightValidation",
+          "exported": true,
+          "lineCount": 48
+        }
+      ],
+      "classes": [
+        {
+          "name": "NumberCheck",
+          "methods": [
+            "ok"
+          ],
+          "properties": [
+            "checked",
+            "unmatched"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "InsightValidation",
+          "methods": [],
+          "properties": [
+            "ok",
+            "problems",
+            "checked_numbers",
+            "unmatched_numbers"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "imports": [
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "dataclass",
+            "field"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any",
+            "Iterable"
+          ]
+        }
+      ],
+      "exports": [
+        "_parse_token",
+        "extract_numbers",
+        "date_components",
+        "collect_allowed",
+        "_expand",
+        "NumberCheck",
+        "_mask",
+        "check_numbers",
+        "InsightValidation",
+        "validate_insight"
+      ],
+      "totalLines": 179,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/main.py": {
+      "filePath": "ai-segoro401/app/main.py",
+      "contentHash": "ef158c91352e48654bc226edeff88967cfc1589607818b6e6a1464d7c98ffea6",
+      "functions": [
+        {
+          "name": "_llm_from_settings",
+          "params": [
+            "s"
+          ],
+          "returnType": "LLMClient | None",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "create_app",
+          "params": [
+            "settings",
+            "llm_client",
+            "forecaster",
+            "catalog"
+          ],
+          "returnType": "FastAPI",
+          "exported": true,
+          "lineCount": 234
+        },
+        {
+          "name": "_interval",
+          "params": [
+            "f"
+          ],
+          "returnType": "PredictionInterval | None",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "logging",
+          "specifiers": [
+            "logging"
+          ]
+        },
+        {
+          "source": "contextlib",
+          "specifiers": [
+            "asynccontextmanager"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "APIRouter",
+            "Depends",
+            "FastAPI",
+            "Request"
+          ]
+        },
+        {
+          "source": "fastapi.middleware.cors",
+          "specifiers": [
+            "CORSMiddleware"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "advisor"
+          ]
+        },
+        {
+          "source": "app.catalog",
+          "specifiers": [
+            "Catalog"
+          ]
+        },
+        {
+          "source": "app.config",
+          "specifiers": [
+            "Settings",
+            "load_settings"
+          ]
+        },
+        {
+          "source": "app.errors",
+          "specifiers": [
+            "ApiError",
+            "error_body",
+            "install_error_handlers"
+          ]
+        },
+        {
+          "source": "app.features",
+          "specifiers": [
+            "HORIZON_DAYS",
+            "MIN_FALLBACK_HISTORY_DAYS",
+            "MIN_HISTORY_DAYS"
+          ]
+        },
+        {
+          "source": "app.forecaster",
+          "specifiers": [
+            "MODEL_LABELS",
+            "Forecaster",
+            "InsufficientHistory"
+          ]
+        },
+        {
+          "source": "app.insight.facts",
+          "specifiers": [
+            "InsightInputError"
+          ]
+        },
+        {
+          "source": "app.insight.llm",
+          "specifiers": [
+            "GeminiClient",
+            "LLMClient"
+          ]
+        },
+        {
+          "source": "app.insight.service",
+          "specifiers": [
+            "InsightService"
+          ]
+        },
+        {
+          "source": "app.schemas",
+          "specifiers": [
+            "DailyForecast",
+            "InsightRequest",
+            "InsightResponse",
+            "ModelInfo",
+            "PredictionInterval",
+            "PredictRequest",
+            "PredictResponse",
+            "RecentTrend",
+            "Recommendation",
+            "RecommendRequest",
+            "RecommendResponse",
+            "RecommendSummary",
+            "SkippedItem",
+            "horizon_dates_for"
+          ]
+        },
+        {
+          "source": "app.security",
+          "specifiers": [
+            "require_api_key"
+          ]
+        },
+        {
+          "source": "app.text",
+          "specifiers": [
+            "disclaimer_for"
+          ]
+        }
+      ],
+      "exports": [
+        "_llm_from_settings",
+        "create_app",
+        "_interval"
+      ],
+      "totalLines": 317,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/schemas.py": {
+      "filePath": "ai-segoro401/app/schemas.py",
+      "contentHash": "9363a87c466d2be55a1b5a52c055589be5b1b40d189a2c0e087b651a85928cc4",
+      "functions": [
+        {
+          "name": "parse_iso_date",
+          "params": [
+            "v"
+          ],
+          "returnType": "date",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "_check_history",
+          "params": [
+            "v"
+          ],
+          "returnType": "list[float]",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "horizon_dates_for",
+          "params": [
+            "as_of",
+            "days"
+          ],
+          "returnType": "list[date]",
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [
+        {
+          "name": "_StrictModel",
+          "methods": [],
+          "properties": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "PredictRequest",
+          "methods": [
+            "_v_date",
+            "_v_hist"
+          ],
+          "properties": [
+            "menu_id",
+            "as_of_date",
+            "recent_daily_qty",
+            "data_label"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "RecommendItem",
+          "methods": [
+            "_v_hist"
+          ],
+          "properties": [
+            "menu_id",
+            "recent_daily_qty",
+            "current_stock",
+            "safety_stock"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "RecommendRequest",
+          "methods": [
+            "_v_date",
+            "_v_unique"
+          ],
+          "properties": [
+            "as_of_date",
+            "items",
+            "data_label"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "InsightRequest",
+          "methods": [],
+          "properties": [
+            "recommendation",
+            "kpi_summary"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "DailyForecast",
+          "methods": [],
+          "properties": [
+            "date",
+            "predicted_qty"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "PredictionInterval",
+          "methods": [],
+          "properties": [
+            "low",
+            "high",
+            "coverage"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "RecentTrend",
+          "methods": [],
+          "properties": [
+            "recent_7d_avg",
+            "prev_7d_avg",
+            "trend_pct"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "PredictResponse",
+          "methods": [],
+          "properties": [
+            "status",
+            "menu_id",
+            "menu_name",
+            "unit",
+            "as_of_date",
+            "horizon_days",
+            "horizon_dates",
+            "predicted_3d_qty",
+            "prediction_interval",
+            "daily_forecast",
+            "daily_forecast_method",
+            "model_used",
+            "input_quality",
+            "recent_trend",
+            "warnings",
+            "data_label",
+            "disclaimer"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "Recommendation",
+          "methods": [],
+          "properties": [
+            "menu_id",
+            "menu_name",
+            "category",
+            "unit",
+            "unit_price",
+            "current_stock",
+            "safety_stock",
+            "predicted_3d_qty",
+            "prediction_interval",
+            "daily_forecast",
+            "recommended_restock",
+            "risk_status",
+            "below_forecast_demand",
+            "calculation_basis",
+            "model_used",
+            "input_quality",
+            "recent_trend",
+            "warnings",
+            "data_label"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "RecommendSummary",
+          "methods": [],
+          "properties": [
+            "total_menu",
+            "menu_kritis",
+            "menu_waspada",
+            "menu_aman",
+            "menu_data_tidak_lengkap",
+            "total_unit_restock"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "ModelInfo",
+          "methods": [],
+          "properties": [
+            "name",
+            "version",
+            "tier",
+            "note"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SkippedItem",
+          "methods": [],
+          "properties": [
+            "menu_id",
+            "reason"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "RecommendResponse",
+          "methods": [],
+          "properties": [
+            "status",
+            "source_mode",
+            "data_label",
+            "as_of_date",
+            "horizon_days",
+            "horizon_dates",
+            "model_info",
+            "summary",
+            "disclaimer",
+            "warnings",
+            "skipped_items",
+            "recommendations"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "InsightResponse",
+          "methods": [],
+          "properties": [
+            "status",
+            "mode",
+            "fallback_reason",
+            "data_label",
+            "insight_text",
+            "insight",
+            "metrics_verified",
+            "validation",
+            "model",
+            "latency_ms",
+            "cached"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date",
+            "timedelta"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any",
+            "Literal",
+            "Optional"
+          ]
+        },
+        {
+          "source": "pydantic",
+          "specifiers": [
+            "BaseModel",
+            "ConfigDict",
+            "Field",
+            "field_validator"
+          ]
+        }
+      ],
+      "exports": [
+        "parse_iso_date",
+        "_check_history",
+        "_StrictModel",
+        "PredictRequest",
+        "RecommendItem",
+        "RecommendRequest",
+        "InsightRequest",
+        "DailyForecast",
+        "PredictionInterval",
+        "RecentTrend",
+        "PredictResponse",
+        "Recommendation",
+        "RecommendSummary",
+        "ModelInfo",
+        "SkippedItem",
+        "RecommendResponse",
+        "InsightResponse",
+        "horizon_dates_for"
+      ],
+      "totalLines": 241,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/security.py": {
+      "filePath": "ai-segoro401/app/security.py",
+      "contentHash": "fec9999e89b00f294fb6cc7cdcc6e43f6721f1a54e58388e248715732d8c238c",
+      "functions": [
+        {
+          "name": "require_api_key",
+          "params": [
+            "request",
+            "provided"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "secrets",
+          "specifiers": [
+            "secrets"
+          ]
+        },
+        {
+          "source": "fastapi",
+          "specifiers": [
+            "Request",
+            "Security"
+          ]
+        },
+        {
+          "source": "fastapi.security",
+          "specifiers": [
+            "APIKeyHeader"
+          ]
+        },
+        {
+          "source": "app.errors",
+          "specifiers": [
+            "ApiError"
+          ]
+        }
+      ],
+      "exports": [
+        "require_api_key"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/app/text.py": {
+      "filePath": "ai-segoro401/app/text.py",
+      "contentHash": "63c35b8f94e0d1a1c9d8deee5649311a9f0cf1f154018155eb227bba4c1df532",
+      "functions": [
+        {
+          "name": "disclaimer_for",
+          "params": [
+            "data_label"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "fmt_int",
+          "params": [
+            "x"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "fmt_num",
+          "params": [
+            "x",
+            "decimals"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "fmt_rupiah",
+          "params": [
+            "x"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "disclaimer_for",
+        "fmt_int",
+        "fmt_num",
+        "fmt_rupiah"
+      ],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv": {
+      "filePath": "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "contentHash": "fe674c32049a8f9c607227cb35302568862632af1a8b096bb2c69b52ae1540ca",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5432,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv": {
+      "filePath": "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+      "contentHash": "e6caa1d08c0640ea96c20d970ff37894e2ce9f334cad165f335ef9e83c39966a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/docs/API_CONTRACT.md": {
+      "filePath": "ai-segoro401/docs/API_CONTRACT.md",
+      "contentHash": "45fb6e5f6004497c31963287e9bd42c6d4fb72c2f5c263feb00a1cef5202fb95",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 108,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/docs/DEPLOY.md": {
+      "filePath": "ai-segoro401/docs/DEPLOY.md",
+      "contentHash": "2260c6da9d63598fdcd40ee15a0cf198fb5e9425c8eaccaeadfe1df7fa892287",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/docs/PANDUAN_FS.md": {
+      "filePath": "ai-segoro401/docs/PANDUAN_FS.md",
+      "contentHash": "74cb4269357d67ea57525debfd8bcd0ad844b597b225dc86440bb86160cbd603",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 106,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/docs/laporan_pengujian.md": {
+      "filePath": "ai-segoro401/docs/laporan_pengujian.md",
+      "contentHash": "8234736abc9be0ce3341d05c6a3c01c1eb76f90d868450f4c6aea959d57c9aa6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 51,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/docs/model_report.md": {
+      "filePath": "ai-segoro401/docs/model_report.md",
+      "contentHash": "157ab05aaa538717c924e3e5b1febf2aa5303028e0de1649be639e17042f69b9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/models/demand_model.joblib": {
+      "filePath": "ai-segoro401/models/demand_model.joblib",
+      "contentHash": "e4541356e94991ef31bcd755242f36988030e6f3a3b8fab6891bda12abb34435",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 915,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/models/metrics.json": {
+      "filePath": "ai-segoro401/models/metrics.json",
+      "contentHash": "9dfaa2225194180684ff2c0c319b9ccd02f4c87e9efad2e0f871e29967ad86b4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 253,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/reference_ds/ae_edge_cases.json": {
+      "filePath": "ai-segoro401/reference_ds/ae_edge_cases.json",
+      "contentHash": "298bb9fc90f793073713994fe7fabd77f59e3f58540fcacf2c6d41cbaba8197e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 124,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/reference_ds/data_contract_summary.json": {
+      "filePath": "ai-segoro401/reference_ds/data_contract_summary.json",
+      "contentHash": "98b462a5bc10988c8740c464adb9fc0ebc91c74460ca2bb3af8968c3531a5c8a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 306,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/reference_ds/fallback_insight_ds_original.py": {
+      "filePath": "ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "contentHash": "09ecc1afcdc64d85c75c8004265c2e75b22a404b33eb035edae95029ba1c4eed",
+      "functions": [
+        {
+          "name": "format_rupiah",
+          "params": [
+            "nominal"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "generate_fallback_insight",
+          "params": [
+            "kpi_summary",
+            "ae_payload",
+            "top_n_restock"
+          ],
+          "returnType": "Dict[str, Any]",
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "typing",
+          "specifiers": [
+            "Any",
+            "Dict",
+            "List"
+          ]
+        }
+      ],
+      "exports": [
+        "format_rupiah",
+        "generate_fallback_insight"
+      ],
+      "totalLines": 87,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/reference_ds/mock_ae_response.json": {
+      "filePath": "ai-segoro401/reference_ds/mock_ae_response.json",
+      "contentHash": "90a2a472f68a89b03d79b773d67a54bc3abdb2d0a0ddaead3c6a0b5c9a9f71be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 866,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json": {
+      "filePath": "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "contentHash": "d0db3403e07b74147fd3373f89ea9c544105db58762a18692e037df3a679ef84",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/render.yaml": {
+      "filePath": "ai-segoro401/render.yaml",
+      "contentHash": "5e00b0a25899d8a03e0506fe260a2a9442666bc5a1fd49f6c7019d938e3cc4c0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/requirements-dev.txt": {
+      "filePath": "ai-segoro401/requirements-dev.txt",
+      "contentHash": "2a7b5b8781ac7a24d10264f8f23d32311b84f810568a01d6969e17a7e7d5cd1b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/requirements.txt": {
+      "filePath": "ai-segoro401/requirements.txt",
+      "contentHash": "02c2737fde6f60d418cf3693cffc0187405722761a6a80509b04466e3f88f416",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/scripts/__init__.py": {
+      "filePath": "ai-segoro401/scripts/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/scripts/demo_client.py": {
+      "filePath": "ai-segoro401/scripts/demo_client.py",
+      "contentHash": "e953eb5568571cc5a49d22ba4fc5f9cfa75652858d0ff24226eb011a8f8d95a2",
+      "functions": [
+        {
+          "name": "build_payload",
+          "params": [
+            "as_of",
+            "days"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "main",
+          "params": [],
+          "returnType": "int",
+          "exported": true,
+          "lineCount": 28
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        }
+      ],
+      "exports": [
+        "build_payload",
+        "main"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/tests/__init__.py": {
+      "filePath": "ai-segoro401/tests/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/tests/conftest.py": {
+      "filePath": "ai-segoro401/tests/conftest.py",
+      "contentHash": "6c7f3cc4deaae9938e4b7deb2a8edf8edfb0d07cba8ea7594776186a3ba485ca",
+      "functions": [
+        {
+          "name": "daily_df",
+          "params": [],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "catalog",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "forecaster",
+          "params": [
+            "catalog"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "edge_cases",
+          "params": [],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "mock_response",
+          "params": [],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "kpi_summary",
+          "params": [],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "history_until",
+          "params": [
+            "df",
+            "as_of",
+            "n"
+          ],
+          "returnType": "dict[str, list[float]]",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        }
+      ],
+      "exports": [
+        "daily_df",
+        "catalog",
+        "forecaster",
+        "edge_cases",
+        "mock_response",
+        "kpi_summary",
+        "history_until"
+      ],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/tests/fixtures/ae_edge_cases.json": {
+      "filePath": "ai-segoro401/tests/fixtures/ae_edge_cases.json",
+      "contentHash": "298bb9fc90f793073713994fe7fabd77f59e3f58540fcacf2c6d41cbaba8197e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 124,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/tests/fixtures/mock_ae_response.json": {
+      "filePath": "ai-segoro401/tests/fixtures/mock_ae_response.json",
+      "contentHash": "90a2a472f68a89b03d79b773d67a54bc3abdb2d0a0ddaead3c6a0b5c9a9f71be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 866,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json": {
+      "filePath": "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "contentHash": "d0db3403e07b74147fd3373f89ea9c544105db58762a18692e037df3a679ef84",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": false
+    },
+    "ai-segoro401/tests/test_advisor_and_features.py": {
+      "filePath": "ai-segoro401/tests/test_advisor_and_features.py",
+      "contentHash": "6a6db04af8347b6a81734b517d86620ff66ad5588722342866025679cb679170",
+      "functions": [
+        {
+          "name": "test_restock_cases_from_ds_edge_cases",
+          "params": [
+            "edge_cases"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_advisor_matches_every_row_of_ds_mock",
+          "params": [
+            "mock_response"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_restock_property_never_negative_and_matches_formula",
+          "params": [
+            "seed"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_stock_zero_with_demand_is_critical_and_restocks_full_need",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_float_artifacts_do_not_inflate_ceil",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_features_are_causal",
+          "params": [
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_target_is_sum_of_next_three_days_and_matches_ds",
+          "params": [
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_features_nan_when_history_shorter_than_14",
+          "params": [
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_store_features_have_sane_ranges",
+          "params": [
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "app",
+          "specifiers": [
+            "advisor"
+          ]
+        },
+        {
+          "source": "app.features",
+          "specifiers": [
+            "FEATURE_COLUMNS_STORE",
+            "add_targets",
+            "build_features"
+          ]
+        }
+      ],
+      "exports": [
+        "test_restock_cases_from_ds_edge_cases",
+        "test_advisor_matches_every_row_of_ds_mock",
+        "test_restock_property_never_negative_and_matches_formula",
+        "test_stock_zero_with_demand_is_critical_and_restocks_full_need",
+        "test_float_artifacts_do_not_inflate_ceil",
+        "test_features_are_causal",
+        "test_target_is_sum_of_next_three_days_and_matches_ds",
+        "test_features_nan_when_history_shorter_than_14",
+        "test_store_features_have_sane_ranges"
+      ],
+      "totalLines": 92,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/tests/test_api.py": {
+      "filePath": "ai-segoro401/tests/test_api.py",
+      "contentHash": "2f40df3570e5aa3bc9d18edcf567631a9a8ea10513831d791ca93fb8913091d9",
+      "functions": [
+        {
+          "name": "make_client",
+          "params": [
+            "**overrides"
+          ],
+          "returnType": "TestClient",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "client",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "hist",
+          "params": [
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "stock",
+          "params": [
+            "mock_response"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "full_body",
+          "params": [
+            "hist",
+            "stock",
+            "**extra"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "assert_error",
+          "params": [
+            "resp",
+            "status",
+            "code"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_health_and_openapi",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_unknown_route_uses_error_envelope",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_model_info_and_catalog",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_api_key_enforced_when_configured",
+          "params": [
+            "hist"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_predict_ok",
+          "params": [
+            "client",
+            "hist"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_ds_invalid_payload_cases",
+          "params": [
+            "client",
+            "edge_cases",
+            "case_id"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_predict_error_messages_are_specific",
+          "params": [
+            "client",
+            "hist"
+          ],
+          "exported": true,
+          "lineCount": 24
+        },
+        {
+          "name": "test_predict_short_history_7_to_13_days_is_flagged",
+          "params": [
+            "client"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_predict_label_riil_changes_disclaimer",
+          "params": [
+            "client",
+            "hist"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_recommend_contract_is_superset_of_ds_mock",
+          "params": [
+            "client",
+            "hist",
+            "stock",
+            "mock_response"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_recommend_numbers_are_traceable_and_consistent",
+          "params": [
+            "client",
+            "hist",
+            "stock"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_recommend_is_deterministic",
+          "params": [
+            "client",
+            "hist",
+            "stock"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_recommend_stock_edge_cases",
+          "params": [
+            "client",
+            "hist",
+            "stock"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_recommend_missing_stock_gives_no_invented_number",
+          "params": [
+            "client",
+            "hist",
+            "stock"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "test_recommend_partial_batch_uses_single_menu_model_with_warning",
+          "params": [
+            "client",
+            "hist",
+            "stock"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_recommend_skips_short_history_menu_without_failing_others",
+          "params": [
+            "client",
+            "hist",
+            "stock"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_recommend_validation_errors",
+          "params": [
+            "client",
+            "hist",
+            "stock"
+          ],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "replace"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "fastapi.testclient",
+          "specifiers": [
+            "TestClient"
+          ]
+        },
+        {
+          "source": "app.config",
+          "specifiers": [
+            "load_settings"
+          ]
+        },
+        {
+          "source": "app.main",
+          "specifiers": [
+            "create_app"
+          ]
+        },
+        {
+          "source": "tests.conftest",
+          "specifiers": [
+            "history_until"
+          ]
+        }
+      ],
+      "exports": [
+        "make_client",
+        "client",
+        "hist",
+        "stock",
+        "full_body",
+        "assert_error",
+        "test_health_and_openapi",
+        "test_unknown_route_uses_error_envelope",
+        "test_model_info_and_catalog",
+        "test_api_key_enforced_when_configured",
+        "test_predict_ok",
+        "test_ds_invalid_payload_cases",
+        "test_predict_error_messages_are_specific",
+        "test_predict_short_history_7_to_13_days_is_flagged",
+        "test_predict_label_riil_changes_disclaimer",
+        "test_recommend_contract_is_superset_of_ds_mock",
+        "test_recommend_numbers_are_traceable_and_consistent",
+        "test_recommend_is_deterministic",
+        "test_recommend_stock_edge_cases",
+        "test_recommend_missing_stock_gives_no_invented_number",
+        "test_recommend_partial_batch_uses_single_menu_model_with_warning",
+        "test_recommend_skips_short_history_menu_without_failing_others",
+        "test_recommend_validation_errors"
+      ],
+      "totalLines": 241,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/tests/test_forecaster.py": {
+      "filePath": "ai-segoro401/tests/test_forecaster.py",
+      "contentHash": "2cd6645d8c4595a5c590b50f7cd7c4166cd4da984e32905527d17ad0d67e02b4",
+      "functions": [
+        {
+          "name": "test_train_serve_parity_tier1",
+          "params": [
+            "forecaster",
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_history_longer_than_14_days_gives_identical_result",
+          "params": [
+            "forecaster",
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_predictions_non_negative_and_sane",
+          "params": [
+            "forecaster",
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_partial_batch_falls_back_to_single_menu_model",
+          "params": [
+            "forecaster",
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "test_short_history_uses_moving_average_without_interval",
+          "params": [
+            "forecaster"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_too_short_history_rejected",
+          "params": [
+            "forecaster",
+            "n"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_all_zero_history_predicts_zero_with_warning",
+          "params": [
+            "forecaster"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_trend_fields",
+          "params": [
+            "forecaster"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_store_aware_beats_naive_on_holdout",
+          "params": [
+            "forecaster",
+            "daily_df"
+          ],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "datetime",
+          "specifiers": [
+            "date"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "app.features",
+          "specifiers": [
+            "FEATURE_COLUMNS_STORE",
+            "build_features"
+          ]
+        },
+        {
+          "source": "app.forecaster",
+          "specifiers": [
+            "InsufficientHistory"
+          ]
+        },
+        {
+          "source": "tests.conftest",
+          "specifiers": [
+            "history_until"
+          ]
+        }
+      ],
+      "exports": [
+        "test_train_serve_parity_tier1",
+        "test_history_longer_than_14_days_gives_identical_result",
+        "test_predictions_non_negative_and_sane",
+        "test_partial_batch_falls_back_to_single_menu_model",
+        "test_short_history_uses_moving_average_without_interval",
+        "test_too_short_history_rejected",
+        "test_all_zero_history_predicts_zero_with_warning",
+        "test_trend_fields",
+        "test_store_aware_beats_naive_on_holdout"
+      ],
+      "totalLines": 98,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/tests/test_insight.py": {
+      "filePath": "ai-segoro401/tests/test_insight.py",
+      "contentHash": "5973ee6c3b929ee3ba3175678964c23c554f7bb66b00330314281763d54d81eb",
+      "functions": [
+        {
+          "name": "recommendation",
+          "params": [
+            "daily_df",
+            "mock_response"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "facts_from_prompt",
+          "params": [
+            "user_prompt"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "make_output",
+          "params": [
+            "user_prompt",
+            "mode"
+          ],
+          "returnType": "str",
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "run",
+          "params": [
+            "svc",
+            "rec",
+            "kpi"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "numbers_in_text_are_from_data",
+          "params": [
+            "result",
+            "rec",
+            "kpi"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_extract_numbers_indonesian_formats",
+          "params": [
+            "text",
+            "expected"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_check_numbers_allows_rounding_but_not_new_numbers",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_validate_insight_structure_problems",
+          "params": [],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_facts_only_contain_verified_numbers",
+          "params": [
+            "recommendation",
+            "kpi_summary"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_inconsistent_recommendation_is_rejected",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_fallback_passes_same_validator_in_all_situations",
+          "params": [
+            "recommendation",
+            "kpi_summary"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "test_digits_injected_via_menu_name_cannot_launder_numbers",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "test_digits_inside_legitimate_menu_name_are_not_false_positives",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_genai_happy_path_numbers_come_from_data",
+          "params": [
+            "recommendation",
+            "kpi_summary"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "test_genai_result_is_cached",
+          "params": [
+            "recommendation",
+            "kpi_summary"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_fenced_json_is_accepted",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_bad_llm_output_is_rejected_and_replaced_by_fallback",
+          "params": [
+            "recommendation",
+            "mode",
+            "reason_prefix"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "test_not_configured_uses_fallback",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_real_timeout_falls_back",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_transport_failures_open_circuit_then_recover",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "test_quota_exhaustion_opens_circuit_immediately_with_long_cooldown",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "test_bad_output_does_not_open_circuit",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "gemini",
+          "params": [
+            "handler",
+            "model"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ok_payload",
+          "params": [
+            "text"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_gemini_request_shape_and_key_handling",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "test_gemini_http_errors_are_classified",
+          "params": [
+            "status",
+            "kind"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_gemini_network_and_timeout_errors",
+          "params": [],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "test_gemini_unusable_responses",
+          "params": [
+            "payload",
+            "kind"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "test_gemini_thought_parts_are_ignored",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "test_missing_api_key_raises",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "insight_client",
+          "params": [
+            "llm"
+          ],
+          "returnType": "TestClient",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "test_endpoint_returns_200_with_fallback_when_llm_down",
+          "params": [
+            "recommendation",
+            "kpi_summary"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_endpoint_genai_and_no_secret_leak",
+          "params": [
+            "recommendation",
+            "kpi_summary"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "test_endpoint_end_to_end_through_real_gemini_client_never_leaks_key",
+          "params": [
+            "recommendation",
+            "kpi_summary"
+          ],
+          "exported": true,
+          "lineCount": 21
+        },
+        {
+          "name": "test_endpoint_with_gemini_quota_error_is_graceful",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "test_endpoint_rejects_tampered_or_malformed_input",
+          "params": [
+            "recommendation"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "test_endpoint_accepts_ds_mock_directly",
+          "params": [
+            "mock_response"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [
+        {
+          "name": "FakeLLM",
+          "methods": [
+            "__init__",
+            "generate_json"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "imports": [
+        {
+          "source": "asyncio",
+          "specifiers": [
+            "asyncio"
+          ]
+        },
+        {
+          "source": "copy",
+          "specifiers": [
+            "copy"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "re",
+          "specifiers": [
+            "re"
+          ]
+        },
+        {
+          "source": "dataclasses",
+          "specifiers": [
+            "replace"
+          ]
+        },
+        {
+          "source": "httpx",
+          "specifiers": [
+            "httpx"
+          ]
+        },
+        {
+          "source": "pytest",
+          "specifiers": [
+            "pytest"
+          ]
+        },
+        {
+          "source": "fastapi.testclient",
+          "specifiers": [
+            "TestClient"
+          ]
+        },
+        {
+          "source": "app.config",
+          "specifiers": [
+            "load_settings"
+          ]
+        },
+        {
+          "source": "app.insight.facts",
+          "specifiers": [
+            "InsightInputError",
+            "allowed_menu_ids",
+            "allowed_numbers",
+            "build_facts",
+            "mask_terms"
+          ]
+        },
+        {
+          "source": "app.insight.fallback",
+          "specifiers": [
+            "generate_fallback"
+          ]
+        },
+        {
+          "source": "app.insight.llm",
+          "specifiers": [
+            "GeminiClient",
+            "LLMError"
+          ]
+        },
+        {
+          "source": "app.insight.service",
+          "specifiers": [
+            "InsightService"
+          ]
+        },
+        {
+          "source": "app.insight.validator",
+          "specifiers": [
+            "check_numbers",
+            "extract_numbers",
+            "validate_insight"
+          ]
+        },
+        {
+          "source": "app.main",
+          "specifiers": [
+            "create_app"
+          ]
+        },
+        {
+          "source": "tests.conftest",
+          "specifiers": [
+            "history_until"
+          ]
+        }
+      ],
+      "exports": [
+        "recommendation",
+        "facts_from_prompt",
+        "FakeLLM",
+        "make_output",
+        "run",
+        "numbers_in_text_are_from_data",
+        "test_extract_numbers_indonesian_formats",
+        "test_check_numbers_allows_rounding_but_not_new_numbers",
+        "test_validate_insight_structure_problems",
+        "test_facts_only_contain_verified_numbers",
+        "test_inconsistent_recommendation_is_rejected",
+        "test_fallback_passes_same_validator_in_all_situations",
+        "test_digits_injected_via_menu_name_cannot_launder_numbers",
+        "test_digits_inside_legitimate_menu_name_are_not_false_positives",
+        "test_genai_happy_path_numbers_come_from_data",
+        "test_genai_result_is_cached",
+        "test_fenced_json_is_accepted",
+        "test_bad_llm_output_is_rejected_and_replaced_by_fallback",
+        "test_not_configured_uses_fallback",
+        "test_real_timeout_falls_back",
+        "test_transport_failures_open_circuit_then_recover",
+        "test_quota_exhaustion_opens_circuit_immediately_with_long_cooldown",
+        "test_bad_output_does_not_open_circuit",
+        "gemini",
+        "ok_payload",
+        "test_gemini_request_shape_and_key_handling",
+        "test_gemini_http_errors_are_classified",
+        "test_gemini_network_and_timeout_errors",
+        "test_gemini_unusable_responses",
+        "test_gemini_thought_parts_are_ignored",
+        "test_missing_api_key_raises",
+        "insight_client",
+        "test_endpoint_returns_200_with_fallback_when_llm_down",
+        "test_endpoint_genai_and_no_secret_leak",
+        "test_endpoint_end_to_end_through_real_gemini_client_never_leaks_key",
+        "test_endpoint_with_gemini_quota_error_is_graceful",
+        "test_endpoint_rejects_tampered_or_malformed_input",
+        "test_endpoint_accepts_ds_mock_directly"
+      ],
+      "totalLines": 445,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/training/__init__.py": {
+      "filePath": "ai-segoro401/training/__init__.py",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": true
+    },
+    "ai-segoro401/training/train.py": {
+      "filePath": "ai-segoro401/training/train.py",
+      "contentHash": "5c4145c307a476b91daa117977f0ab75b7cc1c8ec6c50392a702d8652412641a",
+      "functions": [
+        {
+          "name": "make_lgbm",
+          "params": [
+            "leaves",
+            "n_estimators",
+            "min_child"
+          ],
+          "returnType": "lgb.LGBMRegressor",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "make_ridge",
+          "params": [
+            "alpha"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "load_dataset",
+          "params": [
+            "data_dir"
+          ],
+          "returnType": "pd.DataFrame",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "mae",
+          "params": [
+            "e"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "rmse",
+          "params": [
+            "e"
+          ],
+          "returnType": "float",
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "metrics",
+          "params": [
+            "y",
+            "p"
+          ],
+          "returnType": "dict",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "main",
+          "params": [
+            "data_dir",
+            "out_dir"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 258
+        },
+        {
+          "name": "write_markdown_report",
+          "params": [
+            "report",
+            "path",
+            "train_label_end",
+            "first_test_date",
+            "last_date"
+          ],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 52
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "argparse",
+          "specifiers": [
+            "argparse"
+          ]
+        },
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "platform",
+          "specifiers": [
+            "platform"
+          ]
+        },
+        {
+          "source": "sys",
+          "specifiers": [
+            "sys"
+          ]
+        },
+        {
+          "source": "warnings",
+          "specifiers": [
+            "warnings"
+          ]
+        },
+        {
+          "source": "datetime",
+          "specifiers": [
+            "datetime",
+            "timezone"
+          ]
+        },
+        {
+          "source": "pathlib",
+          "specifiers": [
+            "Path"
+          ]
+        },
+        {
+          "source": "joblib",
+          "specifiers": [
+            "joblib"
+          ]
+        },
+        {
+          "source": "lightgbm",
+          "specifiers": [
+            "lgb"
+          ]
+        },
+        {
+          "source": "numpy",
+          "specifiers": [
+            "np"
+          ]
+        },
+        {
+          "source": "pandas",
+          "specifiers": [
+            "pd"
+          ]
+        },
+        {
+          "source": "sklearn",
+          "specifiers": [
+            "sklearn"
+          ]
+        },
+        {
+          "source": "sklearn.linear_model",
+          "specifiers": [
+            "Ridge"
+          ]
+        },
+        {
+          "source": "sklearn.pipeline",
+          "specifiers": [
+            "make_pipeline"
+          ]
+        },
+        {
+          "source": "sklearn.preprocessing",
+          "specifiers": [
+            "StandardScaler"
+          ]
+        },
+        {
+          "source": "app.features",
+          "specifiers": [
+            "CATEGORIES",
+            "FEATURE_COLUMNS",
+            "FEATURE_COLUMNS_STORE",
+            "HORIZON_DAYS",
+            "LEVEL_FLOOR",
+            "MIN_HISTORY_DAYS",
+            "add_targets",
+            "build_features"
+          ]
+        }
+      ],
+      "exports": [
+        "make_lgbm",
+        "make_ridge",
+        "load_dataset",
+        "mae",
+        "rmse",
+        "metrics",
+        "main",
+        "write_markdown_report"
+      ],
+      "totalLines": 454,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/.env.example": {
+      "filePath": "backend-segoro401/.env.example",
+      "contentHash": "99eef50f3ff130643fcad5f1ea7589838d8d9718d9570eea802d885485bec963",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "backend-segoro401/database/schema.sql": {
+      "filePath": "backend-segoro401/database/schema.sql",
+      "contentHash": "13d48df5fc60d8a546e94ac7aa8b7241e21d14f2fc979050de4d0fe869ac2ad6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 106,
+      "hasStructuralAnalysis": false
+    },
+    "backend-segoro401/database/seed_demo_history.js": {
+      "filePath": "backend-segoro401/database/seed_demo_history.js",
+      "contentHash": "b8725915c110b446ee8e07719934120eb9f1a3e25c8a9a2026133532dc9a9570",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/package.json": {
+      "filePath": "backend-segoro401/package.json",
+      "contentHash": "7e0952f4901c47b6f3da585eb3a18d3a5fd178bddc9758524339c2831336c6fa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "backend-segoro401/src/config/db.js": {
+      "filePath": "backend-segoro401/src/config/db.js",
+      "contentHash": "cab3adcd72ce8f391b8b0c5661d753f3ba0447059eaa2bcff46c5c66c6915778",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/controllers/advisorController.js": {
+      "filePath": "backend-segoro401/src/controllers/advisorController.js",
+      "contentHash": "3c9d593a241f7a31b2056a869c621e7c063a5c93254bc48f44ba412bb08b6c2d",
+      "functions": [
+        {
+          "name": "buildBaselinePayload",
+          "params": [],
+          "exported": false,
+          "lineCount": 127
+        },
+        {
+          "name": "aiFetch",
+          "params": [
+            "path"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "pad",
+          "params": [
+            "n"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "toYmd",
+          "params": [
+            "d"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "buildAiPayload",
+          "params": [],
+          "exported": false,
+          "lineCount": 53
+        },
+        {
+          "name": "getRecommendations",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 49
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 270,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/controllers/authController.js": {
+      "filePath": "backend-segoro401/src/controllers/authController.js",
+      "contentHash": "9ae8d20a46e1829ea6571888760429176ac58a9e48a7ffc21f8c7a1d917f809c",
+      "functions": [
+        {
+          "name": "login",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 67
+        },
+        {
+          "name": "loginByPin",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 58
+        },
+        {
+          "name": "getMe",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "updateMe",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 209,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/controllers/productController.js": {
+      "filePath": "backend-segoro401/src/controllers/productController.js",
+      "contentHash": "c40de4902b77d5c25db94cee99821a1a504892dfa62fee091426f9e572630b8a",
+      "functions": [
+        {
+          "name": "addStock",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 78
+        },
+        {
+          "name": "getProducts",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 37
+        },
+        {
+          "name": "createProduct",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 113
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 245,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/controllers/reportController.js": {
+      "filePath": "backend-segoro401/src/controllers/reportController.js",
+      "contentHash": "9fd9ea16948c478b5e884d50180d269e1d142572f089bd3edba2767ad97a30fe",
+      "functions": [
+        {
+          "name": "getOmzetReport",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 73
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/controllers/stockController.js": {
+      "filePath": "backend-segoro401/src/controllers/stockController.js",
+      "contentHash": "09253064aaf55d3f2e978d59ab475936e4b79546f26f57e6c32717b0ff53f8ff",
+      "functions": [
+        {
+          "name": "addStock",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 79
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/controllers/transactionController.js": {
+      "filePath": "backend-segoro401/src/controllers/transactionController.js",
+      "contentHash": "ff935a4bdc2d5a969c625b00aef0ae5e3165953c061b020726ad34464c327f00",
+      "functions": [
+        {
+          "name": "createTransaction",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 210
+        },
+        {
+          "name": "getTransactions",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 53
+        },
+        {
+          "name": "resetTransactions",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 41
+        },
+        {
+          "name": "deleteTransaction",
+          "params": [
+            "req",
+            "res"
+          ],
+          "exported": false,
+          "lineCount": 65
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 389,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/middleware/authMiddleware.js": {
+      "filePath": "backend-segoro401/src/middleware/authMiddleware.js",
+      "contentHash": "c260d3198db7704052f99637e52fa79315cf3dbbdffd61034bebb22587fba9ed",
+      "functions": [
+        {
+          "name": "authenticateToken",
+          "params": [
+            "req",
+            "res",
+            "next"
+          ],
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "authorizeRole",
+          "params": [
+            "...allowedRoles"
+          ],
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 52,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/routes/advisorRoutes.js": {
+      "filePath": "backend-segoro401/src/routes/advisorRoutes.js",
+      "contentHash": "bb3bae011e6fa3e3b0620f74576c1592386a5734456877c8c1c3867c23c6f2ce",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/routes/authRoutes.js": {
+      "filePath": "backend-segoro401/src/routes/authRoutes.js",
+      "contentHash": "12f4a489c39dc0e6c004040dd5383ce472702de6ff27765e5b6757434e213d08",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/routes/productRoutes.js": {
+      "filePath": "backend-segoro401/src/routes/productRoutes.js",
+      "contentHash": "0640659c459057b72cb58bc186c3b944da258b36a2427043470d950a985ad01b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/routes/reportRoutes.js": {
+      "filePath": "backend-segoro401/src/routes/reportRoutes.js",
+      "contentHash": "a386d2c5488517c937f45b932baf12be83a84174f7e342f4b22ca39e867ef0db",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/routes/stockRoutes.js": {
+      "filePath": "backend-segoro401/src/routes/stockRoutes.js",
+      "contentHash": "c8bb29ead7827713c57c41c9633a1ab4d099bed9878de2164fb55ba6d5e73c03",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/routes/transactionRoutes.js": {
+      "filePath": "backend-segoro401/src/routes/transactionRoutes.js",
+      "contentHash": "4a2728ea82a7d15473211f058a8c76e8f2ced97e069460c4199b48cb369b4174",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 50,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/seedUsers.js": {
+      "filePath": "backend-segoro401/src/seedUsers.js",
+      "contentHash": "83f131a94d03d76974df2ffd432d3e9b22548554ee0650bd41c9fa15aa99db3a",
+      "functions": [
+        {
+          "name": "createUsers",
+          "params": [],
+          "exported": false,
+          "lineCount": 69
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 78,
+      "hasStructuralAnalysis": true
+    },
+    "backend-segoro401/src/server.js": {
+      "filePath": "backend-segoro401/src/server.js",
+      "contentHash": "0d5d0acb9d3fc61f74230f59745ca032da9a39116684e11531b5dc24059a2a5a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 86,
+      "hasStructuralAnalysis": true
+    },
+    "index.html": {
+      "filePath": "index.html",
+      "contentHash": "a017547a3a5a22da088e7cb39c60b7762ce775fcf86ffccfbd2066bfb58a101f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "9d4a52bbd19b9d6de3f9a568db24e3cab8d298a8eee11dc46e171c2d9828da4f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "src/App.jsx": {
+      "filePath": "src/App.jsx",
+      "contentHash": "7baafd5eb22bf7cdc6ce06be3268f933b08ca8b2f7ecd72a5bfd04d83c45f73d",
+      "functions": [
+        {
+          "name": "App",
+          "params": [],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "BrowserRouter",
+            "Routes",
+            "Route",
+            "Navigate"
+          ]
+        },
+        {
+          "source": "./routes/ProtectedRoute",
+          "specifiers": [
+            "ProtectedRoute"
+          ]
+        },
+        {
+          "source": "./components/Toast",
+          "specifiers": [
+            "ToastProvider"
+          ]
+        },
+        {
+          "source": "./pages/Login",
+          "specifiers": [
+            "Login"
+          ]
+        },
+        {
+          "source": "./pages/POS",
+          "specifiers": [
+            "POS"
+          ]
+        },
+        {
+          "source": "./pages/Riwayat",
+          "specifiers": [
+            "Riwayat"
+          ]
+        },
+        {
+          "source": "./pages/Stok",
+          "specifiers": [
+            "Stok"
+          ]
+        },
+        {
+          "source": "./pages/Dashboard",
+          "specifiers": [
+            "Dashboard"
+          ]
+        },
+        {
+          "source": "./pages/Omzet",
+          "specifiers": [
+            "Omzet"
+          ]
+        },
+        {
+          "source": "./pages/StockAdvisor",
+          "specifiers": [
+            "StockAdvisor"
+          ]
+        }
+      ],
+      "exports": [
+        "App"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/BottomNav.jsx": {
+      "filePath": "src/components/BottomNav.jsx",
+      "contentHash": "cb5359fe6c5d2655061d8da6ac23898bb890523fbea80b083702de41122b6a1d",
+      "functions": [
+        {
+          "name": "IconHome",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "IconChart",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "IconBox",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "IconSparkle",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "IconReceipt",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "IconPos",
+          "params": [],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "BottomNav",
+          "params": [],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "NavLink"
+          ]
+        },
+        {
+          "source": "../services/auth",
+          "specifiers": [
+            "getRole"
+          ]
+        }
+      ],
+      "exports": [
+        "BottomNav"
+      ],
+      "totalLines": 93,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/MenuIllustration.jsx": {
+      "filePath": "src/components/MenuIllustration.jsx",
+      "contentHash": "b4c92df9c2bc796e2c438b22cc856722f7de1b734dc04b41da277eb4b5deb40a",
+      "functions": [
+        {
+          "name": "getStyle",
+          "params": [
+            "menuId",
+            "category"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "MenuIllustration",
+          "params": [],
+          "exported": true,
+          "lineCount": 102
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "MenuIllustration"
+      ],
+      "totalLines": 158,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/OmzetChart.jsx": {
+      "filePath": "src/components/OmzetChart.jsx",
+      "contentHash": "96bf3d48dd39af441aecbc38d268da1721a8c0ab76732ed9434bef769622e213",
+      "functions": [
+        {
+          "name": "renderTitikHistoris",
+          "params": [
+            "maxOmzet"
+          ],
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "renderTitikPrediksi",
+          "params": [
+            "maxOmzet"
+          ],
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "OmzetChart",
+          "params": [],
+          "exported": true,
+          "lineCount": 67
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "recharts",
+          "specifiers": [
+            "LineChart",
+            "Line",
+            "XAxis",
+            "YAxis",
+            "CartesianGrid",
+            "Tooltip",
+            "ResponsiveContainer"
+          ]
+        },
+        {
+          "source": "../utils/format",
+          "specifiers": [
+            "formatRupiah",
+            "formatTanggalPendek"
+          ]
+        }
+      ],
+      "exports": [
+        "OmzetChart"
+      ],
+      "totalLines": 129,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/SimulasiBadge.jsx": {
+      "filePath": "src/components/SimulasiBadge.jsx",
+      "contentHash": "b038014db6fa65cda5ff83bdd2a8e23670ea6fb0b316bf6977a45c631a78cdc7",
+      "functions": [
+        {
+          "name": "SimulasiBadge",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "SimulasiBadge"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Skeleton.jsx": {
+      "filePath": "src/components/Skeleton.jsx",
+      "contentHash": "1d60b228d54a6f6490fb084cbe2b9cef7a0e5577349f9a492c367520b1effb23",
+      "functions": [
+        {
+          "name": "Skeleton",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "Skeleton"
+      ],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Toast.jsx": {
+      "filePath": "src/components/Toast.jsx",
+      "contentHash": "d36819aefaed75fd7271706a8521509b1ff105e0a8c195f76c41f958d10854ff",
+      "functions": [
+        {
+          "name": "ToastProvider",
+          "params": [],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useState"
+          ]
+        },
+        {
+          "source": "./toastContext",
+          "specifiers": [
+            "ToastContext"
+          ]
+        }
+      ],
+      "exports": [
+        "ToastProvider"
+      ],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/layout.jsx": {
+      "filePath": "src/components/layout.jsx",
+      "contentHash": "a7532ea5aa3056a49b1733831ae155499b9ff939a4980883c3ab81b5ac5ff7f3",
+      "functions": [
+        {
+          "name": "IconLogout",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "Layout",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "NavLink",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "../services/auth",
+          "specifiers": [
+            "getRole",
+            "logout"
+          ]
+        },
+        {
+          "source": "./BottomNav",
+          "specifiers": [
+            "BottomNav"
+          ]
+        }
+      ],
+      "exports": [
+        "Layout"
+      ],
+      "totalLines": 84,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/toastContext.js": {
+      "filePath": "src/components/toastContext.js",
+      "contentHash": "5df314961422bcbdeaa06f3edd3439e07d8f77c1880249c3adafd387d0f46dfa",
+      "functions": [
+        {
+          "name": "useToast",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "createContext",
+            "useContext"
+          ]
+        }
+      ],
+      "exports": [
+        "ToastContext",
+        "useToast"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "src/config.js": {
+      "filePath": "src/config.js",
+      "contentHash": "7095e7b9ce7fdbf36defbbb4c4bd2fbb2d60f64e9f1e9cbfebf54fe06ca506fd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "USE_MOCK",
+        "API_URL"
+      ],
+      "totalLines": 5,
+      "hasStructuralAnalysis": true
+    },
+    "src/data/mockData.js": {
+      "filePath": "src/data/mockData.js",
+      "contentHash": "4d42ff4c981e2b709e52d4d3eefec14b62ef5d01a22243b4f40bee8d2f04d95a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "mockProduk",
+        "mockTransaksi",
+        "mockOmzetByPeriode",
+        "mockOmzet",
+        "mockAdvisor"
+      ],
+      "totalLines": 179,
+      "hasStructuralAnalysis": true
+    },
+    "src/index.css": {
+      "filePath": "src/index.css",
+      "contentHash": "11239f3d37e89d431bb98beb312fc17697dfb7530eb277afe4cdbe84761ec384",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2284,
+      "hasStructuralAnalysis": false
+    },
+    "src/main.jsx": {
+      "filePath": "src/main.jsx",
+      "contentHash": "4b4b864dbe45253425d0c925337180ec07e204295179f80f59551216f466f618",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "StrictMode"
+          ]
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "createRoot"
+          ]
+        },
+        {
+          "source": "./index.css",
+          "specifiers": []
+        },
+        {
+          "source": "./App.jsx",
+          "specifiers": [
+            "App"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/Dashboard.jsx": {
+      "filePath": "src/pages/Dashboard.jsx",
+      "contentHash": "5626cbb698bdb2e6abf433fa8d0f8ab623320adf4513443cfdc3b09fa18d5097",
+      "functions": [
+        {
+          "name": "EyeIcon",
+          "params": [],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "hitungPerMenu",
+          "params": [
+            "transaksi"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "getInisial",
+          "params": [
+            "nama"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "getKelasMenipis",
+          "params": [
+            "jumlah"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "getKelasHabis",
+          "params": [
+            "jumlah"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "Dashboard",
+          "params": [],
+          "exported": true,
+          "lineCount": 571
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "NavLink",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "recharts",
+          "specifiers": [
+            "BarChart",
+            "Bar",
+            "Cell",
+            "XAxis",
+            "YAxis",
+            "CartesianGrid",
+            "Tooltip",
+            "ResponsiveContainer"
+          ]
+        },
+        {
+          "source": "../components/layout.jsx",
+          "specifiers": [
+            "Layout"
+          ]
+        },
+        {
+          "source": "../components/Skeleton.jsx",
+          "specifiers": [
+            "Skeleton"
+          ]
+        },
+        {
+          "source": "../components/SimulasiBadge.jsx",
+          "specifiers": [
+            "SimulasiBadge"
+          ]
+        },
+        {
+          "source": "../components/OmzetChart.jsx",
+          "specifiers": [
+            "OmzetChart"
+          ]
+        },
+        {
+          "source": "../components/toastContext.js",
+          "specifiers": [
+            "useToast"
+          ]
+        },
+        {
+          "source": "../services/auth.js",
+          "specifiers": [
+            "getProfile",
+            "logout",
+            "updateProfile"
+          ]
+        },
+        {
+          "source": "../services/transaksi.js",
+          "specifiers": [
+            "getTransaksi",
+            "getOmzet"
+          ]
+        },
+        {
+          "source": "../services/stok.js",
+          "specifiers": [
+            "createProduk",
+            "getProduk"
+          ]
+        },
+        {
+          "source": "../services/helpers.js",
+          "specifiers": [
+            "ambilPesanError"
+          ]
+        },
+        {
+          "source": "../utils/format.js",
+          "specifiers": [
+            "formatRupiah",
+            "formatTanggal"
+          ]
+        }
+      ],
+      "exports": [
+        "Dashboard"
+      ],
+      "totalLines": 648,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/Login.jsx": {
+      "filePath": "src/pages/Login.jsx",
+      "contentHash": "d195d238f054d55dc4a2a4bfd686882ee7c4fb06180843b9dbd65968b202f703",
+      "functions": [
+        {
+          "name": "Login",
+          "params": [],
+          "exported": true,
+          "lineCount": 202
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "../config",
+          "specifiers": [
+            "USE_MOCK"
+          ]
+        },
+        {
+          "source": "../services/auth",
+          "specifiers": [
+            "getToken",
+            "login",
+            "loginPemilikPin",
+            "MOCK_OWNER_PIN",
+            "saveSession"
+          ]
+        },
+        {
+          "source": "../services/helpers",
+          "specifiers": [
+            "ambilPesanError"
+          ]
+        },
+        {
+          "source": "../components/toastContext",
+          "specifiers": [
+            "useToast"
+          ]
+        }
+      ],
+      "exports": [
+        "Login"
+      ],
+      "totalLines": 213,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/Omzet.jsx": {
+      "filePath": "src/pages/Omzet.jsx",
+      "contentHash": "8f3c9c91e4538226bb53b2be0f9648a938f5434fcab08f21f488202a44b9eecd",
+      "functions": [
+        {
+          "name": "Omzet",
+          "params": [],
+          "exported": true,
+          "lineCount": 111
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "../components/layout.jsx",
+          "specifiers": [
+            "Layout"
+          ]
+        },
+        {
+          "source": "../components/Skeleton.jsx",
+          "specifiers": [
+            "Skeleton"
+          ]
+        },
+        {
+          "source": "../components/SimulasiBadge.jsx",
+          "specifiers": [
+            "SimulasiBadge"
+          ]
+        },
+        {
+          "source": "../components/OmzetChart.jsx",
+          "specifiers": [
+            "OmzetChart"
+          ]
+        },
+        {
+          "source": "../services/transaksi.js",
+          "specifiers": [
+            "getOmzet"
+          ]
+        },
+        {
+          "source": "../services/helpers.js",
+          "specifiers": [
+            "ambilPesanError"
+          ]
+        },
+        {
+          "source": "../utils/format.js",
+          "specifiers": [
+            "formatRupiah",
+            "formatTanggalPendek"
+          ]
+        }
+      ],
+      "exports": [
+        "Omzet"
+      ],
+      "totalLines": 127,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/POS.jsx": {
+      "filePath": "src/pages/POS.jsx",
+      "contentHash": "656ff9542ce1f1ae7cabe2b4a678fc755e140554ea9530df891bb872ddc52ab8",
+      "functions": [
+        {
+          "name": "POS",
+          "params": [],
+          "exported": true,
+          "lineCount": 674
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "NavLink",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "../components/BottomNav",
+          "specifiers": [
+            "BottomNav"
+          ]
+        },
+        {
+          "source": "../components/MenuIllustration",
+          "specifiers": [
+            "MenuIllustration"
+          ]
+        },
+        {
+          "source": "../components/Skeleton",
+          "specifiers": [
+            "Skeleton"
+          ]
+        },
+        {
+          "source": "../components/toastContext",
+          "specifiers": [
+            "useToast"
+          ]
+        },
+        {
+          "source": "../services/auth",
+          "specifiers": [
+            "getRole",
+            "logout"
+          ]
+        },
+        {
+          "source": "../services/stok",
+          "specifiers": [
+            "getProduk"
+          ]
+        },
+        {
+          "source": "../services/transaksi",
+          "specifiers": [
+            "createTransaksi"
+          ]
+        },
+        {
+          "source": "../services/helpers",
+          "specifiers": [
+            "ambilPesanError"
+          ]
+        },
+        {
+          "source": "../utils/format",
+          "specifiers": [
+            "formatRupiah",
+            "formatTanggal"
+          ]
+        }
+      ],
+      "exports": [
+        "POS"
+      ],
+      "totalLines": 700,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/Riwayat.jsx": {
+      "filePath": "src/pages/Riwayat.jsx",
+      "contentHash": "4ec71947f601279e3387cab8bc403e1499a67dbd6c9795304c9675e93919233b",
+      "functions": [
+        {
+          "name": "Riwayat",
+          "params": [],
+          "exported": true,
+          "lineCount": 351
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "../components/layout",
+          "specifiers": [
+            "Layout"
+          ]
+        },
+        {
+          "source": "../components/Skeleton",
+          "specifiers": [
+            "Skeleton"
+          ]
+        },
+        {
+          "source": "../components/toastContext",
+          "specifiers": [
+            "useToast"
+          ]
+        },
+        {
+          "source": "../config",
+          "specifiers": [
+            "USE_MOCK"
+          ]
+        },
+        {
+          "source": "../services/auth",
+          "specifiers": [
+            "MOCK_OWNER_PIN"
+          ]
+        },
+        {
+          "source": "../services/transaksi",
+          "specifiers": [
+            "deleteTransaksi",
+            "getTransaksi",
+            "resetTransaksi"
+          ]
+        },
+        {
+          "source": "../services/helpers",
+          "specifiers": [
+            "ambilPesanError"
+          ]
+        },
+        {
+          "source": "../utils/format",
+          "specifiers": [
+            "formatRupiah",
+            "formatTanggal"
+          ]
+        }
+      ],
+      "exports": [
+        "Riwayat"
+      ],
+      "totalLines": 362,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/StockAdvisor.jsx": {
+      "filePath": "src/pages/StockAdvisor.jsx",
+      "contentHash": "4e9b688b96dfc06e784e0653c1866a39fb998148d9f9dfc9ed852b2742d876cb",
+      "functions": [
+        {
+          "name": "BadgeRisiko",
+          "params": [],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "UsulanRestok",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "StockAdvisor",
+          "params": [],
+          "exported": true,
+          "lineCount": 142
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "../components/layout",
+          "specifiers": [
+            "Layout"
+          ]
+        },
+        {
+          "source": "../components/Skeleton",
+          "specifiers": [
+            "Skeleton"
+          ]
+        },
+        {
+          "source": "../components/SimulasiBadge",
+          "specifiers": [
+            "SimulasiBadge"
+          ]
+        },
+        {
+          "source": "../components/toastContext",
+          "specifiers": [
+            "useToast"
+          ]
+        },
+        {
+          "source": "../services/advisor",
+          "specifiers": [
+            "getRekomendasi"
+          ]
+        },
+        {
+          "source": "../services/helpers",
+          "specifiers": [
+            "ambilPesanError"
+          ]
+        }
+      ],
+      "exports": [
+        "StockAdvisor"
+      ],
+      "totalLines": 168,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/Stok.jsx": {
+      "filePath": "src/pages/Stok.jsx",
+      "contentHash": "a5fcc002dd8b4bd55376de5840d967015ddfe6642e1c59016527bd130bcf6cff",
+      "functions": [
+        {
+          "name": "statusStok",
+          "params": [
+            "p"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "Stok",
+          "params": [],
+          "exported": true,
+          "lineCount": 170
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "../components/layout",
+          "specifiers": [
+            "Layout"
+          ]
+        },
+        {
+          "source": "../components/Skeleton",
+          "specifiers": [
+            "Skeleton"
+          ]
+        },
+        {
+          "source": "../components/toastContext",
+          "specifiers": [
+            "useToast"
+          ]
+        },
+        {
+          "source": "../services/stok",
+          "specifiers": [
+            "getProduk",
+            "tambahStok"
+          ]
+        },
+        {
+          "source": "../services/helpers",
+          "specifiers": [
+            "ambilPesanError"
+          ]
+        }
+      ],
+      "exports": [
+        "Stok"
+      ],
+      "totalLines": 184,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/ProtectedRoute.jsx": {
+      "filePath": "src/routes/ProtectedRoute.jsx",
+      "contentHash": "01b12ec42572f75697e1e0447d1333563b7ce1cca6cd75a6d4ce5281e589f19e",
+      "functions": [
+        {
+          "name": "ProtectedRoute",
+          "params": [],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Navigate"
+          ]
+        },
+        {
+          "source": "../services/auth",
+          "specifiers": [
+            "getToken",
+            "getRole"
+          ]
+        }
+      ],
+      "exports": [
+        "ProtectedRoute"
+      ],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "src/services/advisor.js": {
+      "filePath": "src/services/advisor.js",
+      "contentHash": "e1679a60b171a2ed2a26d97f13cf538bdf8b8a90980f1117577c52da9f472679",
+      "functions": [
+        {
+          "name": "getRekomendasi",
+          "params": [],
+          "exported": true,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./api",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../config",
+          "specifiers": [
+            "USE_MOCK"
+          ]
+        },
+        {
+          "source": "./helpers",
+          "specifiers": [
+            "delay",
+            "normalizeAdvisor"
+          ]
+        },
+        {
+          "source": "../data/mockData",
+          "specifiers": [
+            "mockAdvisor"
+          ]
+        }
+      ],
+      "exports": [
+        "getRekomendasi"
+      ],
+      "totalLines": 19,
+      "hasStructuralAnalysis": true
+    },
+    "src/services/api.js": {
+      "filePath": "src/services/api.js",
+      "contentHash": "00905333a864b36f4c621f7948e8ca1984020e129dfbb769e5d0ceabc980a3fa",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "axios",
+          "specifiers": [
+            "axios"
+          ]
+        },
+        {
+          "source": "../config",
+          "specifiers": [
+            "API_URL"
+          ]
+        },
+        {
+          "source": "./auth",
+          "specifiers": [
+            "logout"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "src/services/auth.js": {
+      "filePath": "src/services/auth.js",
+      "contentHash": "79f53cb8585e4b446365b11c8e1ad3d0919ef4d82001da6d722eb90b9cff9ddd",
+      "functions": [
+        {
+          "name": "login",
+          "params": [
+            "username",
+            "password"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "loginPemilikPin",
+          "params": [
+            "pin"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "saveSession",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "getToken",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getRole",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "logout",
+          "params": [],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "getMockProfileStorageKey",
+          "params": [
+            "role"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "getProfile",
+          "params": [],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "updateProfile",
+          "params": [],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./api",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../config",
+          "specifiers": [
+            "USE_MOCK"
+          ]
+        },
+        {
+          "source": "./helpers",
+          "specifiers": [
+            "delay"
+          ]
+        }
+      ],
+      "exports": [
+        "MOCK_OWNER_PIN",
+        "login",
+        "loginPemilikPin",
+        "saveSession",
+        "getToken",
+        "getRole",
+        "logout",
+        "getProfile",
+        "updateProfile"
+      ],
+      "totalLines": 101,
+      "hasStructuralAnalysis": true
+    },
+    "src/services/helpers.js": {
+      "filePath": "src/services/helpers.js",
+      "contentHash": "4e88df157d0f61a2e2390788ecccbc9a99344c4e3385d576bef47211d8a64fc3",
+      "functions": [
+        {
+          "name": "delay",
+          "params": [],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "ambilPesanError",
+          "params": [
+            "err"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "unwrapList",
+          "params": [
+            "payload"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "normalizeProduk",
+          "params": [
+            "item"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "normalizeAdvisor",
+          "params": [
+            "payload"
+          ],
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "delay",
+        "ambilPesanError",
+        "unwrapList",
+        "normalizeProduk",
+        "normalizeAdvisor"
+      ],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "src/services/stok.js": {
+      "filePath": "src/services/stok.js",
+      "contentHash": "6312a7fe6bb0d77a0ff113352b1409ff534c4f18efdadb5bed6b745c9302b719",
+      "functions": [
+        {
+          "name": "getProduk",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "tambahStok",
+          "params": [
+            "menuId",
+            "jumlah"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "createProduk",
+          "params": [],
+          "exported": true,
+          "lineCount": 46
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./api",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../config",
+          "specifiers": [
+            "USE_MOCK"
+          ]
+        },
+        {
+          "source": "./helpers",
+          "specifiers": [
+            "delay",
+            "normalizeProduk",
+            "unwrapList"
+          ]
+        },
+        {
+          "source": "../data/mockData",
+          "specifiers": [
+            "mockProduk"
+          ]
+        }
+      ],
+      "exports": [
+        "getProduk",
+        "tambahStok",
+        "createProduk"
+      ],
+      "totalLines": 74,
+      "hasStructuralAnalysis": true
+    },
+    "src/services/transaksi.js": {
+      "filePath": "src/services/transaksi.js",
+      "contentHash": "552bdb295479e9dd63b6669d03a471d6ebf143f4c2d687d546dd589d4cfba6dc",
+      "functions": [
+        {
+          "name": "getTransaksi",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "createTransaksi",
+          "params": [],
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "resetTransaksi",
+          "params": [
+            "pin"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "deleteTransaksi",
+          "params": [
+            "id",
+            "pin"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "getOmzet",
+          "params": [],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./api",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "../config",
+          "specifiers": [
+            "USE_MOCK"
+          ]
+        },
+        {
+          "source": "./helpers",
+          "specifiers": [
+            "delay",
+            "unwrapList"
+          ]
+        },
+        {
+          "source": "./auth",
+          "specifiers": [
+            "MOCK_OWNER_PIN"
+          ]
+        },
+        {
+          "source": "../data/mockData",
+          "specifiers": [
+            "mockTransaksi",
+            "mockOmzetByPeriode",
+            "mockProduk"
+          ]
+        }
+      ],
+      "exports": [
+        "getTransaksi",
+        "createTransaksi",
+        "resetTransaksi",
+        "deleteTransaksi",
+        "getOmzet"
+      ],
+      "totalLines": 115,
+      "hasStructuralAnalysis": true
+    },
+    "src/utils/format.js": {
+      "filePath": "src/utils/format.js",
+      "contentHash": "25b7feead7a98cce0425303b52ae8ea36372404c11a7d044eab4df7eff39c7c6",
+      "functions": [
+        {
+          "name": "formatRupiah",
+          "params": [
+            "angka"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "formatTanggal",
+          "params": [
+            "iso"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "formatTanggalPendek",
+          "params": [
+            "iso"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "formatRupiah",
+        "formatTanggal",
+        "formatTanggalPendek"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "vite.config.js": {
+      "filePath": "vite.config.js",
+      "contentHash": "e1eefd0ed1639c88d1213884ef760516884db9e168190e223fee6b063ad3e088",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        },
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

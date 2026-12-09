@@ -1,0 +1,689 @@
+{
+  "nodes": [
+    {
+      "id": "file:ai-segoro401/app/security.py",
+      "type": "file",
+      "name": "security.py",
+      "filePath": "ai-segoro401/app/security.py",
+      "summary": "Dependensi keamanan FastAPI untuk memverifikasi header X-API-Key menggunakan perbandingan constant-time.",
+      "tags": [
+        "security",
+        "authentication",
+        "middleware",
+        "api-key"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/app/security.py:require_api_key",
+      "type": "function",
+      "name": "require_api_key",
+      "filePath": "ai-segoro401/app/security.py",
+      "lineRange": [
+        19,
+        24
+      ],
+      "summary": "Memverifikasi header X-API-Key terhadap konfigurasi layanan menggunakan secrets.compare_digest.",
+      "tags": [
+        "security",
+        "authentication",
+        "fastapi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/app/text.py",
+      "type": "file",
+      "name": "text.py",
+      "filePath": "ai-segoro401/app/text.py",
+      "summary": "Utilitas pemformatan angka, mata uang Rupiah, dan teks disclaimer untuk data simulasi maupun data riil.",
+      "tags": [
+        "utility",
+        "formatting",
+        "localization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/app/text.py:disclaimer_for",
+      "type": "function",
+      "name": "disclaimer_for",
+      "filePath": "ai-segoro401/app/text.py",
+      "lineRange": [
+        16,
+        17
+      ],
+      "summary": "Mengembalikan teks disclaimer yang sesuai dengan label data (simulasi atau riil).",
+      "tags": [
+        "utility",
+        "localization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/app/text.py:fmt_int",
+      "type": "function",
+      "name": "fmt_int",
+      "filePath": "ai-segoro401/app/text.py",
+      "lineRange": [
+        20,
+        22
+      ],
+      "summary": "Memformat bilangan bulat dengan pemisah ribuan titik ala Indonesia.",
+      "tags": [
+        "utility",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/app/text.py:fmt_num",
+      "type": "function",
+      "name": "fmt_num",
+      "filePath": "ai-segoro401/app/text.py",
+      "lineRange": [
+        25,
+        30
+      ],
+      "summary": "Memformat angka desimal menggunakan koma desimal dan titik ribuan ala Indonesia.",
+      "tags": [
+        "utility",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/app/text.py:fmt_rupiah",
+      "type": "function",
+      "name": "fmt_rupiah",
+      "filePath": "ai-segoro401/app/text.py",
+      "lineRange": [
+        33,
+        34
+      ],
+      "summary": "Memformat nilai nominal menjadi string mata uang Rupiah (Rp).",
+      "tags": [
+        "utility",
+        "formatting",
+        "currency"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/tests/conftest.py",
+      "type": "file",
+      "name": "conftest.py",
+      "filePath": "ai-segoro401/tests/conftest.py",
+      "summary": "Konfigurasi fixture Pytest bersama untuk memuat dataset simulasi harian, katalog menu, forecaster, dan data kontrak mock.",
+      "tags": [
+        "test",
+        "fixture",
+        "pytest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "type": "file",
+      "name": "test_advisor_and_features.py",
+      "filePath": "ai-segoro401/tests/test_advisor_and_features.py",
+      "summary": "Suite pengujian unit untuk memverifikasi logika restok Smart Stock Advisor dan sifat kausal fitur agar bebas kebocoran data.",
+      "tags": [
+        "test",
+        "unit-test",
+        "advisor",
+        "features"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/tests/test_api.py",
+      "type": "file",
+      "name": "test_api.py",
+      "filePath": "ai-segoro401/tests/test_api.py",
+      "summary": "Suite pengujian integrasi API FastAPI yang memverifikasi kontrak endpoint, validasi payload, autentikasi API key, dan kasus batas stok.",
+      "tags": [
+        "test",
+        "integration-test",
+        "api",
+        "fastapi"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/tests/test_forecaster.py",
+      "type": "file",
+      "name": "test_forecaster.py",
+      "filePath": "ai-segoro401/tests/test_forecaster.py",
+      "summary": "Suite pengujian model forecaster untuk memastikan paritas train/serve, pemilihan tier model, dan akurasi terhadap baseline naif.",
+      "tags": [
+        "test",
+        "ml-test",
+        "forecaster"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:ai-segoro401/tests/test_insight.py",
+      "type": "file",
+      "name": "test_insight.py",
+      "filePath": "ai-segoro401/tests/test_insight.py",
+      "summary": "Suite pengujian menyeluruh untuk modul insight: validasi angka, fallback deterministik, circuit breaker, dan integrasi klien Gemini.",
+      "tags": [
+        "test",
+        "insight",
+        "llm-test",
+        "circuit-breaker"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "class:ai-segoro401/tests/test_insight.py:FakeLLM",
+      "type": "class",
+      "name": "FakeLLM",
+      "filePath": "ai-segoro401/tests/test_insight.py",
+      "lineRange": [
+        42,
+        59
+      ],
+      "summary": "Mock klien LLM untuk menguji alur sukses, retry, fallback, dan circuit breaker pada InsightService.",
+      "tags": [
+        "test",
+        "mock",
+        "llm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:ai-segoro401/training/train.py",
+      "type": "file",
+      "name": "train.py",
+      "filePath": "ai-segoro401/training/train.py",
+      "summary": "Pipeline pelatihan dan evaluasi model prediksi permintaan 3 hari menggunakan rolling-origin cross-validation (LightGBM dan Ridge) serta ekspor artefak joblib.",
+      "tags": [
+        "ml-training",
+        "pipeline",
+        "lightgbm",
+        "evaluation"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:ai-segoro401/training/train.py:make_lgbm",
+      "type": "function",
+      "name": "make_lgbm",
+      "filePath": "ai-segoro401/training/train.py",
+      "lineRange": [
+        64,
+        79
+      ],
+      "summary": "Membangun pipeline regressor LightGBM untuk prediksi rasio permintaan 3 hari.",
+      "tags": [
+        "ml-training",
+        "lightgbm",
+        "factory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/training/train.py:make_ridge",
+      "type": "function",
+      "name": "make_ridge",
+      "filePath": "ai-segoro401/training/train.py",
+      "lineRange": [
+        82,
+        83
+      ],
+      "summary": "Membangun pipeline regresi Ridge dengan StandardScaler sebagai model pembanding.",
+      "tags": [
+        "ml-training",
+        "ridge",
+        "factory"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/training/train.py:load_dataset",
+      "type": "function",
+      "name": "load_dataset",
+      "filePath": "ai-segoro401/training/train.py",
+      "lineRange": [
+        98,
+        110
+      ],
+      "summary": "Memuat dataset agregasi harian CSV dan menyusun fitur serta target tanpa kebocoran data.",
+      "tags": [
+        "ml-training",
+        "data-loader"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/training/train.py:mae",
+      "type": "function",
+      "name": "mae",
+      "filePath": "ai-segoro401/training/train.py",
+      "lineRange": [
+        113,
+        114
+      ],
+      "summary": "Menghitung metrik Mean Absolute Error (MAE) dari array galat.",
+      "tags": [
+        "metrics",
+        "evaluation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/training/train.py:rmse",
+      "type": "function",
+      "name": "rmse",
+      "filePath": "ai-segoro401/training/train.py",
+      "lineRange": [
+        117,
+        118
+      ],
+      "summary": "Menghitung metrik Root Mean Squared Error (RMSE) dari array galat.",
+      "tags": [
+        "metrics",
+        "evaluation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/training/train.py:metrics",
+      "type": "function",
+      "name": "metrics",
+      "filePath": "ai-segoro401/training/train.py",
+      "lineRange": [
+        121,
+        128
+      ],
+      "summary": "Mengembalikan kamus metrik evaluasi MAE dan RMSE antara nilai aktual dan prediksi.",
+      "tags": [
+        "metrics",
+        "evaluation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:ai-segoro401/training/train.py:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "ai-segoro401/training/train.py",
+      "lineRange": [
+        134,
+        391
+      ],
+      "summary": "Menjalankan alur penuh training: rolling-origin CV, evaluasi holdout, kalibrasi interval, dan ekspor artefak joblib.",
+      "tags": [
+        "entry-point",
+        "ml-training",
+        "pipeline"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:ai-segoro401/training/train.py:write_markdown_report",
+      "type": "function",
+      "name": "write_markdown_report",
+      "filePath": "ai-segoro401/training/train.py",
+      "lineRange": [
+        394,
+        445
+      ],
+      "summary": "Menulis laporan hasil evaluasi CV dan holdout model ke dalam berkas Markdown.",
+      "tags": [
+        "reporting",
+        "markdown",
+        "ml-training"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:ai-segoro401/app/security.py",
+      "target": "function:ai-segoro401/app/security.py:require_api_key",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/app/security.py",
+      "target": "function:ai-segoro401/app/security.py:require_api_key",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/app/text.py",
+      "target": "function:ai-segoro401/app/text.py:disclaimer_for",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/app/text.py",
+      "target": "function:ai-segoro401/app/text.py:disclaimer_for",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/app/text.py",
+      "target": "function:ai-segoro401/app/text.py:fmt_int",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/app/text.py",
+      "target": "function:ai-segoro401/app/text.py:fmt_int",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/app/text.py",
+      "target": "function:ai-segoro401/app/text.py:fmt_num",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/app/text.py",
+      "target": "function:ai-segoro401/app/text.py:fmt_num",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/app/text.py",
+      "target": "function:ai-segoro401/app/text.py:fmt_rupiah",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/app/text.py",
+      "target": "function:ai-segoro401/app/text.py:fmt_rupiah",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "class:ai-segoro401/tests/test_insight.py:FakeLLM",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "class:ai-segoro401/tests/test_insight.py:FakeLLM",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:make_lgbm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:make_lgbm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:make_ridge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:make_ridge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:load_dataset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:load_dataset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:mae",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:mae",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:rmse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:rmse",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:metrics",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:metrics",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:main",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:write_markdown_report",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "function:ai-segoro401/training/train.py:write_markdown_report",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:ai-segoro401/app/security.py",
+      "target": "file:ai-segoro401/app/errors.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "target": "file:ai-segoro401/app/__init__.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "target": "file:ai-segoro401/app/advisor.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_advisor_and_features.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_api.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_api.py",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_api.py",
+      "target": "file:ai-segoro401/tests/conftest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_forecaster.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_forecaster.py",
+      "target": "file:ai-segoro401/app/forecaster.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_forecaster.py",
+      "target": "file:ai-segoro401/tests/conftest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/config.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/facts.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/fallback.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/llm.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/service.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/insight/validator.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/app/main.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/tests/test_insight.py",
+      "target": "file:ai-segoro401/tests/conftest.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:ai-segoro401/training/train.py",
+      "target": "file:ai-segoro401/app/features.py",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:ai-segoro401/training/train.py:main",
+      "target": "function:ai-segoro401/app/features.py:build_features",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:ai-segoro401/training/train.py:main",
+      "target": "function:ai-segoro401/app/features.py:add_targets",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

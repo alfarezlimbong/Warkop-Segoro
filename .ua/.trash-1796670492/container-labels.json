@@ -1,0 +1,217 @@
+[
+  {
+    "layerId": "layer:ui",
+    "labels": [
+      {
+        "name": "Inisialisasi dan Gaya Global",
+        "nodeIds": [
+          "file:index.html",
+          "file:src/main.jsx",
+          "file:src/App.jsx",
+          "file:src/index.css"
+        ]
+      },
+      {
+        "name": "Autentikasi dan Proteksi Rute",
+        "nodeIds": [
+          "file:src/pages/Login.jsx",
+          "file:src/routes/ProtectedRoute.jsx"
+        ]
+      },
+      {
+        "name": "Kasir dan Riwayat Transaksi",
+        "nodeIds": [
+          "file:src/pages/POS.jsx",
+          "file:src/pages/Riwayat.jsx",
+          "file:src/components/MenuIllustration.jsx"
+        ]
+      },
+      {
+        "name": "Dashboard dan Laporan Omzet",
+        "nodeIds": [
+          "file:src/pages/Dashboard.jsx",
+          "file:src/pages/Omzet.jsx",
+          "file:src/components/OmzetChart.jsx"
+        ]
+      },
+      {
+        "name": "Manajemen Stok dan Advisor",
+        "nodeIds": [
+          "file:src/pages/Stok.jsx",
+          "file:src/pages/StockAdvisor.jsx"
+        ]
+      },
+      {
+        "name": "Tata Letak dan Navigasi",
+        "nodeIds": [
+          "file:src/components/layout.jsx",
+          "file:src/components/BottomNav.jsx"
+        ]
+      },
+      {
+        "name": "Notifikasi dan Status UI",
+        "nodeIds": [
+          "file:src/components/Toast.jsx",
+          "file:src/components/toastContext.js",
+          "file:src/components/Skeleton.jsx",
+          "file:src/components/SimulasiBadge.jsx"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:frontend-services",
+    "labels": [
+      {
+        "name": "Klien HTTP dan Autentikasi",
+        "nodeIds": [
+          "file:src/config.js",
+          "file:src/services/api.js",
+          "file:src/services/auth.js"
+        ]
+      },
+      {
+        "name": "Layanan API Bisnis",
+        "nodeIds": [
+          "file:src/services/transaksi.js",
+          "file:src/services/stok.js",
+          "file:src/services/advisor.js"
+        ]
+      },
+      {
+        "name": "Utilitas dan Data Simulasi",
+        "nodeIds": [
+          "file:src/services/helpers.js",
+          "file:src/data/mockData.js",
+          "file:src/utils/format.js"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:backend-api",
+    "labels": [
+      {
+        "name": "Server dan Koneksi Database",
+        "nodeIds": [
+          "file:backend-segoro401/src/server.js",
+          "file:backend-segoro401/src/config/db.js",
+          "file:backend-segoro401/src/seedUsers.js"
+        ]
+      },
+      {
+        "name": "Autentikasi dan Middleware JWT",
+        "nodeIds": [
+          "file:backend-segoro401/src/middleware/authMiddleware.js",
+          "file:backend-segoro401/src/routes/authRoutes.js",
+          "file:backend-segoro401/src/controllers/authController.js"
+        ]
+      },
+      {
+        "name": "Transaksi dan Laporan Omzet",
+        "nodeIds": [
+          "file:backend-segoro401/src/routes/transactionRoutes.js",
+          "file:backend-segoro401/src/controllers/transactionController.js",
+          "file:backend-segoro401/src/routes/reportRoutes.js",
+          "file:backend-segoro401/src/controllers/reportController.js"
+        ]
+      },
+      {
+        "name": "Manajemen Produk dan Stok",
+        "nodeIds": [
+          "file:backend-segoro401/src/routes/productRoutes.js",
+          "file:backend-segoro401/src/controllers/productController.js",
+          "file:backend-segoro401/src/routes/stockRoutes.js",
+          "file:backend-segoro401/src/controllers/stockController.js"
+        ]
+      },
+      {
+        "name": "Integrasi Stock Advisor",
+        "nodeIds": [
+          "file:backend-segoro401/src/routes/advisorRoutes.js",
+          "file:backend-segoro401/src/controllers/advisorController.js"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:ai-service",
+    "labels": [
+      {
+        "name": "API FastAPI dan Keamanan",
+        "nodeIds": [
+          "file:ai-segoro401/app/__init__.py",
+          "file:ai-segoro401/app/main.py",
+          "file:ai-segoro401/app/config.py",
+          "file:ai-segoro401/app/errors.py",
+          "file:ai-segoro401/app/schemas.py",
+          "file:ai-segoro401/app/security.py"
+        ]
+      },
+      {
+        "name": "Peramalan dan Penasihat Stok",
+        "nodeIds": [
+          "file:ai-segoro401/app/forecaster.py",
+          "file:ai-segoro401/app/features.py",
+          "file:ai-segoro401/app/catalog.py",
+          "file:ai-segoro401/app/advisor.py"
+        ]
+      },
+      {
+        "name": "Orkestrasi LLM dan Prompt",
+        "nodeIds": [
+          "file:ai-segoro401/app/insight/__init__.py",
+          "file:ai-segoro401/app/insight/service.py",
+          "file:ai-segoro401/app/insight/llm.py",
+          "file:ai-segoro401/app/insight/prompt.py"
+        ]
+      },
+      {
+        "name": "Validasi Fakta dan Fallback",
+        "nodeIds": [
+          "file:ai-segoro401/app/insight/facts.py",
+          "file:ai-segoro401/app/insight/validator.py",
+          "file:ai-segoro401/app/insight/fallback.py",
+          "file:ai-segoro401/app/insight/render.py",
+          "file:ai-segoro401/app/text.py"
+        ]
+      },
+      {
+        "name": "Pelatihan dan Artefak Model",
+        "nodeIds": [
+          "file:ai-segoro401/training/__init__.py",
+          "file:ai-segoro401/training/train.py",
+          "file:ai-segoro401/models/demand_model.joblib"
+        ]
+      },
+      {
+        "name": "Skrip Demo dan Referensi",
+        "nodeIds": [
+          "file:ai-segoro401/scripts/__init__.py",
+          "file:ai-segoro401/scripts/demo_client.py",
+          "file:ai-segoro401/reference_ds/fallback_insight_ds_original.py"
+        ]
+      }
+    ]
+  },
+  {
+    "layerId": "layer:data",
+    "labels": []
+  },
+  {
+    "layerId": "layer:test",
+    "labels": []
+  },
+  {
+    "layerId": "layer:infrastructure",
+    "labels": []
+  },
+  {
+    "layerId": "layer:config",
+    "labels": []
+  },
+  {
+    "layerId": "layer:documentation",
+    "labels": []
+  }
+]

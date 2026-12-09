@@ -1,0 +1,10 @@
+{
+  "batchImportData": {
+    "ai-segoro401/.env.example": [],
+    "ai-segoro401/README.md": [],
+    "ai-segoro401/render.yaml": [],
+    "ai-segoro401/requirements-dev.txt": [],
+    "ai-segoro401/requirements.txt": []
+  },
+  "neighborMap": {}
+}

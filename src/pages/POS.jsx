@@ -1,27 +1,24 @@
 import { useEffect, useMemo, useState } from "react";
-import { NavLink, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import BottomNav from "../components/BottomNav";
 import MenuIllustration from "../components/MenuIllustration";
+import QrisDinamisModal from "../components/QrisDinamisModal";
 import Skeleton from "../components/Skeleton";
+import StrukModal from "../components/StrukModal";
 import { useToast } from "../components/toastContext";
-import { getRole, logout } from "../services/auth";
+import { getProfile, getRole, logout, updateProfile } from "../services/auth";
 import { getProduk } from "../services/stok";
 import { createTransaksi } from "../services/transaksi";
 import { ambilPesanError } from "../services/helpers";
-import { formatRupiah, formatTanggal } from "../utils/format";
-
-const DRAWER_MENU_PEMILIK = [
-  { to: "/pos", label: "Kasir (Beranda)" },
-  { to: "/dashboard", label: "Ringkasan & Orderan" },
-  { to: "/riwayat", label: "Riwayat & Reset Histori" },
-  { to: "/stok", label: "Manajemen Stok" },
-  { to: "/omzet", label: "Laporan Omzet" },
-  { to: "/stock-advisor", label: "Smart Stock Advisor" },
-];
-
-const DRAWER_MENU_KASIR = [{ to: "/pos", label: "Kasir" }];
+import { formatRupiah } from "../utils/format";
 
 const NOMINAL_CEPAT = [10000, 20000, 50000, 100000];
+
+function getInisial(nama) {
+  const parts = String(nama || "P").trim().split(/\s+/);
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
 
 export default function POS() {
   const [produk, setProduk] = useState([]);
@@ -33,11 +30,18 @@ export default function POS() {
   const [modeTampilan, setModeTampilan] = useState("grid"); // "grid" | "list"
   const [keranjang, setKeranjang] = useState([]); // [{ menu_id, nama, harga, qty, unit }]
 
+  // Sidebar khusus halaman Kasir: hanya Profil & Keluar (berlaku untuk pemilik & kasir)
   const [drawerBuka, setDrawerBuka] = useState(false);
+  const [profile, setProfile] = useState(null);
+  const [editProfilBuka, setEditProfilBuka] = useState(false);
+  const [namaProfilInput, setNamaProfilInput] = useState("");
+  const [menyimpanProfil, setMenyimpanProfil] = useState(false);
+
   const [cartMobileBuka, setCartMobileBuka] = useState(false);
 
-  // Modal Pembayaran
+  // Modal Pembayaran & QRIS Dinamis
   const [bayarModalBuka, setBayarModalBuka] = useState(false);
+  const [qrisModalBuka, setQrisModalBuka] = useState(false);
   const [metodeBayar, setMetodeBayar] = useState("Tunai");
   const [uangBayar, setUangBayar] = useState("");
   const [menyimpan, setMenyimpan] = useState(false);
@@ -47,7 +51,6 @@ export default function POS() {
 
   const navigate = useNavigate();
   const role = getRole();
-  const drawerMenu = role === "pemilik" ? DRAWER_MENU_PEMILIK : DRAWER_MENU_KASIR;
   const { showToast } = useToast();
 
   async function muatProduk() {
@@ -64,10 +67,19 @@ export default function POS() {
 
   useEffect(() => {
     let aktif = true;
-    getProduk()
-      .then((data) => {
+    Promise.all([
+      getProduk(),
+      getProfile().catch(() => ({
+        nama: role === "pemilik" ? "Pemilik Segoro 401" : "Kasir Segoro 401",
+        username: role || "kasir",
+        role: role || "kasir",
+      })),
+    ])
+      .then(([dataProduk, dataProfil]) => {
         if (!aktif) return;
-        setProduk(data);
+        setProduk(dataProduk);
+        setProfile(dataProfil);
+        setNamaProfilInput(dataProfil?.nama || "");
         setError("");
       })
       .catch((err) => {
@@ -80,7 +92,7 @@ export default function POS() {
     return () => {
       aktif = false;
     };
-  }, []);
+  }, [role]);
 
   const kategoriList = useMemo(
     () => ["Semua", ...new Set(produk.map((p) => p.category))],
@@ -109,7 +121,7 @@ export default function POS() {
 
   function tambahKeKeranjang(p) {
     if (p.current_stock <= 0) {
-      showToast(`Stok ${p.menu_name} sedang habis.`, "warning");
+      showToast(`Stok ${p.menu_name} sedang kosong.`, "warning");
       return;
     }
     const existing = keranjang.find((item) => item.menu_id === p.menu_id);
@@ -185,13 +197,7 @@ export default function POS() {
     keranjang.length > 0 &&
     (metodeBayar === "QRIS Dinamis" || (Number.isFinite(nominalBayarNum) && nominalBayarNum >= totalHarga));
 
-  async function prosesPembayaran(e) {
-    e.preventDefault();
-    if (!bayarValid) {
-      showToast("Nominal uang bayar masih kurang dari total pesanan.", "error");
-      return;
-    }
-
+  async function simpanTransaksiBayar() {
     setMenyimpan(true);
     try {
       const trx = await createTransaksi({
@@ -209,10 +215,11 @@ export default function POS() {
 
       setKeranjang([]);
       setBayarModalBuka(false);
+      setQrisModalBuka(false);
       setCartMobileBuka(false);
       setStrukSelesai(trx);
       showToast("Transaksi berhasil disimpan!", "success");
-      await muatProduk(); // refresh stok terbaru
+      await muatProduk();
     } catch (err) {
       showToast(ambilPesanError(err), "error");
     } finally {
@@ -220,10 +227,47 @@ export default function POS() {
     }
   }
 
+  async function handleKonfirmasiBayar(e) {
+    e.preventDefault();
+    if (!bayarValid) {
+      showToast("Nominal uang bayar masih kurang dari total pesanan.", "error");
+      return;
+    }
+
+    // Jika metode QRIS Dinamis, munculkan tampilan QRIS Dinamis saat Konfirmasi Bayar ditekan
+    if (metodeBayar === "QRIS Dinamis") {
+      setBayarModalBuka(false);
+      setQrisModalBuka(true);
+      return;
+    }
+
+    await simpanTransaksiBayar();
+  }
+
+  async function handleSimpanProfil(e) {
+    e.preventDefault();
+    setMenyimpanProfil(true);
+    try {
+      const updated = await updateProfile({ nama: namaProfilInput });
+      setProfile(updated);
+      setEditProfilBuka(false);
+      showToast("Profil berhasil diperbarui.", "success");
+    } catch (err) {
+      showToast(ambilPesanError(err), "error");
+    } finally {
+      setMenyimpanProfil(false);
+    }
+  }
+
   function handleLogout() {
     logout();
     navigate("/login");
   }
+
+  const namaTampil =
+    profile?.nama || (role === "pemilik" ? "Pemilik Segoro 401" : "Kasir Segoro 401");
+  const usernameTampil = profile?.username || role || "pengguna";
+  const labelRole = (profile?.role || role) === "pemilik" ? "Pemilik" : "Kasir";
 
   return (
     <div className="pos-shell">
@@ -233,9 +277,13 @@ export default function POS() {
           <button
             type="button"
             className="pos-icon-btn"
-            onClick={() => setDrawerBuka(true)}
-            aria-label="Buka menu navigasi"
-            title="Menu"
+            onClick={() => {
+              setNamaProfilInput(namaTampil);
+              setEditProfilBuka(false);
+              setDrawerBuka(true);
+            }}
+            aria-label="Buka sidebar profil dan keluar"
+            title="Profil & Keluar"
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
               <line x1="3" y1="6" x2="21" y2="6" />
@@ -315,7 +363,7 @@ export default function POS() {
           </button>
         </div>
 
-        {/* CHIP KATEGORI CEPAT (RAMAH SENTUH TABLET) */}
+        {/* CHIP KATEGORI CEPAT */}
         <div className="pos-cat-chips">
           {kategoriList.map((k) => (
             <button
@@ -370,7 +418,7 @@ export default function POS() {
                           habis ? "pill-habis" : menipis ? "pill-tipis" : "pill-aman"
                         }`}
                       >
-                        {habis ? "Habis" : `Stok ${p.current_stock}`}
+                        {habis ? "Kosong" : `Stok ${p.current_stock}`}
                       </span>
                     </div>
 
@@ -502,43 +550,100 @@ export default function POS() {
         </div>
       </aside>
 
-      {/* DRAWER NAVIGASI HAMBURGER */}
+      {/* SIDEBAR KHUSUS KASIR: HANYA PROFIL DAN KELUAR */}
       {drawerBuka && (
         <div className="pos-drawer-backdrop" onClick={() => setDrawerBuka(false)}>
           <div className="pos-drawer" onClick={(e) => e.stopPropagation()}>
             <div className="pos-drawer-head">
               <div>
-                <strong>Warung Segoro 401</strong>
-                <span className="pos-drawer-role">
-                  {role === "pemilik" ? "Mode Pemilik" : "Mode Kasir"}
-                </span>
+                <strong>Akun Pengguna</strong>
+                <span className="pos-drawer-role">Warung Kopi Segoro 401</span>
               </div>
               <button
                 type="button"
                 className="pos-icon-btn"
                 onClick={() => setDrawerBuka(false)}
-                aria-label="Tutup menu"
+                aria-label="Tutup sidebar"
               >
                 ✕
               </button>
             </div>
 
-            <nav className="pos-drawer-nav">
-              {drawerMenu.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className="pos-drawer-link"
-                  onClick={() => setDrawerBuka(false)}
+            <div className="sidebar-profile-body">
+              <div className="sidebar-profile-card">
+                <div className="sidebar-avatar">{getInisial(namaTampil)}</div>
+                <div className="sidebar-profile-meta">
+                  <strong className="sidebar-profile-name">{namaTampil}</strong>
+                  <span className="sidebar-profile-user">@{usernameTampil}</span>
+                  <span className="sidebar-role-badge">{labelRole}</span>
+                </div>
+              </div>
+
+              {!editProfilBuka ? (
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  style={{ width: "100%" }}
+                  onClick={() => {
+                    setNamaProfilInput(namaTampil);
+                    setEditProfilBuka(true);
+                  }}
                 >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
+                  Ubah Nama Profil
+                </button>
+              ) : (
+                <form className="sidebar-profile-form" onSubmit={handleSimpanProfil}>
+                  <div className="login-field" style={{ marginBottom: 10 }}>
+                    <label htmlFor="sidebar-nama-profil">Nama Tampilan</label>
+                    <input
+                      id="sidebar-nama-profil"
+                      value={namaProfilInput}
+                      onChange={(e) => setNamaProfilInput(e.target.value)}
+                      placeholder="Masukkan nama tampilan"
+                      required
+                      autoFocus
+                    />
+                  </div>
+                  <div className="struk-actions" style={{ marginTop: 0 }}>
+                    <button
+                      type="button"
+                      className="btn-ghost"
+                      onClick={() => setEditProfilBuka(false)}
+                      disabled={menyimpanProfil}
+                    >
+                      Batal
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={menyimpanProfil || !namaProfilInput.trim()}
+                    >
+                      {menyimpanProfil ? "Menyimpan..." : "Simpan"}
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
 
             <div className="pos-drawer-foot">
-              <button type="button" className="btn-ghost" onClick={handleLogout} style={{ width: "100%" }}>
-                Keluar Akun
+              <button
+                type="button"
+                className="btn-danger-outline sidebar-logout-btn"
+                onClick={handleLogout}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  style={{ width: 18, height: 18 }}
+                >
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                <span>Keluar</span>
               </button>
             </div>
           </div>
@@ -550,7 +655,7 @@ export default function POS() {
         <div className="modal-backdrop" onClick={() => !menyimpan && setBayarModalBuka(false)}>
           <form
             className="modal-card pay-modal"
-            onSubmit={prosesPembayaran}
+            onSubmit={handleKonfirmasiBayar}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="pay-modal-head">
@@ -617,7 +722,8 @@ export default function POS() {
             ) : (
               <div className="pay-qris-box">
                 <p style={{ margin: 0 }}>
-                  Pastikan pelanggan sudah menyelesaikan pembayaran <strong>QRIS</strong> sebesar{" "}
+                  Tekan <strong>Konfirmasi Bayar</strong> untuk memunculkan kode{" "}
+                  <strong>QRIS Dinamis</strong> dengan nominal otomatis{" "}
                   <strong>{formatRupiah(totalHarga)}</strong>.
                 </p>
               </div>
@@ -640,60 +746,29 @@ export default function POS() {
         </div>
       )}
 
-      {/* MODAL STRUK TRANSAKSI SELESAI */}
-      {strukSelesai && (
-        <div className="modal-backdrop" onClick={() => setStrukSelesai(null)}>
-          <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="struk-header">
-              <h3>Warung Kopi Segoro 401</h3>
-              <p className="catatan" style={{ margin: 0 }}>
-                {strukSelesai.id} · {formatTanggal(strukSelesai.tanggal)}
-              </p>
-            </div>
-
-            <ul className="struk-items">
-              {strukSelesai.items.map((item, idx) => (
-                <li key={`${strukSelesai.id}-${idx}`} className="struk-row">
-                  <span>
-                    {item.qty}× {item.nama}
-                  </span>
-                  <span>{formatRupiah(item.qty * item.harga)}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="struk-totals">
-              <div className="struk-row">
-                <span>Metode</span>
-                <strong>{strukSelesai.payment_method || "Tunai"}</strong>
-              </div>
-              <div className="struk-row">
-                <span>Total</span>
-                <strong>{formatRupiah(strukSelesai.total)}</strong>
-              </div>
-              <div className="struk-row">
-                <span>Bayar</span>
-                <span>{formatRupiah(strukSelesai.bayar)}</span>
-              </div>
-              <div className="struk-row">
-                <span>Kembalian</span>
-                <strong>{formatRupiah(strukSelesai.kembalian)}</strong>
-              </div>
-            </div>
-
-            <div className="struk-actions">
-              <button type="button" className="btn-ghost" onClick={() => window.print()}>
-                Cetak Struk
-              </button>
-              <button type="button" onClick={() => setStrukSelesai(null)}>
-                Transaksi Baru
-              </button>
-            </div>
-          </div>
-        </div>
+      {/* MODAL QRIS DINAMIS SAAT KONFIRMASI BAYAR DITEKAN */}
+      {qrisModalBuka && (
+        <QrisDinamisModal
+          amount={totalHarga}
+          menyimpan={menyimpan}
+          onBack={() => {
+            setQrisModalBuka(false);
+            setBayarModalBuka(true);
+          }}
+          onConfirmPaid={simpanTransaksiBayar}
+        />
       )}
+
+      {/* MODAL STRUK TRANSAKSI SELESAI */}
+      <StrukModal
+        trx={strukSelesai}
+        onClose={() => setStrukSelesai(null)}
+        closeLabel="Transaksi Baru"
+        closeFirst={false}
+      />
+
       {/* NAVIGASI BAWAH SERAGAM DENGAN HALAMAN LAINNYA */}
-      <BottomNav alwaysVisible />
+      <BottomNav />
     </div>
   );
 }

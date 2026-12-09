@@ -1,0 +1,42 @@
+{
+  "projectRoot": "c:/frontend-segoro3/frontend-segoro",
+  "batchFiles": [
+    {
+      "path": "ai-segoro401/.env.example",
+      "language": "config",
+      "sizeLines": 17,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/README.md",
+      "language": "markdown",
+      "sizeLines": 95,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/render.yaml",
+      "language": "yaml",
+      "sizeLines": 20,
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/requirements-dev.txt",
+      "language": "txt",
+      "sizeLines": 2,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/requirements.txt",
+      "language": "txt",
+      "sizeLines": 9,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "ai-segoro401/.env.example": [],
+    "ai-segoro401/README.md": [],
+    "ai-segoro401/render.yaml": [],
+    "ai-segoro401/requirements-dev.txt": [],
+    "ai-segoro401/requirements.txt": []
+  }
+}

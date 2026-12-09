@@ -1,0 +1,21 @@
+{
+  "projectRoot": "c:/frontend-segoro3/frontend-segoro",
+  "batchFiles": [
+    {
+      "path": "ai-segoro401/.dockerignore",
+      "language": "unknown",
+      "sizeLines": 12,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "ai-segoro401/Dockerfile",
+      "language": "dockerfile",
+      "sizeLines": 23,
+      "fileCategory": "infra"
+    }
+  ],
+  "batchImportData": {
+    "ai-segoro401/.dockerignore": [],
+    "ai-segoro401/Dockerfile": []
+  }
+}

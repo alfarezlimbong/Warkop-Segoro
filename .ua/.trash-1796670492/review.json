@@ -1,0 +1,44 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'config:ai-segoro401/tests/fixtures/ae_edge_cases.json' has no edges (orphan)",
+    "Node 'config:ai-segoro401/tests/fixtures/mock_ae_response.json' has no edges (orphan)",
+    "Node 'config:ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json' has no edges (orphan)",
+    "Node 'config:.ua/config.json' has no edges (orphan)",
+    "Node 'document:LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx' has no edges (orphan)",
+    "Node 'file:ai-segoro401/app/insight/__init__.py' has no edges (orphan)",
+    "Node 'table:ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv' has no edges (orphan)",
+    "Node 'file:ai-segoro401/scripts/__init__.py' has no edges (orphan)",
+    "Node 'file:ai-segoro401/tests/__init__.py' has no edges (orphan)",
+    "Node 'file:ai-segoro401/training/__init__.py' has no edges (orphan)",
+    "Node 'file:vite.config.js' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 273,
+    "totalEdges": 614,
+    "totalLayers": 9,
+    "tourSteps": 10,
+    "nodeTypes": {
+      "file": 78,
+      "function": 128,
+      "class": 30,
+      "service": 3,
+      "config": 17,
+      "document": 8,
+      "table": 9
+    },
+    "edgeTypes": {
+      "contains": 165,
+      "exports": 148,
+      "imports": 156,
+      "calls": 89,
+      "tested_by": 10,
+      "inherits": 15,
+      "related": 5,
+      "deploys": 1,
+      "depends_on": 4,
+      "configures": 8,
+      "documents": 13
+    }
+  }
+}

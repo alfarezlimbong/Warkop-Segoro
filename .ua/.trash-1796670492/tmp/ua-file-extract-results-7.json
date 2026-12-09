@@ -1,0 +1,244 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 5
+    }
+  },
+  "results": [
+    {
+      "path": "ai-segoro401/docs/API_CONTRACT.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 107,
+      "nonEmptyLines": 90,
+      "sections": [
+        {
+          "heading": "Kontrak API AE ⇄ FS (Layanan AI Warkop Segoro 401)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Prinsip integrasi (baca dulu)",
+          "level": 2,
+          "line": 5
+        },
+        {
+          "heading": "2. Autentikasi",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "3. Endpoint",
+          "level": 2,
+          "line": 17
+        },
+        {
+          "heading": "3.1 `POST /api/v1/recommend`",
+          "level": 3,
+          "line": 28
+        },
+        {
+          "heading": "3.2 `POST /api/v1/predict` (satu menu)",
+          "level": 3,
+          "line": 73
+        },
+        {
+          "heading": "3.3 `POST /api/v1/insight`",
+          "level": 3,
+          "line": 77
+        },
+        {
+          "heading": "4. Format error (seragam)",
+          "level": 2,
+          "line": 89
+        },
+        {
+          "heading": "5. Pemetaan skenario DS (`contracts/ae_edge_cases.json`)",
+          "level": 2,
+          "line": 106
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "ai-segoro401/docs/DEPLOY.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 43,
+      "nonEmptyLines": 35,
+      "sections": [
+        {
+          "heading": "Panduan Deploy Layanan AI",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Render (instance gratis, Docker)",
+          "level": 2,
+          "line": 9
+        },
+        {
+          "heading": "2. Demo sementara dari laptop (cadangan)",
+          "level": 2,
+          "line": 21
+        },
+        {
+          "heading": "3. Variabel lingkungan",
+          "level": 2,
+          "line": 28
+        },
+        {
+          "heading": "4. Catatan operasional",
+          "level": 2,
+          "line": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "ai-segoro401/docs/PANDUAN_FS.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 105,
+      "nonEmptyLines": 88,
+      "sections": [
+        {
+          "heading": "Panduan untuk Tim Full-Stack: Deploy & Integrasi Layanan AI",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "1. Apa ini?",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "2. Deploy (± 15 menit)",
+          "level": 2,
+          "line": 11
+        },
+        {
+          "heading": "Cek berhasil (Definition of Done)",
+          "level": 3,
+          "line": 30
+        },
+        {
+          "heading": "3. Memanggil dari backend",
+          "level": 2,
+          "line": 40
+        },
+        {
+          "heading": "3.1 Rekomendasi restok: `POST /api/v1/recommend`",
+          "level": 3,
+          "line": 43
+        },
+        {
+          "heading": "3.2 Penjelasan AI: `POST /api/v1/insight`",
+          "level": 3,
+          "line": 81
+        },
+        {
+          "heading": "4. Error & penanganan",
+          "level": 2,
+          "line": 85
+        },
+        {
+          "heading": "5. Masalah umum",
+          "level": 2,
+          "line": 98
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 9
+      }
+    },
+    {
+      "path": "ai-segoro401/docs/laporan_pengujian.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 50,
+      "nonEmptyLines": 40,
+      "sections": [
+        {
+          "heading": "Laporan Pengujian Modul AI (AE)",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "A. Pemetaan ke Rencana Pengujian PDF (Bagian F)",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "B. Pengujian tambahan (kualitas model & keamanan)",
+          "level": 2,
+          "line": 18
+        },
+        {
+          "heading": "C. Yang BELUM diuji (jujur)",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "D. Uji live Gemini (manual, 6 Des 2026, server uvicorn nyata + `scripts/demo_client.py`)",
+          "level": 2,
+          "line": 39
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 5
+      }
+    },
+    {
+      "path": "ai-segoro401/docs/model_report.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 41,
+      "nonEmptyLines": 34,
+      "sections": [
+        {
+          "heading": "Laporan Evaluasi Model (dibuat otomatis oleh `training/train.py`)",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    }
+  ]
+}

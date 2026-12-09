@@ -1,0 +1,545 @@
+{
+  "projectRoot": "c:/frontend-segoro3/frontend-segoro",
+  "files": [
+    {
+      "path": ".oxlintrc.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/config.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "LOGBOOK_ASAH_2026_Kiel_Alfarez_Limbong.docx",
+      "language": "docx",
+      "fileCategory": "code"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/.dockerignore",
+      "language": "unknown",
+      "fileCategory": "infra"
+    },
+    {
+      "path": "ai-segoro401/.env.example",
+      "language": "config",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/Dockerfile",
+      "language": "dockerfile",
+      "fileCategory": "infra"
+    },
+    {
+      "path": "ai-segoro401/README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/app/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/advisor.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/catalog.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/config.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/errors.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/features.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/forecaster.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/insight/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/insight/facts.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/insight/fallback.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/insight/llm.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/insight/prompt.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/insight/render.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/insight/service.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/insight/validator.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/main.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/schemas.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/security.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/app/text.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/data/simulasi_agregasi_harian_ae_warkop_segoro401.csv",
+      "language": "csv",
+      "fileCategory": "data"
+    },
+    {
+      "path": "ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv",
+      "language": "csv",
+      "fileCategory": "data"
+    },
+    {
+      "path": "ai-segoro401/docs/API_CONTRACT.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/docs/DEPLOY.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/docs/PANDUAN_FS.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/docs/laporan_pengujian.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/docs/model_report.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/models/demand_model.joblib",
+      "language": "joblib",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/models/metrics.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/reference_ds/ae_edge_cases.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/reference_ds/data_contract_summary.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/reference_ds/fallback_insight_ds_original.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/reference_ds/mock_ae_response.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/render.yaml",
+      "language": "yaml",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/requirements-dev.txt",
+      "language": "txt",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/requirements.txt",
+      "language": "txt",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "ai-segoro401/scripts/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/scripts/demo_client.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/tests/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/tests/conftest.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/tests/fixtures/ae_edge_cases.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/tests/fixtures/mock_ae_response.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/tests/fixtures/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "ai-segoro401/tests/test_advisor_and_features.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/tests/test_api.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/tests/test_forecaster.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/tests/test_insight.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/training/__init__.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "ai-segoro401/training/train.py",
+      "language": "python",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/.env.example",
+      "language": "config",
+      "fileCategory": "config"
+    },
+    {
+      "path": "backend-segoro401/database/schema.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "backend-segoro401/database/seed_demo_history.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "backend-segoro401/src/config/db.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/advisorController.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/authController.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/productController.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/reportController.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/stockController.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/controllers/transactionController.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/middleware/authMiddleware.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/advisorRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/authRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/productRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/reportRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/stockRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/routes/transactionRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/seedUsers.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "backend-segoro401/src/server.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "index.html",
+      "language": "html",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/App.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/BottomNav.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/MenuIllustration.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/OmzetChart.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/SimulasiBadge.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Skeleton.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Toast.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/layout.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/toastContext.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/config.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/data/mockData.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/index.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "src/main.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/pages/Dashboard.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/pages/Login.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/pages/Omzet.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/pages/POS.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/pages/Riwayat.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/pages/StockAdvisor.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/pages/Stok.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/ProtectedRoute.jsx",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/services/advisor.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/services/api.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/services/auth.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/services/helpers.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/services/stok.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/services/transaksi.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/utils/format.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "vite.config.js",
+      "language": "javascript",
+      "fileCategory": "code"
+    }
+  ]
+}

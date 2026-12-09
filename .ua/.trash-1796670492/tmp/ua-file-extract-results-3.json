@@ -1,0 +1,2378 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 17,
+  "filesSkipped": [],
+  "filesUnreadable": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 17,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 17,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "backend-segoro401/database/seed_demo_history.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 38,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/config/db.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 18,
+      "nonEmptyLines": 14,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/controllers/advisorController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 269,
+      "nonEmptyLines": 235,
+      "functions": [
+        {
+          "name": "buildBaselinePayload",
+          "startLine": 4,
+          "endLine": 130,
+          "params": []
+        },
+        {
+          "name": "aiFetch",
+          "startLine": 142,
+          "endLine": 158,
+          "params": [
+            "path"
+          ]
+        },
+        {
+          "name": "pad",
+          "startLine": 160,
+          "endLine": 160,
+          "params": [
+            "n"
+          ]
+        },
+        {
+          "name": "toYmd",
+          "startLine": 161,
+          "endLine": 161,
+          "params": [
+            "d"
+          ]
+        },
+        {
+          "name": "buildAiPayload",
+          "startLine": 163,
+          "endLine": 215,
+          "params": []
+        },
+        {
+          "name": "getRecommendations",
+          "startLine": 217,
+          "endLine": 265,
+          "params": [
+            "req",
+            "res"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "db.query",
+          "lineNumber": 7
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "products.map",
+          "lineNumber": 35
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "Number",
+          "lineNumber": 36
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "Number",
+          "lineNumber": 37
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "Number",
+          "lineNumber": 38
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "Number",
+          "lineNumber": 39
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "Math.max",
+          "lineNumber": 48
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "Math.ceil",
+          "lineNumber": 50
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "String",
+          "lineNumber": 62
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "Number",
+          "lineNumber": 69
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "predictedQty.toFixed",
+          "lineNumber": 69
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "predictedQty.toFixed",
+          "lineNumber": 73
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "recommendations.filter",
+          "lineNumber": 78
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "recommendations.filter",
+          "lineNumber": 82
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "recommendations.filter",
+          "lineNumber": 86
+        },
+        {
+          "caller": "buildBaselinePayload",
+          "callee": "recommendations.reduce",
+          "lineNumber": 90
+        },
+        {
+          "caller": "aiFetch",
+          "callee": "fetch",
+          "lineNumber": 143
+        },
+        {
+          "caller": "aiFetch",
+          "callee": "AbortSignal.timeout",
+          "lineNumber": 150
+        },
+        {
+          "caller": "aiFetch",
+          "callee": "response.json().catch",
+          "lineNumber": 152
+        },
+        {
+          "caller": "aiFetch",
+          "callee": "response.json",
+          "lineNumber": 152
+        },
+        {
+          "caller": "pad",
+          "callee": "String(n).padStart",
+          "lineNumber": 160
+        },
+        {
+          "caller": "pad",
+          "callee": "String",
+          "lineNumber": 160
+        },
+        {
+          "caller": "toYmd",
+          "callee": "d.getFullYear",
+          "lineNumber": 161
+        },
+        {
+          "caller": "toYmd",
+          "callee": "pad",
+          "lineNumber": 161
+        },
+        {
+          "caller": "toYmd",
+          "callee": "d.getMonth",
+          "lineNumber": 161
+        },
+        {
+          "caller": "toYmd",
+          "callee": "pad",
+          "lineNumber": 161
+        },
+        {
+          "caller": "toYmd",
+          "callee": "d.getDate",
+          "lineNumber": 161
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "asOf.setHours",
+          "lineNumber": 166
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "asOf.setDate",
+          "lineNumber": 167
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "asOf.getDate",
+          "lineNumber": 167
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "d.setDate",
+          "lineNumber": 172
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "d.getDate",
+          "lineNumber": 172
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "days.push",
+          "lineNumber": 173
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "toYmd",
+          "lineNumber": 173
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "db.query",
+          "lineNumber": 176
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "db.query",
+          "lineNumber": 177
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "qtyMap.set",
+          "lineNumber": 187
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "Number",
+          "lineNumber": 187
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "aiFetch",
+          "lineNumber": 191
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "(catalog.menus || catalog.items || catalog.catalog || []).map",
+          "lineNumber": 193
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "String(m.menu_name || m.nama).trim().toLowerCase",
+          "lineNumber": 194
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "String(m.menu_name || m.nama).trim",
+          "lineNumber": 194
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "String",
+          "lineNumber": 194
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "idByName.get",
+          "lineNumber": 200
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "String(p.nama).trim().toLowerCase",
+          "lineNumber": 200
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "String(p.nama).trim",
+          "lineNumber": 200
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "String",
+          "lineNumber": 200
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "items.push",
+          "lineNumber": 202
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "days.map",
+          "lineNumber": 204
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "qtyMap.get",
+          "lineNumber": 204
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "Number",
+          "lineNumber": 205
+        },
+        {
+          "caller": "buildAiPayload",
+          "callee": "Number",
+          "lineNumber": 206
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "buildAiPayload",
+          "lineNumber": 220
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "aiFetch",
+          "lineNumber": 221
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "JSON.stringify",
+          "lineNumber": 223
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "aiFetch",
+          "lineNumber": 229
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "JSON.stringify",
+          "lineNumber": 231
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "console.warn",
+          "lineNumber": 238
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "res.status(200).json",
+          "lineNumber": 241
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "res.status",
+          "lineNumber": 241
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "console.warn",
+          "lineNumber": 248
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "buildBaselinePayload",
+          "lineNumber": 253
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "res.status(200).json",
+          "lineNumber": 254
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "res.status",
+          "lineNumber": 254
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "console.error",
+          "lineNumber": 259
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "res.status(500).json",
+          "lineNumber": 260
+        },
+        {
+          "caller": "getRecommendations",
+          "callee": "res.status",
+          "lineNumber": 260
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 6,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/controllers/authController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 208,
+      "nonEmptyLines": 178,
+      "functions": [
+        {
+          "name": "login",
+          "startLine": 7,
+          "endLine": 73,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "loginByPin",
+          "startLine": 76,
+          "endLine": 133,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "getMe",
+          "startLine": 136,
+          "endLine": 163,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "updateMe",
+          "startLine": 166,
+          "endLine": 201,
+          "params": [
+            "req",
+            "res"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "login",
+          "callee": "res.status(400).json",
+          "lineNumber": 12
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 12
+        },
+        {
+          "caller": "login",
+          "callee": "db.query",
+          "lineNumber": 19
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(401).json",
+          "lineNumber": 25
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 25
+        },
+        {
+          "caller": "login",
+          "callee": "bcrypt.compare",
+          "lineNumber": 34
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(401).json",
+          "lineNumber": 40
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 40
+        },
+        {
+          "caller": "login",
+          "callee": "jwt.sign",
+          "lineNumber": 47
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(200).json",
+          "lineNumber": 59
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 59
+        },
+        {
+          "caller": "login",
+          "callee": "console.error",
+          "lineNumber": 66
+        },
+        {
+          "caller": "login",
+          "callee": "res.status(500).json",
+          "lineNumber": 68
+        },
+        {
+          "caller": "login",
+          "callee": "res.status",
+          "lineNumber": 68
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "String(req.body?.pin || '').trim",
+          "lineNumber": 78
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "String",
+          "lineNumber": 78
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "String(process.env.OWNER_PIN || '123456').trim",
+          "lineNumber": 79
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "String",
+          "lineNumber": 79
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status(400).json",
+          "lineNumber": 82
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status",
+          "lineNumber": 82
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status(401).json",
+          "lineNumber": 89
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status",
+          "lineNumber": 89
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "db.query",
+          "lineNumber": 95
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status(404).json",
+          "lineNumber": 101
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status",
+          "lineNumber": 101
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "jwt.sign",
+          "lineNumber": 108
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status(200).json",
+          "lineNumber": 120
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status",
+          "lineNumber": 120
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "console.error",
+          "lineNumber": 126
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status(500).json",
+          "lineNumber": 128
+        },
+        {
+          "caller": "loginByPin",
+          "callee": "res.status",
+          "lineNumber": 128
+        },
+        {
+          "caller": "getMe",
+          "callee": "db.query",
+          "lineNumber": 138
+        },
+        {
+          "caller": "getMe",
+          "callee": "res.status(404).json",
+          "lineNumber": 144
+        },
+        {
+          "caller": "getMe",
+          "callee": "res.status",
+          "lineNumber": 144
+        },
+        {
+          "caller": "getMe",
+          "callee": "res.status(200).json",
+          "lineNumber": 150
+        },
+        {
+          "caller": "getMe",
+          "callee": "res.status",
+          "lineNumber": 150
+        },
+        {
+          "caller": "getMe",
+          "callee": "console.error",
+          "lineNumber": 156
+        },
+        {
+          "caller": "getMe",
+          "callee": "res.status(500).json",
+          "lineNumber": 158
+        },
+        {
+          "caller": "getMe",
+          "callee": "res.status",
+          "lineNumber": 158
+        },
+        {
+          "caller": "updateMe",
+          "callee": "String(req.body?.nama || '').trim",
+          "lineNumber": 168
+        },
+        {
+          "caller": "updateMe",
+          "callee": "String",
+          "lineNumber": 168
+        },
+        {
+          "caller": "updateMe",
+          "callee": "res.status(400).json",
+          "lineNumber": 170
+        },
+        {
+          "caller": "updateMe",
+          "callee": "res.status",
+          "lineNumber": 170
+        },
+        {
+          "caller": "updateMe",
+          "callee": "res.status(400).json",
+          "lineNumber": 176
+        },
+        {
+          "caller": "updateMe",
+          "callee": "res.status",
+          "lineNumber": 176
+        },
+        {
+          "caller": "updateMe",
+          "callee": "db.query",
+          "lineNumber": 182
+        },
+        {
+          "caller": "updateMe",
+          "callee": "db.query",
+          "lineNumber": 184
+        },
+        {
+          "caller": "updateMe",
+          "callee": "res.status(200).json",
+          "lineNumber": 189
+        },
+        {
+          "caller": "updateMe",
+          "callee": "res.status",
+          "lineNumber": 189
+        },
+        {
+          "caller": "updateMe",
+          "callee": "console.error",
+          "lineNumber": 195
+        },
+        {
+          "caller": "updateMe",
+          "callee": "res.status(500).json",
+          "lineNumber": 196
+        },
+        {
+          "caller": "updateMe",
+          "callee": "res.status",
+          "lineNumber": 196
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/controllers/productController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 244,
+      "nonEmptyLines": 211,
+      "functions": [
+        {
+          "name": "addStock",
+          "startLine": 4,
+          "endLine": 81,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "getProducts",
+          "startLine": 88,
+          "endLine": 124,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "createProduct",
+          "startLine": 127,
+          "endLine": 239,
+          "params": [
+            "req",
+            "res"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "addStock",
+          "callee": "Number.isInteger",
+          "lineNumber": 9
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number",
+          "lineNumber": 9
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number",
+          "lineNumber": 10
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number.isInteger",
+          "lineNumber": 11
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number",
+          "lineNumber": 11
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number",
+          "lineNumber": 12
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status(400).json",
+          "lineNumber": 14
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status",
+          "lineNumber": 14
+        },
+        {
+          "caller": "addStock",
+          "callee": "db.getConnection",
+          "lineNumber": 20
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.beginTransaction",
+          "lineNumber": 23
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.query",
+          "lineNumber": 26
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.rollback",
+          "lineNumber": 32
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status(404).json",
+          "lineNumber": 34
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status",
+          "lineNumber": 34
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.query",
+          "lineNumber": 41
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.query",
+          "lineNumber": 47
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.query",
+          "lineNumber": 55
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.commit",
+          "lineNumber": 60
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status(200).json",
+          "lineNumber": 62
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status",
+          "lineNumber": 62
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.rollback",
+          "lineNumber": 69
+        },
+        {
+          "caller": "addStock",
+          "callee": "console.error",
+          "lineNumber": 71
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status(500).json",
+          "lineNumber": 73
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status",
+          "lineNumber": 73
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.release",
+          "lineNumber": 79
+        },
+        {
+          "caller": "getProducts",
+          "callee": "db.query",
+          "lineNumber": 90
+        },
+        {
+          "caller": "getProducts",
+          "callee": "products.map",
+          "lineNumber": 104
+        },
+        {
+          "caller": "getProducts",
+          "callee": "Number",
+          "lineNumber": 106
+        },
+        {
+          "caller": "getProducts",
+          "callee": "Number",
+          "lineNumber": 107
+        },
+        {
+          "caller": "getProducts",
+          "callee": "Number",
+          "lineNumber": 108
+        },
+        {
+          "caller": "getProducts",
+          "callee": "res.status(200).json",
+          "lineNumber": 111
+        },
+        {
+          "caller": "getProducts",
+          "callee": "res.status",
+          "lineNumber": 111
+        },
+        {
+          "caller": "getProducts",
+          "callee": "console.error",
+          "lineNumber": 117
+        },
+        {
+          "caller": "getProducts",
+          "callee": "res.status(500).json",
+          "lineNumber": 119
+        },
+        {
+          "caller": "getProducts",
+          "callee": "res.status",
+          "lineNumber": 119
+        },
+        {
+          "caller": "createProduct",
+          "callee": "String(req.body?.nama ?? req.body?.menu_name ?? '').trim",
+          "lineNumber": 128
+        },
+        {
+          "caller": "createProduct",
+          "callee": "String",
+          "lineNumber": 128
+        },
+        {
+          "caller": "createProduct",
+          "callee": "String(req.body?.kategori ?? req.body?.category ?? '').trim",
+          "lineNumber": 129
+        },
+        {
+          "caller": "createProduct",
+          "callee": "String",
+          "lineNumber": 129
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number",
+          "lineNumber": 131
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number",
+          "lineNumber": 132
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number",
+          "lineNumber": 133
+        },
+        {
+          "caller": "createProduct",
+          "callee": "String(req.body?.satuan ?? req.body?.unit ?? 'gelas').trim",
+          "lineNumber": 134
+        },
+        {
+          "caller": "createProduct",
+          "callee": "String",
+          "lineNumber": 134
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status(400).json",
+          "lineNumber": 137
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status",
+          "lineNumber": 137
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number.isFinite",
+          "lineNumber": 142
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status(400).json",
+          "lineNumber": 143
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status",
+          "lineNumber": 143
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number.isInteger",
+          "lineNumber": 148
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status(400).json",
+          "lineNumber": 149
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status",
+          "lineNumber": 149
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number.isInteger",
+          "lineNumber": 154
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status(400).json",
+          "lineNumber": 155
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status",
+          "lineNumber": 155
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status(400).json",
+          "lineNumber": 161
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status",
+          "lineNumber": 161
+        },
+        {
+          "caller": "createProduct",
+          "callee": "db.getConnection",
+          "lineNumber": 167
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.beginTransaction",
+          "lineNumber": 169
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.query",
+          "lineNumber": 171
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.rollback",
+          "lineNumber": 176
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status(409).json",
+          "lineNumber": 177
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status",
+          "lineNumber": 177
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number.isInteger",
+          "lineNumber": 184
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number",
+          "lineNumber": 184
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number",
+          "lineNumber": 184
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.query",
+          "lineNumber": 185
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number",
+          "lineNumber": 185
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.query",
+          "lineNumber": 191
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.query",
+          "lineNumber": 198
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.query",
+          "lineNumber": 203
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.query",
+          "lineNumber": 209
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.commit",
+          "lineNumber": 216
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status(201).json",
+          "lineNumber": 219
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status",
+          "lineNumber": 219
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number",
+          "lineNumber": 224
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number",
+          "lineNumber": 225
+        },
+        {
+          "caller": "createProduct",
+          "callee": "Number",
+          "lineNumber": 226
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.rollback",
+          "lineNumber": 230
+        },
+        {
+          "caller": "createProduct",
+          "callee": "console.error",
+          "lineNumber": 231
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status(500).json",
+          "lineNumber": 232
+        },
+        {
+          "caller": "createProduct",
+          "callee": "res.status",
+          "lineNumber": 232
+        },
+        {
+          "caller": "createProduct",
+          "callee": "connection.release",
+          "lineNumber": 237
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/controllers/reportController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 81,
+      "nonEmptyLines": 72,
+      "functions": [
+        {
+          "name": "getOmzetReport",
+          "startLine": 5,
+          "endLine": 77,
+          "params": [
+            "req",
+            "res"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getOmzetReport",
+          "callee": "res.status(400).json",
+          "lineNumber": 50
+        },
+        {
+          "caller": "getOmzetReport",
+          "callee": "res.status",
+          "lineNumber": 50
+        },
+        {
+          "caller": "getOmzetReport",
+          "callee": "db.query",
+          "lineNumber": 56
+        },
+        {
+          "caller": "getOmzetReport",
+          "callee": "hasil.map",
+          "lineNumber": 58
+        },
+        {
+          "caller": "getOmzetReport",
+          "callee": "Number",
+          "lineNumber": 60
+        },
+        {
+          "caller": "getOmzetReport",
+          "callee": "res.status(200).json",
+          "lineNumber": 64
+        },
+        {
+          "caller": "getOmzetReport",
+          "callee": "res.status",
+          "lineNumber": 64
+        },
+        {
+          "caller": "getOmzetReport",
+          "callee": "console.error",
+          "lineNumber": 70
+        },
+        {
+          "caller": "getOmzetReport",
+          "callee": "res.status(500).json",
+          "lineNumber": 72
+        },
+        {
+          "caller": "getOmzetReport",
+          "callee": "res.status",
+          "lineNumber": 72
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/controllers/stockController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 87,
+      "nonEmptyLines": 69,
+      "functions": [
+        {
+          "name": "addStock",
+          "startLine": 5,
+          "endLine": 83,
+          "params": [
+            "req",
+            "res"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "addStock",
+          "callee": "Number.isInteger",
+          "lineNumber": 11
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number",
+          "lineNumber": 11
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number",
+          "lineNumber": 12
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number.isInteger",
+          "lineNumber": 13
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number",
+          "lineNumber": 13
+        },
+        {
+          "caller": "addStock",
+          "callee": "Number",
+          "lineNumber": 14
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status(400).json",
+          "lineNumber": 16
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status",
+          "lineNumber": 16
+        },
+        {
+          "caller": "addStock",
+          "callee": "db.getConnection",
+          "lineNumber": 22
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.beginTransaction",
+          "lineNumber": 25
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.query",
+          "lineNumber": 28
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.rollback",
+          "lineNumber": 34
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status(404).json",
+          "lineNumber": 36
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status",
+          "lineNumber": 36
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.query",
+          "lineNumber": 43
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.query",
+          "lineNumber": 49
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.query",
+          "lineNumber": 57
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.commit",
+          "lineNumber": 62
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status(200).json",
+          "lineNumber": 64
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status",
+          "lineNumber": 64
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.rollback",
+          "lineNumber": 71
+        },
+        {
+          "caller": "addStock",
+          "callee": "console.error",
+          "lineNumber": 73
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status(500).json",
+          "lineNumber": 75
+        },
+        {
+          "caller": "addStock",
+          "callee": "res.status",
+          "lineNumber": 75
+        },
+        {
+          "caller": "addStock",
+          "callee": "connection.release",
+          "lineNumber": 81
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/controllers/transactionController.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 388,
+      "nonEmptyLines": 328,
+      "functions": [
+        {
+          "name": "createTransaction",
+          "startLine": 6,
+          "endLine": 215,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "getTransactions",
+          "startLine": 219,
+          "endLine": 271,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "resetTransactions",
+          "startLine": 274,
+          "endLine": 314,
+          "params": [
+            "req",
+            "res"
+          ]
+        },
+        {
+          "name": "deleteTransaction",
+          "startLine": 317,
+          "endLine": 381,
+          "params": [
+            "req",
+            "res"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createTransaction",
+          "callee": "db.getConnection",
+          "lineNumber": 7
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Array.isArray",
+          "lineNumber": 14
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status(400).json",
+          "lineNumber": 15
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status",
+          "lineNumber": 15
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "['Tunai', 'QRIS Dinamis'].includes",
+          "lineNumber": 21
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status(400).json",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Number",
+          "lineNumber": 32
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Number",
+          "lineNumber": 33
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Number.isInteger",
+          "lineNumber": 35
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status(400).json",
+          "lineNumber": 36
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status",
+          "lineNumber": 36
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Number.isInteger",
+          "lineNumber": 42
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status(400).json",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status",
+          "lineNumber": 43
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "itemMap.set",
+          "lineNumber": 49
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "itemMap.get",
+          "lineNumber": 51
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Array.from",
+          "lineNumber": 55
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.beginTransaction",
+          "lineNumber": 60
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "daftarItem.map(() => '?').join",
+          "lineNumber": 64
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "daftarItem.map",
+          "lineNumber": 64
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.query",
+          "lineNumber": 66
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "daftarItem.map",
+          "lineNumber": 72
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "produkDatabase.map",
+          "lineNumber": 80
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Number",
+          "lineNumber": 80
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "produkMap.get",
+          "lineNumber": 88
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Number",
+          "lineNumber": 89
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Number",
+          "lineNumber": 91
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "detailTransaksi.push",
+          "lineNumber": 100
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Number",
+          "lineNumber": 112
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Number.isSafeInteger",
+          "lineNumber": 114
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "Date.now",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "crypto.randomBytes(3).toString('hex').toUpperCase",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "crypto.randomBytes(3).toString",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "crypto.randomBytes",
+          "lineNumber": 122
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.query",
+          "lineNumber": 125
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.query",
+          "lineNumber": 143
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.query",
+          "lineNumber": 156
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.query",
+          "lineNumber": 163
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.commit",
+          "lineNumber": 177
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.query",
+          "lineNumber": 179
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status(201).json",
+          "lineNumber": 187
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status",
+          "lineNumber": 187
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "new Date(transaksiBaru[0].created_at).toISOString",
+          "lineNumber": 189
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "detailTransaksi.map",
+          "lineNumber": 191
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "String",
+          "lineNumber": 192
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.rollback",
+          "lineNumber": 203
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "console.error",
+          "lineNumber": 205
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status(400).json",
+          "lineNumber": 207
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "res.status",
+          "lineNumber": 207
+        },
+        {
+          "caller": "createTransaction",
+          "callee": "connection.release",
+          "lineNumber": 213
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "db.query",
+          "lineNumber": 221
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "db.query",
+          "lineNumber": 229
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "transactions.map",
+          "lineNumber": 237
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "details\r\n                .filter(item => Number(item.transaction_id) === Number(trx.id))\r\n                .map",
+          "lineNumber": 238
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "details\r\n                .filter",
+          "lineNumber": 238
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "Number",
+          "lineNumber": 239
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "Number",
+          "lineNumber": 239
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "String",
+          "lineNumber": 241
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "Number",
+          "lineNumber": 243
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "Number",
+          "lineNumber": 244
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "new Date(trx.created_at).toISOString",
+          "lineNumber": 249
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "Number",
+          "lineNumber": 252
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "Number",
+          "lineNumber": 253
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "Number",
+          "lineNumber": 254
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "res.status(200).json",
+          "lineNumber": 258
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "res.status",
+          "lineNumber": 258
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "console.error",
+          "lineNumber": 264
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "res.status(500).json",
+          "lineNumber": 266
+        },
+        {
+          "caller": "getTransactions",
+          "callee": "res.status",
+          "lineNumber": 266
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "String(req.body?.pin || '').trim",
+          "lineNumber": 275
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "String",
+          "lineNumber": 275
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "String(process.env.OWNER_PIN || '123456').trim",
+          "lineNumber": 276
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "String",
+          "lineNumber": 276
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "res.status(400).json",
+          "lineNumber": 279
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "res.status",
+          "lineNumber": 279
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "res.status(401).json",
+          "lineNumber": 286
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "res.status",
+          "lineNumber": 286
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "db.getConnection",
+          "lineNumber": 292
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "connection.beginTransaction",
+          "lineNumber": 294
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "connection.query",
+          "lineNumber": 295
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "connection.query",
+          "lineNumber": 296
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "connection.query",
+          "lineNumber": 297
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "connection.commit",
+          "lineNumber": 298
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "res.status(200).json",
+          "lineNumber": 300
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "res.status",
+          "lineNumber": 300
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "connection.rollback",
+          "lineNumber": 305
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "console.error",
+          "lineNumber": 306
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "res.status(500).json",
+          "lineNumber": 307
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "res.status",
+          "lineNumber": 307
+        },
+        {
+          "caller": "resetTransactions",
+          "callee": "connection.release",
+          "lineNumber": 312
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "String(req.body?.pin || '').trim",
+          "lineNumber": 318
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "String",
+          "lineNumber": 318
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "String(process.env.OWNER_PIN || '123456').trim",
+          "lineNumber": 319
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "String",
+          "lineNumber": 319
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "String(req.params.id || '').trim",
+          "lineNumber": 320
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "String",
+          "lineNumber": 320
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status(400).json",
+          "lineNumber": 323
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status",
+          "lineNumber": 323
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status(400).json",
+          "lineNumber": 330
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status",
+          "lineNumber": 330
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status(401).json",
+          "lineNumber": 337
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status",
+          "lineNumber": 337
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "db.getConnection",
+          "lineNumber": 343
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "connection.beginTransaction",
+          "lineNumber": 345
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "connection.query",
+          "lineNumber": 347
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "/^\\d+$/.test",
+          "lineNumber": 349
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "Number",
+          "lineNumber": 349
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "connection.rollback",
+          "lineNumber": 353
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status(404).json",
+          "lineNumber": 354
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status",
+          "lineNumber": 354
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "connection.query",
+          "lineNumber": 361
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "connection.query",
+          "lineNumber": 362
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "connection.query",
+          "lineNumber": 363
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "connection.commit",
+          "lineNumber": 364
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status(200).json",
+          "lineNumber": 366
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status",
+          "lineNumber": 366
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "connection.rollback",
+          "lineNumber": 372
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "console.error",
+          "lineNumber": 373
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status(500).json",
+          "lineNumber": 374
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "res.status",
+          "lineNumber": 374
+        },
+        {
+          "caller": "deleteTransaction",
+          "callee": "connection.release",
+          "lineNumber": 379
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/middleware/authMiddleware.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 51,
+      "nonEmptyLines": 41,
+      "functions": [
+        {
+          "name": "authenticateToken",
+          "startLine": 5,
+          "endLine": 32,
+          "params": [
+            "req",
+            "res",
+            "next"
+          ]
+        },
+        {
+          "name": "authorizeRole",
+          "startLine": 35,
+          "endLine": 46,
+          "params": [
+            "...allowedRoles"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "authenticateToken",
+          "callee": "authHeader.startsWith",
+          "lineNumber": 8
+        },
+        {
+          "caller": "authenticateToken",
+          "callee": "res.status(401).json",
+          "lineNumber": 9
+        },
+        {
+          "caller": "authenticateToken",
+          "callee": "res.status",
+          "lineNumber": 9
+        },
+        {
+          "caller": "authenticateToken",
+          "callee": "authHeader.split",
+          "lineNumber": 15
+        },
+        {
+          "caller": "authenticateToken",
+          "callee": "jwt.verify",
+          "lineNumber": 18
+        },
+        {
+          "caller": "authenticateToken",
+          "callee": "next",
+          "lineNumber": 24
+        },
+        {
+          "caller": "authenticateToken",
+          "callee": "res.status(401).json",
+          "lineNumber": 27
+        },
+        {
+          "caller": "authenticateToken",
+          "callee": "res.status",
+          "lineNumber": 27
+        },
+        {
+          "caller": "authorizeRole",
+          "callee": "allowedRoles.includes",
+          "lineNumber": 37
+        },
+        {
+          "caller": "authorizeRole",
+          "callee": "res.status(403).json",
+          "lineNumber": 38
+        },
+        {
+          "caller": "authorizeRole",
+          "callee": "res.status",
+          "lineNumber": 38
+        },
+        {
+          "caller": "authorizeRole",
+          "callee": "next",
+          "lineNumber": 44
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/routes/advisorRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 17,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/routes/authRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 20,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/routes/productRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 15,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/routes/reportRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 15,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/routes/stockRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 22,
+      "nonEmptyLines": 17,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/routes/transactionRoutes.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 49,
+      "nonEmptyLines": 41,
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/seedUsers.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 77,
+      "nonEmptyLines": 63,
+      "functions": [
+        {
+          "name": "createUsers",
+          "startLine": 7,
+          "endLine": 75,
+          "params": []
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createUsers",
+          "callee": "db.query",
+          "lineNumber": 31
+        },
+        {
+          "caller": "createUsers",
+          "callee": "console.log",
+          "lineNumber": 37
+        },
+        {
+          "caller": "createUsers",
+          "callee": "bcrypt.hash",
+          "lineNumber": 41
+        },
+        {
+          "caller": "createUsers",
+          "callee": "db.query",
+          "lineNumber": 46
+        },
+        {
+          "caller": "createUsers",
+          "callee": "console.log",
+          "lineNumber": 57
+        },
+        {
+          "caller": "createUsers",
+          "callee": "console.log",
+          "lineNumber": 60
+        },
+        {
+          "caller": "createUsers",
+          "callee": "console.error",
+          "lineNumber": 63
+        },
+        {
+          "caller": "createUsers",
+          "callee": "console.error",
+          "lineNumber": 64
+        },
+        {
+          "caller": "createUsers",
+          "callee": "console.error",
+          "lineNumber": 65
+        },
+        {
+          "caller": "createUsers",
+          "callee": "console.error",
+          "lineNumber": 66
+        },
+        {
+          "caller": "createUsers",
+          "callee": "console.error",
+          "lineNumber": 67
+        },
+        {
+          "caller": "createUsers",
+          "callee": "console.error",
+          "lineNumber": 68
+        },
+        {
+          "caller": "createUsers",
+          "callee": "db.end",
+          "lineNumber": 73
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "backend-segoro401/src/server.js",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 85,
+      "nonEmptyLines": 67,
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

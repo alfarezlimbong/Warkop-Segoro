@@ -1,0 +1,941 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/App.jsx",
+      "type": "file",
+      "name": "App.jsx",
+      "filePath": "src/App.jsx",
+      "summary": "Komponen root aplikasi React yang mengatur ToastProvider, BrowserRouter, dan seluruh definisi rute halaman dengan proteksi peran pengguna.",
+      "tags": [
+        "entry-point",
+        "routing",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/App.jsx:App",
+      "type": "function",
+      "name": "App",
+      "filePath": "src/App.jsx",
+      "lineRange": [
+        16,
+        38
+      ],
+      "summary": "Komponen root yang membungkus rute aplikasi dengan ToastProvider dan BrowserRouter serta memetakan rute berdasarkan peran.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/BottomNav.jsx",
+      "type": "file",
+      "name": "BottomNav.jsx",
+      "filePath": "src/components/BottomNav.jsx",
+      "summary": "Komponen navigasi bawah (bottom navigation bar) responsif untuk perangkat mobile yang menampilkan menu sesuai peran kasir atau pemilik.",
+      "tags": [
+        "component",
+        "navigation",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/BottomNav.jsx:BottomNav",
+      "type": "function",
+      "name": "BottomNav",
+      "filePath": "src/components/BottomNav.jsx",
+      "lineRange": [
+        70,
+        92
+      ],
+      "summary": "Komponen React yang merender bar navigasi bawah sesuai daftar menu yang diizinkan oleh peran pengguna saat ini.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/MenuIllustration.jsx",
+      "type": "file",
+      "name": "MenuIllustration.jsx",
+      "filePath": "src/components/MenuIllustration.jsx",
+      "summary": "Komponen ilustrasi SVG dan gaya visual kartu menu berdasarkan ID dan kategori produk makanan atau minuman.",
+      "tags": [
+        "component",
+        "ui",
+        "illustration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/MenuIllustration.jsx:getStyle",
+      "type": "function",
+      "name": "getStyle",
+      "filePath": "src/components/MenuIllustration.jsx",
+      "lineRange": [
+        42,
+        54
+      ],
+      "summary": "Fungsi pembantu yang menentukan palet warna dan gaya visual berdasarkan ID menu atau kategori produk.",
+      "tags": [
+        "helper",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/MenuIllustration.jsx:MenuIllustration",
+      "type": "function",
+      "name": "MenuIllustration",
+      "filePath": "src/components/MenuIllustration.jsx",
+      "lineRange": [
+        56,
+        157
+      ],
+      "summary": "Komponen React yang merender ilustrasi SVG dekoratif untuk kartu menu produk.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/OmzetChart.jsx",
+      "type": "file",
+      "name": "OmzetChart.jsx",
+      "filePath": "src/components/OmzetChart.jsx",
+      "summary": "Komponen grafik SVG interaktif untuk memvisualisasikan tren omzet historis dan prediksi omzet masa depan.",
+      "tags": [
+        "component",
+        "chart",
+        "visualization"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/OmzetChart.jsx:renderTitikHistoris",
+      "type": "function",
+      "name": "renderTitikHistoris",
+      "filePath": "src/components/OmzetChart.jsx",
+      "lineRange": [
+        6,
+        31
+      ],
+      "summary": "Fungsi pembantu untuk merender titik-titik data historis pada grafik garis SVG OmzetChart.",
+      "tags": [
+        "helper",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/OmzetChart.jsx:renderTitikPrediksi",
+      "type": "function",
+      "name": "renderTitikPrediksi",
+      "filePath": "src/components/OmzetChart.jsx",
+      "lineRange": [
+        33,
+        60
+      ],
+      "summary": "Fungsi pembantu untuk merender titik-titik data prediksi pada grafik garis SVG OmzetChart.",
+      "tags": [
+        "helper",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/OmzetChart.jsx:OmzetChart",
+      "type": "function",
+      "name": "OmzetChart",
+      "filePath": "src/components/OmzetChart.jsx",
+      "lineRange": [
+        62,
+        128
+      ],
+      "summary": "Komponen React yang menghitung skala grafik dan merender visualisasi tren omzet historis serta prediksi.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/SimulasiBadge.jsx",
+      "type": "file",
+      "name": "SimulasiBadge.jsx",
+      "filePath": "src/components/SimulasiBadge.jsx",
+      "summary": "Komponen badge penanda visual yang menunjukkan bahwa data atau mode aplikasi sedang berjalan dalam mode simulasi/mock.",
+      "tags": [
+        "component",
+        "ui",
+        "badge"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/SimulasiBadge.jsx:SimulasiBadge",
+      "type": "function",
+      "name": "SimulasiBadge",
+      "filePath": "src/components/SimulasiBadge.jsx",
+      "lineRange": [
+        2,
+        11
+      ],
+      "summary": "Komponen React yang menampilkan lencana indikator mode simulasi.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Skeleton.jsx",
+      "type": "file",
+      "name": "Skeleton.jsx",
+      "filePath": "src/components/Skeleton.jsx",
+      "summary": "Komponen loading placeholder (skeleton screen) yang merender baris animasi saat data sedang dimuat.",
+      "tags": [
+        "component",
+        "ui",
+        "loading"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Skeleton.jsx:Skeleton",
+      "type": "function",
+      "name": "Skeleton",
+      "filePath": "src/components/Skeleton.jsx",
+      "lineRange": [
+        2,
+        10
+      ],
+      "summary": "Komponen React yang merender elemen placeholder animasi sesuai jumlah baris yang diminta.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Toast.jsx",
+      "type": "file",
+      "name": "Toast.jsx",
+      "filePath": "src/components/Toast.jsx",
+      "summary": "Provider notifikasi toast yang mengelola antrean pesan notifikasi sementara dan menampilkannya di antarmuka pengguna.",
+      "tags": [
+        "component",
+        "notification",
+        "provider"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Toast.jsx:ToastProvider",
+      "type": "function",
+      "name": "ToastProvider",
+      "filePath": "src/components/Toast.jsx",
+      "lineRange": [
+        4,
+        32
+      ],
+      "summary": "Komponen provider React yang mengelola state daftar toast, penjadwalan auto-dismiss, dan rendering notifikasi.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/layout.jsx",
+      "type": "file",
+      "name": "layout.jsx",
+      "filePath": "src/components/layout.jsx",
+      "summary": "Komponen tata letak utama aplikasi yang menyatukan sidebar navigasi desktop, BottomNav mobile, dan tombol logout.",
+      "tags": [
+        "component",
+        "layout",
+        "navigation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/layout.jsx:Layout",
+      "type": "function",
+      "name": "Layout",
+      "filePath": "src/components/layout.jsx",
+      "lineRange": [
+        26,
+        83
+      ],
+      "summary": "Komponen tata letak utama yang menampilkan sidebar navigasi, header, konten anak, dan BottomNav.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/toastContext.js",
+      "type": "file",
+      "name": "toastContext.js",
+      "filePath": "src/components/toastContext.js",
+      "summary": "Definisi React Context dan custom hook useToast untuk memicu notifikasi toast dari komponen mana pun.",
+      "tags": [
+        "hook",
+        "context",
+        "notification"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/toastContext.js:useToast",
+      "type": "function",
+      "name": "useToast",
+      "filePath": "src/components/toastContext.js",
+      "lineRange": [
+        5,
+        11
+      ],
+      "summary": "Custom hook React untuk mengakses fungsi notifikasi dari ToastContext.",
+      "tags": [
+        "exported",
+        "hook"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/config.js",
+      "type": "file",
+      "name": "config.js",
+      "filePath": "src/config.js",
+      "summary": "Konfigurasi runtime frontend yang membaca environment variable Vite untuk mode mock (USE_MOCK) dan URL dasar backend (API_URL).",
+      "tags": [
+        "config",
+        "environment",
+        "constants"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/data/mockData.js",
+      "type": "file",
+      "name": "mockData.js",
+      "filePath": "src/data/mockData.js",
+      "summary": "Kumpulan data tiruan (mock) untuk produk, transaksi, omzet per periode, dan rekomendasi stok untuk mode simulasi tanpa backend.",
+      "tags": [
+        "mock-data",
+        "fixture",
+        "data-model"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/main.jsx",
+      "type": "file",
+      "name": "main.jsx",
+      "filePath": "src/main.jsx",
+      "summary": "Titik masuk utama (entry-point) bundler Vite yang me-render komponen App ke elemen DOM root dan memuat stylesheet global.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "react"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/pages/Dashboard.jsx",
+      "type": "file",
+      "name": "Dashboard.jsx",
+      "filePath": "src/pages/Dashboard.jsx",
+      "summary": "Halaman dashboard pemilik yang menampilkan ringkasan omzet, grafik pendapatan, produk terlaris, serta peringatan stok menipis dan habis.",
+      "tags": [
+        "page",
+        "dashboard",
+        "analytics"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/pages/Dashboard.jsx:EyeIcon",
+      "type": "function",
+      "name": "EyeIcon",
+      "filePath": "src/pages/Dashboard.jsx",
+      "lineRange": [
+        27,
+        43
+      ],
+      "summary": "Komponen ikon SVG mata untuk fitur tampil/sembunyikan nominal sensitif pada dashboard.",
+      "tags": [
+        "helper",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/pages/Dashboard.jsx:hitungPerMenu",
+      "type": "function",
+      "name": "hitungPerMenu",
+      "filePath": "src/pages/Dashboard.jsx",
+      "lineRange": [
+        46,
+        56
+      ],
+      "summary": "Fungsi agregasi untuk menghitung total kuantitas terjual per nama menu dari daftar transaksi.",
+      "tags": [
+        "helper",
+        "function"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/pages/Dashboard.jsx:Dashboard",
+      "type": "function",
+      "name": "Dashboard",
+      "filePath": "src/pages/Dashboard.jsx",
+      "lineRange": [
+        77,
+        647
+      ],
+      "summary": "Komponen halaman Dashboard yang memuat data produk, transaksi, dan omzet serta menampilkan ringkasan bisnis.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/pages/Login.jsx",
+      "type": "file",
+      "name": "Login.jsx",
+      "filePath": "src/pages/Login.jsx",
+      "summary": "Halaman autentikasi yang mendukung login kasir menggunakan username/password dan login pemilik menggunakan PIN.",
+      "tags": [
+        "page",
+        "authentication",
+        "form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/Login.jsx:Login",
+      "type": "function",
+      "name": "Login",
+      "filePath": "src/pages/Login.jsx",
+      "lineRange": [
+        11,
+        212
+      ],
+      "summary": "Komponen halaman Login yang menangani formulir autentikasi kasir dan PIN pemilik beserta pengalihan rute.",
+      "tags": [
+        "exported",
+        "function"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/App.jsx",
+      "target": "function:src/App.jsx:App",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "function:src/App.jsx:App",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/components/Toast.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Dashboard.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Login.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Omzet.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/POS.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Riwayat.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/StockAdvisor.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/pages/Stok.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.jsx",
+      "target": "file:src/routes/ProtectedRoute.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/BottomNav.jsx",
+      "target": "function:src/components/BottomNav.jsx:BottomNav",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/BottomNav.jsx",
+      "target": "function:src/components/BottomNav.jsx:BottomNav",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/BottomNav.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/MenuIllustration.jsx",
+      "target": "function:src/components/MenuIllustration.jsx:getStyle",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/MenuIllustration.jsx",
+      "target": "function:src/components/MenuIllustration.jsx:MenuIllustration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/MenuIllustration.jsx",
+      "target": "function:src/components/MenuIllustration.jsx:MenuIllustration",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/OmzetChart.jsx",
+      "target": "function:src/components/OmzetChart.jsx:renderTitikHistoris",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/OmzetChart.jsx",
+      "target": "function:src/components/OmzetChart.jsx:renderTitikPrediksi",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/OmzetChart.jsx",
+      "target": "function:src/components/OmzetChart.jsx:OmzetChart",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/OmzetChart.jsx",
+      "target": "function:src/components/OmzetChart.jsx:OmzetChart",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/OmzetChart.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SimulasiBadge.jsx",
+      "target": "function:src/components/SimulasiBadge.jsx:SimulasiBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/SimulasiBadge.jsx",
+      "target": "function:src/components/SimulasiBadge.jsx:SimulasiBadge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Skeleton.jsx",
+      "target": "function:src/components/Skeleton.jsx:Skeleton",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Skeleton.jsx",
+      "target": "function:src/components/Skeleton.jsx:Skeleton",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Toast.jsx",
+      "target": "function:src/components/Toast.jsx:ToastProvider",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Toast.jsx",
+      "target": "function:src/components/Toast.jsx:ToastProvider",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Toast.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/layout.jsx",
+      "target": "function:src/components/layout.jsx:Layout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/layout.jsx",
+      "target": "function:src/components/layout.jsx:Layout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/layout.jsx",
+      "target": "file:src/components/BottomNav.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/layout.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/toastContext.js",
+      "target": "function:src/components/toastContext.js:useToast",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/toastContext.js",
+      "target": "function:src/components/toastContext.js:useToast",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/main.jsx",
+      "target": "file:src/App.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.jsx",
+      "target": "file:src/index.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "function:src/pages/Dashboard.jsx:EyeIcon",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "function:src/pages/Dashboard.jsx:hitungPerMenu",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "function:src/pages/Dashboard.jsx:Dashboard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "function:src/pages/Dashboard.jsx:Dashboard",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/OmzetChart.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/SimulasiBadge.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/Skeleton.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/layout.jsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/stok.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/services/transaksi.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Dashboard.jsx",
+      "target": "file:src/utils/format.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "function:src/pages/Login.jsx:Login",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "function:src/pages/Login.jsx:Login",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/components/toastContext.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/config.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/services/auth.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/Login.jsx",
+      "target": "file:src/services/helpers.js",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/components/BottomNav.jsx:BottomNav",
+      "target": "function:src/services/auth.js:getRole",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/OmzetChart.jsx:OmzetChart",
+      "target": "function:src/utils/format.js:formatTanggalPendek",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/OmzetChart.jsx:OmzetChart",
+      "target": "function:src/utils/format.js:formatRupiah",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/layout.jsx:Layout",
+      "target": "function:src/services/auth.js:getRole",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Dashboard.jsx:Dashboard",
+      "target": "function:src/components/toastContext.js:useToast",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Dashboard.jsx:Dashboard",
+      "target": "function:src/services/transaksi.js:getTransaksi",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Dashboard.jsx:Dashboard",
+      "target": "function:src/services/transaksi.js:getOmzet",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Dashboard.jsx:Dashboard",
+      "target": "function:src/services/stok.js:getProduk",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Dashboard.jsx:Dashboard",
+      "target": "function:src/services/auth.js:getProfile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Dashboard.jsx:Dashboard",
+      "target": "function:src/services/helpers.js:ambilPesanError",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Dashboard.jsx:Dashboard",
+      "target": "function:src/utils/format.js:formatRupiah",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Dashboard.jsx:Dashboard",
+      "target": "function:src/utils/format.js:formatTanggal",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Login.jsx:Login",
+      "target": "function:src/components/toastContext.js:useToast",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/Login.jsx:Login",
+      "target": "function:src/services/auth.js:getToken",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

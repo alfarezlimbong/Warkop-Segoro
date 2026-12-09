@@ -1,0 +1,77 @@
+{
+  "nodes": [
+    {
+      "id": "config:.oxlintrc.json",
+      "type": "config",
+      "name": ".oxlintrc.json",
+      "filePath": ".oxlintrc.json",
+      "summary": "Konfigurasi linter Oxlint yang mengaktifkan plugin react dan oxc serta aturan react/rules-of-hooks dan react/only-export-components.",
+      "tags": ["konfigurasi", "linter", "oxlint", "react"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Dokumentasi template React + Vite yang menjelaskan setup HMR, opsi plugin React (Oxc/SWC), React Compiler, dan perluasan konfigurasi Oxlint.",
+      "tags": ["dokumentasi", "react", "vite", "panduan"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "index.html",
+      "summary": "Dokumen HTML utama untuk aplikasi Kasir Pintar — Warung Kopi Segoro 401 yang memuat font Inter, elemen root, dan skrip modul /src/main.jsx.",
+      "tags": ["entry-point", "html", "markup", "vite"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Manifes paket proyek frontend-segoro yang mendefinisikan skrip Vite/Oxlint serta dependensi React 19, React Router, Axios, dan Recharts.",
+      "tags": ["konfigurasi", "npm", "dependensi", "build-system"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:index.html",
+      "target": "file:src/main.jsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:index.html",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:src/main.jsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.oxlintrc.json",
+      "target": "file:src/main.jsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "config:.oxlintrc.json",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

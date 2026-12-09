@@ -1,0 +1,83 @@
+{
+  "nodes": [
+    {
+      "id": "config:ai-segoro401/reference_ds/ae_edge_cases.json",
+      "type": "config",
+      "name": "ae_edge_cases.json",
+      "filePath": "ai-segoro401/reference_ds/ae_edge_cases.json",
+      "summary": "Mendefinisikan kumpulan skenario edge-case dan penanganan galat untuk pengujian logika restok serta validasi payload API pada layanan AI Engine (AE).",
+      "tags": [
+        "konfigurasi",
+        "pengujian",
+        "edge-case",
+        "logika-restok"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:ai-segoro401/reference_ds/data_contract_summary.json",
+      "type": "config",
+      "name": "data_contract_summary.json",
+      "filePath": "ai-segoro401/reference_ds/data_contract_summary.json",
+      "summary": "Menetapkan kontrak data referensi Warkop Segoro 401 termasuk kebijakan pemisahan data kronologis 80/20, spesifikasi fitur AI Engine, contoh skema transaksi, dan spesifikasi endpoint stok langsung.",
+      "tags": [
+        "kontrak-data",
+        "konfigurasi",
+        "spesifikasi-fitur",
+        "dataset-simulasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:ai-segoro401/reference_ds/mock_ae_response.json",
+      "type": "config",
+      "name": "mock_ae_response.json",
+      "filePath": "ai-segoro401/reference_ds/mock_ae_response.json",
+      "summary": "Menyediakan contoh respons JSON tiruan (mock) dari model baseline moving average 7 hari yang berisi ringkasan status stok dan rekomendasi restok 3 hari untuk 30 menu sebelum integrasi FastAPI AE.",
+      "tags": [
+        "mock-response",
+        "konfigurasi",
+        "rekomendasi-restok",
+        "pra-integrasi"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "type": "config",
+      "name": "ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "filePath": "ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "summary": "Menyimpan ringkasan metrik KPI utama, kategori teratas, 5 menu dengan omzet tertinggi, pola waktu, dan stabilitas permintaan dari data simulasi periode Januari hingga Juni 2023 untuk kebutuhan visualisasi.",
+      "tags": [
+        "ringkasan-insight",
+        "visualisasi",
+        "kpi",
+        "dataset-simulasi"
+      ],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:ai-segoro401/reference_ds/ae_edge_cases.json",
+      "target": "config:ai-segoro401/reference_ds/data_contract_summary.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:ai-segoro401/reference_ds/mock_ae_response.json",
+      "target": "config:ai-segoro401/reference_ds/data_contract_summary.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json",
+      "target": "config:ai-segoro401/reference_ds/data_contract_summary.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}
