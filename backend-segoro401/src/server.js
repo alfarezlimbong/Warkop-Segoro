@@ -79,9 +79,13 @@ app.get('/api/db-health', async (req, res) => {
     }
 });
 
-// Menjalankan server
+// Menjalankan server (lokal) & export untuk Vercel
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`Backend berjalan pada http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Backend berjalan pada http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;

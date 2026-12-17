@@ -11,7 +11,7 @@ const getDsMenuIdMap = () => {
     try {
         const csvPath = path.join(
             __dirname,
-            '../../../ai-segoro401/data/simulasi_master_menu_warkop_segoro401.csv'
+            '../../data/simulasi_master_menu_warkop_segoro401.csv'
         );
         const content = fs.readFileSync(csvPath, 'utf8').trim();
         const [headerLine, ...lines] = content.split(/\r?\n/);

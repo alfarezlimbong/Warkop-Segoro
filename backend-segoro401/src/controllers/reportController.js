@@ -9,7 +9,7 @@ const getDsReference = () => {
     try {
         const jsonPath = path.join(
             __dirname,
-            '../../../ai-segoro401/reference_ds/ringkasan_insight_visualisasi_warkop_segoro401.json'
+            '../../data/ringkasan_insight_visualisasi_warkop_segoro401.json'
         );
         dsRefCache = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
     } catch (err) {
