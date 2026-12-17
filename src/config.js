@@ -7,5 +7,5 @@ export const API_URL =
   RAW_API_URL && !RAW_API_URL.includes("domain-backend-anda.com")
     ? RAW_API_URL
     : import.meta.env.PROD
-      ? "https://informative-heart-inspired-electro.trycloudflare.com/"
+      ? "https://warkop-segoro-backend.vercel.app/api"
       : "http://localhost:3000/api";
