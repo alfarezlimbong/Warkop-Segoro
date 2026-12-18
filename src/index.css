@@ -811,6 +811,14 @@ tbody tr:hover {
   flex-direction: column;
   gap: 6px;
   margin-bottom: 14px;
+  min-width: 0;
+}
+
+.login-field input,
+.login-field select,
+.login-field textarea {
+  width: 100%;
+  min-width: 0;
 }
 
 .login-field label {
@@ -851,7 +859,10 @@ tbody tr:hover {
 
 .modal-card {
   width: 100%;
-  max-width: 400px;
+  max-width: 440px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
   background: var(--surface-white);
   border-radius: var(--radius-lg);
   padding: 20px;
@@ -2076,8 +2087,15 @@ tbody tr:hover {
 
 .modal-grid-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+
+@media (max-width: 380px) {
+  .modal-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 /* Parameter Warna Indikator Risiko Stok */
