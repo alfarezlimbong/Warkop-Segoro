@@ -1,10 +1,11 @@
-
 const express = require('express');
 const router = express.Router();
 
 const {
     getProducts,
-    createProduct
+    createProduct,
+    updateProduct,
+    deleteProduct
 } = require('../controllers/productController');
 
 const {
@@ -15,7 +16,9 @@ const {
 // Produk bisa dilihat pemilik dan kasir
 router.get('/', authenticateToken, getProducts);
 
-// Tambah menu baru hanya untuk pemilik
+// Tambah, edit, dan hapus menu hanya untuk pemilik
 router.post('/', authenticateToken, authorizeRole('pemilik'), createProduct);
+router.put('/:id', authenticateToken, authorizeRole('pemilik'), updateProduct);
+router.delete('/:id', authenticateToken, authorizeRole('pemilik'), deleteProduct);
 
 module.exports = router;

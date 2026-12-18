@@ -36,88 +36,33 @@ const getDsMenuIdMap = () => {
     return map;
 };
 
-// Menambahkan stok produk
-const addStock = async (req, res) => {
-    const { produk_id, jumlah } = req.body;
-
-    // Validasi input
-    if (
-        !Number.isInteger(Number(produk_id)) ||
-        Number(produk_id) <= 0 ||
-        !Number.isInteger(Number(jumlah)) ||
-        Number(jumlah) <= 0
-    ) {
-        return res.status(400).json({
-            success: false,
-            message: 'produk_id dan jumlah harus berupa bilangan bulat positif'
-        });
-    }
-
-    const connection = await db.getConnection();
-
-    try {
-        await connection.beginTransaction();
-
-        // Pastikan produk tersedia
-        const [products] = await connection.query(
-            'SELECT id FROM products WHERE id = ? FOR UPDATE',
-            [produk_id]
-        );
-
-        if (products.length === 0) {
-            await connection.rollback();
-
-            return res.status(404).json({
-                success: false,
-                message: 'Produk tidak ditemukan'
-            });
-        }
-
-        // Tambahkan stok produk
-        await connection.query(
-            'UPDATE products SET stok = stok + ? WHERE id = ?',
-            [jumlah, produk_id]
-        );
-
-        // Catat perubahan stok
-        await connection.query(
-            `INSERT INTO stock_movements
-            (product_id, user_id, tipe, jumlah, keterangan)
-            VALUES (?, NULL, 'masuk', ?, ?)`,
-            [produk_id, jumlah, 'Penambahan stok']
-        );
-
-        // Ambil stok terbaru
-        const [updatedProducts] = await connection.query(
-            'SELECT id, nama, stok FROM products WHERE id = ?',
-            [produk_id]
-        );
-
-        await connection.commit();
-
-        res.status(200).json({
-            success: true,
-            message: 'Stok produk berhasil ditambahkan',
-            data: updatedProducts[0]
-        });
-
-    } catch (error) {
-        await connection.rollback();
-
-        console.error('Gagal menambahkan stok:', error.message);
-
-        res.status(500).json({
-            success: false,
-            message: 'Gagal menambahkan stok produk'
-        });
-
-    } finally {
-        connection.release();
-    }
+const parseProductId = (rawId) => {
+    const cleaned = String(rawId ?? '').trim().replace(/^MNU-0*/i, '');
+    const num = Number(cleaned);
+    return Number.isInteger(num) && num > 0 ? num : null;
 };
 
-module.exports = {
-    addStock
+const resolveCategoryId = async (connection, categoryIdInput, kategoriNama) => {
+    if (Number.isInteger(Number(categoryIdInput)) && Number(categoryIdInput) > 0) {
+        const [cats] = await connection.query(
+            'SELECT id FROM categories WHERE id = ? LIMIT 1',
+            [Number(categoryIdInput)]
+        );
+        if (cats.length > 0) return cats[0].id;
+    }
+
+    const targetCatName = kategoriNama || 'Lainnya';
+    const [cats] = await connection.query(
+        'SELECT id FROM categories WHERE LOWER(nama) = LOWER(?) LIMIT 1',
+        [targetCatName]
+    );
+    if (cats.length > 0) return cats[0].id;
+
+    const [catInsert] = await connection.query(
+        'INSERT INTO categories (nama) VALUES (?)',
+        [targetCatName]
+    );
+    return catInsert.insertId;
 };
 
 // Mengambil semua produk
@@ -216,31 +161,25 @@ const createProduct = async (req, res) => {
             });
         }
 
-        let resolvedCategoryId = null;
-        if (Number.isInteger(Number(categoryIdInput)) && Number(categoryIdInput) > 0) {
-            const [cats] = await connection.query('SELECT id FROM categories WHERE id = ? LIMIT 1', [Number(categoryIdInput)]);
-            if (cats.length > 0) resolvedCategoryId = cats[0].id;
-        }
-
-        if (!resolvedCategoryId) {
-            const targetCatName = kategoriNama || 'Lainnya';
-            const [cats] = await connection.query(
-                'SELECT id FROM categories WHERE LOWER(nama) = LOWER(?) LIMIT 1',
-                [targetCatName]
-            );
-            if (cats.length > 0) {
-                resolvedCategoryId = cats[0].id;
-            } else {
-                const [catInsert] = await connection.query('INSERT INTO categories (nama) VALUES (?)', [targetCatName]);
-                resolvedCategoryId = catInsert.insertId;
-            }
-        }
+        const resolvedCategoryId = await resolveCategoryId(
+            connection,
+            categoryIdInput,
+            kategoriNama
+        );
 
         const [insertRes] = await connection.query(
             `INSERT INTO products (category_id, nama, harga, stok, stok_aman, satuan)
              VALUES (?, ?, ?, ?, ?, ?)`,
             [resolvedCategoryId, nama, harga, stok, stokAman, satuan]
         );
+
+        if (stok > 0) {
+            await connection.query(
+                `INSERT INTO stock_movements (product_id, user_id, tipe, jumlah, keterangan)
+                 VALUES (?, ?, 'masuk', ?, ?)`,
+                [insertRes.insertId, req.user?.id ?? null, stok, 'Stok awal menu baru']
+            );
+        }
 
         const [rows] = await connection.query(`
             SELECT p.id, p.nama, c.nama AS kategori, p.harga, p.stok, p.stok_aman, p.satuan
@@ -268,6 +207,198 @@ const createProduct = async (req, res) => {
         res.status(500).json({
             success: false,
             message: 'Gagal menambahkan menu baru.'
+        });
+    } finally {
+        connection.release();
+    }
+};
+
+// Memperbarui data menu/produk oleh pemilik
+const updateProduct = async (req, res) => {
+    const productId = parseProductId(req.params.id);
+    if (!productId) {
+        return res.status(400).json({
+            success: false,
+            message: 'ID menu tidak valid.'
+        });
+    }
+
+    const nama = String(req.body?.nama ?? req.body?.menu_name ?? '').trim();
+    const kategoriNama = String(req.body?.kategori ?? req.body?.category ?? '').trim();
+    const categoryIdInput = req.body?.category_id;
+    const harga = Number(req.body?.harga ?? req.body?.unit_price);
+    const stokRaw = req.body?.stok ?? req.body?.current_stock;
+    const stokAman = Number(req.body?.stok_aman ?? req.body?.safety_stock ?? 5);
+    const satuan = String(req.body?.satuan ?? req.body?.unit ?? 'gelas').trim();
+
+    if (!nama) {
+        return res.status(400).json({
+            success: false,
+            message: 'Nama menu wajib diisi.'
+        });
+    }
+    if (!Number.isFinite(harga) || harga < 0) {
+        return res.status(400).json({
+            success: false,
+            message: 'Harga menu tidak valid.'
+        });
+    }
+    if (stokRaw !== undefined && (!Number.isInteger(Number(stokRaw)) || Number(stokRaw) < 0)) {
+        return res.status(400).json({
+            success: false,
+            message: 'Stok harus berupa bilangan bulat >= 0.'
+        });
+    }
+    if (!Number.isInteger(stokAman) || stokAman < 0) {
+        return res.status(400).json({
+            success: false,
+            message: 'Batas stok aman harus berupa bilangan bulat >= 0.'
+        });
+    }
+    if (!satuan) {
+        return res.status(400).json({
+            success: false,
+            message: 'Satuan menu wajib diisi.'
+        });
+    }
+
+    const connection = await db.getConnection();
+    try {
+        await connection.beginTransaction();
+
+        const [found] = await connection.query(
+            'SELECT id, nama, stok FROM products WHERE id = ? FOR UPDATE',
+            [productId]
+        );
+        if (found.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({
+                success: false,
+                message: 'Menu tidak ditemukan.'
+            });
+        }
+
+        const [duplicate] = await connection.query(
+            'SELECT id FROM products WHERE LOWER(nama) = LOWER(?) AND id <> ? LIMIT 1',
+            [nama, productId]
+        );
+        if (duplicate.length > 0) {
+            await connection.rollback();
+            return res.status(409).json({
+                success: false,
+                message: `Menu "${nama}" sudah terdaftar.`
+            });
+        }
+
+        const resolvedCategoryId = await resolveCategoryId(
+            connection,
+            categoryIdInput,
+            kategoriNama
+        );
+
+        const oldStok = Number(found[0].stok);
+        const nextStok = stokRaw !== undefined ? Number(stokRaw) : oldStok;
+
+        await connection.query(
+            `UPDATE products
+             SET category_id = ?, nama = ?, harga = ?, stok = ?, stok_aman = ?, satuan = ?
+             WHERE id = ?`,
+            [resolvedCategoryId, nama, harga, nextStok, stokAman, satuan, productId]
+        );
+
+        const selisihStok = nextStok - oldStok;
+        if (selisihStok !== 0) {
+            await connection.query(
+                `INSERT INTO stock_movements (product_id, user_id, tipe, jumlah, keterangan)
+                 VALUES (?, ?, ?, ?, ?)`,
+                [
+                    productId,
+                    req.user?.id ?? null,
+                    selisihStok > 0 ? 'masuk' : 'keluar',
+                    Math.abs(selisihStok),
+                    'Penyesuaian stok melalui edit menu'
+                ]
+            );
+        }
+
+        const [rows] = await connection.query(`
+            SELECT p.id, p.nama, c.nama AS kategori, p.harga, p.stok, p.stok_aman, p.satuan
+            FROM products p
+            JOIN categories c ON p.category_id = c.id
+            WHERE p.id = ?
+        `, [productId]);
+
+        await connection.commit();
+
+        const p = rows[0];
+        res.status(200).json({
+            success: true,
+            message: 'Menu berhasil diperbarui.',
+            data: {
+                ...p,
+                harga: Number(p.harga),
+                stok: Number(p.stok),
+                stok_aman: Number(p.stok_aman)
+            }
+        });
+    } catch (error) {
+        await connection.rollback();
+        console.error('Gagal memperbarui produk:', error.message);
+        res.status(500).json({
+            success: false,
+            message: 'Gagal memperbarui data menu.'
+        });
+    } finally {
+        connection.release();
+    }
+};
+
+// Menghapus menu/produk oleh pemilik
+const deleteProduct = async (req, res) => {
+    const productId = parseProductId(req.params.id);
+    if (!productId) {
+        return res.status(400).json({
+            success: false,
+            message: 'ID menu tidak valid.'
+        });
+    }
+
+    const connection = await db.getConnection();
+    try {
+        await connection.beginTransaction();
+
+        const [found] = await connection.query(
+            'SELECT id, nama FROM products WHERE id = ? FOR UPDATE',
+            [productId]
+        );
+        if (found.length === 0) {
+            await connection.rollback();
+            return res.status(404).json({
+                success: false,
+                message: 'Menu tidak ditemukan.'
+            });
+        }
+
+        const menuNama = found[0].nama;
+
+        // Bersihkan referensi foreign key sebelum menghapus produk utama
+        await connection.query('DELETE FROM stock_movements WHERE product_id = ?', [productId]);
+        await connection.query('DELETE FROM transaction_details WHERE product_id = ?', [productId]);
+        await connection.query('DELETE FROM products WHERE id = ?', [productId]);
+
+        await connection.commit();
+
+        res.status(200).json({
+            success: true,
+            message: `Menu "${menuNama}" berhasil dihapus.`,
+            deleted_id: String(productId)
+        });
+    } catch (error) {
+        await connection.rollback();
+        console.error('Gagal menghapus produk:', error.message);
+        res.status(500).json({
+            success: false,
+            message: 'Gagal menghapus menu.'
         });
     } finally {
         connection.release();
@@ -324,5 +455,7 @@ const getLiveMenusForDS = async (req, res) => {
 module.exports = {
     getProducts,
     createProduct,
+    updateProduct,
+    deleteProduct,
     getLiveMenusForDS
 };

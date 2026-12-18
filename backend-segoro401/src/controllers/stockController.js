@@ -3,7 +3,8 @@ const db = require('../config/db');
 
 // Menambahkan stok produk
 const addStock = async (req, res) => {
-    const produk_id = req.body.produk_id ?? req.body.menu_id;
+    const rawId = req.body.produk_id ?? req.body.menu_id;
+    const produk_id = Number(String(rawId ?? '').trim().replace(/^MNU-0*/i, ''));
     const { jumlah } = req.body;
 
     // Validasi input

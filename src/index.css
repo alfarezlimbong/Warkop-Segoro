@@ -3425,3 +3425,379 @@ tbody tr:hover {
   font-size: 12px;
   color: #666e60;
 }
+
+
+/* =========================================================
+   HALAMAN MENU & STOK — TOOLBAR, BAR PERSEDIAAN, AKSI, MODAL
+   ========================================================= */
+.menu-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-stok-masuk,
+.btn-tambah-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.btn-stok-masuk svg,
+.btn-tambah-menu svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.btn-stok-masuk {
+  background: #eef3e8;
+  color: #3f5730;
+  border: 1px solid #cfe0c2;
+}
+
+.btn-stok-masuk:hover:not(:disabled) {
+  background: #e1ecd7;
+}
+
+.btn-tambah-menu {
+  background: var(--sage-deep);
+  color: #ffffff;
+}
+
+.btn-tambah-menu:hover:not(:disabled) {
+  background: #445334;
+}
+
+.menu-toolbar-card {
+  background: #ffffff;
+  border: 1px solid #e5e1d6;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-toolbar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.menu-search-box {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.menu-search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: #666e60;
+  pointer-events: none;
+}
+
+.menu-search-box input {
+  width: 100%;
+  min-height: 40px;
+  padding-left: 38px;
+  border-radius: 10px;
+  background: #faf9f5;
+}
+
+.menu-search-box input:focus {
+  background: #ffffff;
+}
+
+.menu-count-summary {
+  font-size: 12.5px;
+  color: #666e60;
+  white-space: nowrap;
+}
+
+.menu-table-wrap {
+  border-radius: 14px;
+}
+
+.menu-name-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-name-title {
+  font-weight: 700;
+  color: #1f241c;
+  font-size: 14px;
+}
+
+.menu-unit-sub {
+  font-size: 11.5px;
+  color: #666e60;
+}
+
+.menu-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #f4f2eb;
+  color: #4b5246;
+  border: 1px solid #e5e1d6;
+  white-space: nowrap;
+}
+
+.menu-price-cell {
+  font-weight: 700;
+  color: #1f241c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.menu-stock-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 135px;
+}
+
+.menu-stock-numbers {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-stock-numbers strong {
+  color: #1f241c;
+}
+
+.menu-stock-numbers span {
+  font-size: 11.5px;
+  color: #666e60;
+}
+
+.menu-stock-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #efece3;
+  overflow: hidden;
+}
+
+.menu-stock-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.menu-stock-fill.is-aman {
+  background: #556642;
+}
+
+.menu-stock-fill.is-menipis {
+  background: #d97706;
+}
+
+.menu-stock-fill.is-kosong {
+  background: #dc2626;
+}
+
+.menu-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.btn-row-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-row-action svg {
+  width: 13.5px;
+  height: 13.5px;
+  flex-shrink: 0;
+}
+
+.btn-row-action.is-stok {
+  background: #eef3e8;
+  color: #3f5730;
+  border: 1px solid #d1e0c4;
+}
+
+.btn-row-action.is-stok:hover:not(:disabled) {
+  background: #dfebd4;
+}
+
+.btn-row-action.is-edit {
+  background: #ffffff;
+  color: #3a4135;
+  border: 1px solid #dcd7c8;
+}
+
+.btn-row-action.is-edit:hover:not(:disabled) {
+  background: #f4f2eb;
+}
+
+.btn-row-action.is-hapus {
+  background: #fff5f5;
+  color: #9b1c1c;
+  border: 1px solid #f5c6c6;
+}
+
+.btn-row-action.is-hapus:hover:not(:disabled) {
+  background: #fde8e8;
+}
+
+.modal-head-clean {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.modal-head-clean h3 {
+  margin: 0 0 2px;
+  font-size: 1.08rem;
+}
+
+.modal-head-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-head-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.modal-head-icon.is-sage {
+  background: #eef3e8;
+  color: #3f5730;
+}
+
+.modal-head-icon.is-danger {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.stok-preset-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.stok-preset-chip {
+  min-height: 32px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  background: #f4f2eb;
+  color: #3a4135;
+  border: 1px solid #e5e1d6;
+}
+
+.stok-preset-chip:hover:not(:disabled) {
+  background: #e9e5d8;
+}
+
+.stok-preset-chip.is-selected {
+  background: var(--sage-deep);
+  color: #ffffff;
+  border-color: var(--sage-deep);
+}
+
+.stok-preview-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #faf9f5;
+  border: 1px solid #e5e1d6;
+  flex-wrap: wrap;
+}
+
+.stok-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stok-preview-col span {
+  font-size: 11.5px;
+  color: #666e60;
+}
+
+.stok-preview-col strong {
+  font-size: 15px;
+  color: #1f241c;
+  font-variant-numeric: tabular-nums;
+}
+
+.stok-preview-col.is-target strong {
+  color: #2e5c2a;
+}
+
+.stok-preview-arrow {
+  font-size: 16px;
+  font-weight: 700;
+  color: #666e60;
+}
+
+.delete-menu-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fff8f8;
+  border: 1px solid #f5c6c6;
+}
+
+.delete-menu-summary strong {
+  font-size: 14.5px;
+  color: #1f241c;
+}
+
+.delete-menu-summary span {
+  font-size: 12.5px;
+  color: #666e60;
+}
