@@ -4,12 +4,11 @@ import Skeleton from "../components/Skeleton";
 import StrukModal from "../components/StrukModal";
 import { useToast } from "../components/toastContext";
 import { USE_MOCK } from "../config";
-import { MOCK_OWNER_PIN } from "../services/auth";
+import { getRole, MOCK_OWNER_PIN } from "../services/auth";
 import { ambilPesanError } from "../services/helpers";
 import {
   deleteTransaksi,
   getTransaksi,
-  resetTransaksi,
 } from "../services/transaksi";
 import { formatRupiah, formatTanggal } from "../utils/format";
 
@@ -21,18 +20,13 @@ function formatRingkasanItem(items = []) {
 }
 
 export default function Riwayat() {
+  const isPemilik = getRole() === "pemilik";
   const [transaksi, setTransaksi] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [filterMetode, setFilterMetode] = useState("Semua");
   const [halaman, setHalaman] = useState(1);
   const [strukAktif, setStrukAktif] = useState(null);
-
-  // Modal Reset Histori dengan PIN Pemilik
-  const [resetModalBuka, setResetModalBuka] = useState(false);
-  const [pinReset, setPinReset] = useState("");
-  const [mereset, setMereset] = useState(false);
-  const [errorReset, setErrorReset] = useState("");
 
   // Modal Hapus Satu Transaksi dengan PIN Pemilik
   const [targetHapus, setTargetHapus] = useState(null);
@@ -47,6 +41,17 @@ export default function Riwayat() {
       .then((data) => setTransaksi(data))
       .catch((err) => setError(ambilPesanError(err)))
       .finally(() => setLoading(false));
+  }, []);
+
+  useEffect(() => {
+    function onTransaksiReset() {
+      setTransaksi([]);
+      setHalaman(1);
+    }
+    window.addEventListener("segoro:transaksi-reset", onTransaksiReset);
+    return () => {
+      window.removeEventListener("segoro:transaksi-reset", onTransaksiReset);
+    };
   }, []);
 
   const terbaruDulu = useMemo(() => {
@@ -65,26 +70,6 @@ export default function Riwayat() {
     const start = (halamanAktif - 1) * BATAS_PER_HALAMAN;
     return terbaruDulu.slice(start, start + BATAS_PER_HALAMAN);
   }, [terbaruDulu, halamanAktif]);
-
-  async function handleResetHistori(e) {
-    e.preventDefault();
-    setErrorReset("");
-    setMereset(true);
-    try {
-      await resetTransaksi(pinReset);
-      setTransaksi([]);
-      setHalaman(1);
-      setResetModalBuka(false);
-      setPinReset("");
-      showToast("Seluruh histori transaksi berhasil direset.", "success");
-    } catch (err) {
-      const msg = ambilPesanError(err);
-      setErrorReset(msg);
-      showToast(msg, "error");
-    } finally {
-      setMereset(false);
-    }
-  }
 
   function bukaModalHapusSatu(trx) {
     setTargetHapus(trx);
@@ -134,7 +119,7 @@ export default function Riwayat() {
   return (
     <Layout
       title="Orderan & Riwayat"
-      subtitle="Daftar transaksi masuk (maksimal 10 orderan per halaman), cetak struk, dan reset histori"
+      subtitle="Daftar transaksi masuk (maksimal 10 orderan per halaman) dan cetak struk"
     >
       <div className="riwayat-toolbar">
         <div className="chip-bar" style={{ marginBottom: 0 }}>
@@ -152,19 +137,6 @@ export default function Riwayat() {
             </button>
           ))}
         </div>
-
-        <button
-          type="button"
-          className="btn-danger-outline"
-          onClick={() => {
-            setPinReset("");
-            setErrorReset("");
-            setResetModalBuka(true);
-          }}
-          disabled={transaksi.length === 0}
-        >
-          Reset Histori (PIN)
-        </button>
       </div>
 
       {terbaruDulu.length === 0 ? (
@@ -213,13 +185,15 @@ export default function Riwayat() {
                       >
                         Lihat Struk
                       </button>
-                      <button
-                        type="button"
-                        className="btn-link-danger"
-                        onClick={() => bukaModalHapusSatu(trx)}
-                      >
-                        Hapus
-                      </button>
+                      {isPemilik && (
+                        <button
+                          type="button"
+                          className="btn-link-danger"
+                          onClick={() => bukaModalHapusSatu(trx)}
+                        >
+                          Hapus
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -261,80 +235,8 @@ export default function Riwayat() {
         </>
       )}
 
-      {/* MODAL KONFIRMASI RESET HISTORI DENGAN PIN */}
-      {resetModalBuka && (
-        <div
-          className="modal-backdrop"
-          onClick={() => !mereset && setResetModalBuka(false)}
-        >
-          <form
-            className="modal-card"
-            onSubmit={handleResetHistori}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 style={{ marginBottom: 6 }}>Reset Histori Transaksi</h3>
-            <p className="catatan" style={{ marginTop: 0 }}>
-              Tindakan ini akan menghapus seluruh daftar riwayat transaksi. Masukkan{" "}
-              <strong>PIN Pemilik</strong> untuk melanjutkan.
-            </p>
-
-            <div className="login-field">
-              <label htmlFor="pin-reset-histori">PIN Pemilik</label>
-              <input
-                id="pin-reset-histori"
-                type="password"
-                inputMode="numeric"
-                maxLength={6}
-                placeholder="Masukkan PIN 6 digit"
-                value={pinReset}
-                onChange={(e) => {
-                  setPinReset(e.target.value.replace(/\D/g, "").slice(0, 6));
-                  setErrorReset("");
-                }}
-                autoFocus
-                required
-                style={{
-                  textAlign: "center",
-                  letterSpacing: "0.25em",
-                  fontWeight: 700,
-                }}
-              />
-            </div>
-
-            {errorReset && <p className="pesan-error">{errorReset}</p>}
-
-            {USE_MOCK && (
-              <div
-                className="login-demo-hint"
-                style={{ marginTop: 0, marginBottom: 14 }}
-              >
-                Mode simulasi — PIN Pemilik: <strong>{MOCK_OWNER_PIN}</strong>
-              </div>
-            )}
-
-            <div className="struk-actions">
-              <button
-                type="button"
-                className="btn-ghost"
-                onClick={() => setResetModalBuka(false)}
-                disabled={mereset}
-              >
-                Batal
-              </button>
-              <button
-                type="submit"
-                className="btn-danger"
-                disabled={mereset || pinReset.length === 0}
-              >
-                {mereset ? "Mereset..." : "Ya, Reset Histori"}
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
-
       {/* MODAL KONFIRMASI HAPUS SATU TRANSAKSI DENGAN PIN */}
-      {targetHapus && (
+      {isPemilik && targetHapus && (
         <div
           className="modal-backdrop"
           onClick={() => !menghapus && setTargetHapus(null)}

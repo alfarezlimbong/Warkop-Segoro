@@ -41,7 +41,9 @@ function validasiPayloadProduk({ nama, kategori, harga, stok, stok_aman, satuan 
   const numStokAman = Number(stok_aman ?? 5);
 
   if (!cleanNama) throw new Error("Nama menu wajib diisi");
-  if (!Number.isFinite(numHarga) || numHarga < 0) throw new Error("Harga menu tidak valid");
+  if (!Number.isFinite(numHarga) || numHarga < 500) {
+    throw new Error("Harga menu minimal Rp 500");
+  }
   if (!Number.isInteger(numStok) || numStok < 0) {
     throw new Error("Stok harus bilangan bulat >= 0");
   }

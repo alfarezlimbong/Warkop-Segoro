@@ -1,24 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import BottomNav from "../components/BottomNav";
 import MenuIllustration from "../components/MenuIllustration";
+import ProfileSidebar, { HamburgerButton } from "../components/ProfileSidebar";
 import QrisDinamisModal from "../components/QrisDinamisModal";
 import Skeleton from "../components/Skeleton";
 import StrukModal from "../components/StrukModal";
 import { useToast } from "../components/toastContext";
-import { getProfile, getRole, logout, updateProfile } from "../services/auth";
 import { getProduk } from "../services/stok";
 import { createTransaksi } from "../services/transaksi";
 import { ambilPesanError } from "../services/helpers";
 import { formatRupiah } from "../utils/format";
 
 const NOMINAL_CEPAT = [10000, 20000, 50000, 100000];
-
-function getInisial(nama) {
-  const parts = String(nama || "P").trim().split(/\s+/);
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return (parts[0][0] + parts[1][0]).toUpperCase();
-}
 
 export default function POS() {
   const [produk, setProduk] = useState([]);
@@ -30,12 +23,7 @@ export default function POS() {
   const [modeTampilan, setModeTampilan] = useState("grid"); // "grid" | "list"
   const [keranjang, setKeranjang] = useState([]); // [{ menu_id, nama, harga, qty, unit }]
 
-  // Sidebar khusus halaman Kasir: hanya Profil & Keluar (berlaku untuk pemilik & kasir)
   const [drawerBuka, setDrawerBuka] = useState(false);
-  const [profile, setProfile] = useState(null);
-  const [editProfilBuka, setEditProfilBuka] = useState(false);
-  const [namaProfilInput, setNamaProfilInput] = useState("");
-  const [menyimpanProfil, setMenyimpanProfil] = useState(false);
 
   const [cartMobileBuka, setCartMobileBuka] = useState(false);
 
@@ -49,8 +37,6 @@ export default function POS() {
   // Modal Struk setelah transaksi berhasil
   const [strukSelesai, setStrukSelesai] = useState(null);
 
-  const navigate = useNavigate();
-  const role = getRole();
   const { showToast } = useToast();
 
   async function muatProduk() {
@@ -67,19 +53,10 @@ export default function POS() {
 
   useEffect(() => {
     let aktif = true;
-    Promise.all([
-      getProduk(),
-      getProfile().catch(() => ({
-        nama: role === "pemilik" ? "Pemilik Segoro 401" : "Kasir Segoro 401",
-        username: role || "kasir",
-        role: role || "kasir",
-      })),
-    ])
-      .then(([dataProduk, dataProfil]) => {
+    getProduk()
+      .then((dataProduk) => {
         if (!aktif) return;
         setProduk(dataProduk);
-        setProfile(dataProfil);
-        setNamaProfilInput(dataProfil?.nama || "");
         setError("");
       })
       .catch((err) => {
@@ -92,7 +69,7 @@ export default function POS() {
     return () => {
       aktif = false;
     };
-  }, [role]);
+  }, []);
 
   const kategoriList = useMemo(
     () => ["Semua", ...new Set(produk.map((p) => p.category))],
@@ -244,53 +221,12 @@ export default function POS() {
     await simpanTransaksiBayar();
   }
 
-  async function handleSimpanProfil(e) {
-    e.preventDefault();
-    setMenyimpanProfil(true);
-    try {
-      const updated = await updateProfile({ nama: namaProfilInput });
-      setProfile(updated);
-      setEditProfilBuka(false);
-      showToast("Profil berhasil diperbarui.", "success");
-    } catch (err) {
-      showToast(ambilPesanError(err), "error");
-    } finally {
-      setMenyimpanProfil(false);
-    }
-  }
-
-  function handleLogout() {
-    logout();
-    navigate("/login");
-  }
-
-  const namaTampil =
-    profile?.nama || (role === "pemilik" ? "Pemilik Segoro 401" : "Kasir Segoro 401");
-  const usernameTampil = profile?.username || role || "pengguna";
-  const labelRole = (profile?.role || role) === "pemilik" ? "Pemilik" : "Kasir";
-
   return (
     <div className="pos-shell">
       {/* PANEL KIRI: PILIH PRODUK */}
       <section className="pos-left">
         <header className="pos-topbar">
-          <button
-            type="button"
-            className="pos-icon-btn"
-            onClick={() => {
-              setNamaProfilInput(namaTampil);
-              setEditProfilBuka(false);
-              setDrawerBuka(true);
-            }}
-            aria-label="Buka sidebar profil dan keluar"
-            title="Profil & Keluar"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <line x1="3" y1="12" x2="21" y2="12" />
-              <line x1="3" y1="18" x2="21" y2="18" />
-            </svg>
-          </button>
+          <HamburgerButton onClick={() => setDrawerBuka(true)} />
 
           <div className="pos-topbar-title">
             <h1>Pilih Produk</h1>
@@ -550,105 +486,8 @@ export default function POS() {
         </div>
       </aside>
 
-      {/* SIDEBAR KHUSUS KASIR: HANYA PROFIL DAN KELUAR */}
-      {drawerBuka && (
-        <div className="pos-drawer-backdrop" onClick={() => setDrawerBuka(false)}>
-          <div className="pos-drawer" onClick={(e) => e.stopPropagation()}>
-            <div className="pos-drawer-head">
-              <div>
-                <strong>Akun Pengguna</strong>
-                <span className="pos-drawer-role">Warung Kopi Segoro 401</span>
-              </div>
-              <button
-                type="button"
-                className="pos-icon-btn"
-                onClick={() => setDrawerBuka(false)}
-                aria-label="Tutup sidebar"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="sidebar-profile-body">
-              <div className="sidebar-profile-card">
-                <div className="sidebar-avatar">{getInisial(namaTampil)}</div>
-                <div className="sidebar-profile-meta">
-                  <strong className="sidebar-profile-name">{namaTampil}</strong>
-                  <span className="sidebar-profile-user">@{usernameTampil}</span>
-                  <span className="sidebar-role-badge">{labelRole}</span>
-                </div>
-              </div>
-
-              {!editProfilBuka ? (
-                <button
-                  type="button"
-                  className="btn-ghost"
-                  style={{ width: "100%" }}
-                  onClick={() => {
-                    setNamaProfilInput(namaTampil);
-                    setEditProfilBuka(true);
-                  }}
-                >
-                  Ubah Nama Profil
-                </button>
-              ) : (
-                <form className="sidebar-profile-form" onSubmit={handleSimpanProfil}>
-                  <div className="login-field" style={{ marginBottom: 10 }}>
-                    <label htmlFor="sidebar-nama-profil">Nama Tampilan</label>
-                    <input
-                      id="sidebar-nama-profil"
-                      value={namaProfilInput}
-                      onChange={(e) => setNamaProfilInput(e.target.value)}
-                      placeholder="Masukkan nama tampilan"
-                      required
-                      autoFocus
-                    />
-                  </div>
-                  <div className="struk-actions" style={{ marginTop: 0 }}>
-                    <button
-                      type="button"
-                      className="btn-ghost"
-                      onClick={() => setEditProfilBuka(false)}
-                      disabled={menyimpanProfil}
-                    >
-                      Batal
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={menyimpanProfil || !namaProfilInput.trim()}
-                    >
-                      {menyimpanProfil ? "Menyimpan..." : "Simpan"}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-
-            <div className="pos-drawer-foot">
-              <button
-                type="button"
-                className="btn-danger-outline sidebar-logout-btn"
-                onClick={handleLogout}
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  style={{ width: 18, height: 18 }}
-                >
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                  <polyline points="16 17 21 12 16 7" />
-                  <line x1="21" y1="12" x2="9" y2="12" />
-                </svg>
-                <span>Keluar</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* SIDEBAR PROFIL DAN KELUAR */}
+      <ProfileSidebar open={drawerBuka} onClose={() => setDrawerBuka(false)} />
 
       {/* MODAL PEMBAYARAN */}
       {bayarModalBuka && (

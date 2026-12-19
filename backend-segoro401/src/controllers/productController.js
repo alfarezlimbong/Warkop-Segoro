@@ -120,10 +120,10 @@ const createProduct = async (req, res) => {
             message: 'Nama menu wajib diisi.'
         });
     }
-    if (!Number.isFinite(harga) || harga < 0) {
+    if (!Number.isFinite(harga) || harga < 500) {
         return res.status(400).json({
             success: false,
-            message: 'Harga menu tidak valid.'
+            message: 'Harga menu minimal Rp 500.'
         });
     }
     if (!Number.isInteger(stok) || stok < 0) {
@@ -237,10 +237,10 @@ const updateProduct = async (req, res) => {
             message: 'Nama menu wajib diisi.'
         });
     }
-    if (!Number.isFinite(harga) || harga < 0) {
+    if (!Number.isFinite(harga) || harga < 500) {
         return res.status(400).json({
             success: false,
-            message: 'Harga menu tidak valid.'
+            message: 'Harga menu minimal Rp 500.'
         });
     }
     if (stokRaw !== undefined && (!Number.isInteger(Number(stokRaw)) || Number(stokRaw) < 0)) {

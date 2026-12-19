@@ -67,7 +67,10 @@ const MENU_PEMILIK = [
   { to: "/stock-advisor", label: "Advisor", icon: IconSparkle },
 ];
 
-const MENU_KASIR = [{ to: "/pos", label: "Kasir", icon: IconPos }];
+const MENU_KASIR = [
+  { to: "/pos", label: "Kasir", icon: IconPos },
+  { to: "/riwayat", label: "Orderan", icon: IconReceipt },
+];
 
 export default function BottomNav() {
   const role = getRole();

@@ -214,6 +214,11 @@ export default function Stok() {
 
   async function handleSubmitFormMenu(e) {
     e.preventDefault();
+    const hargaNum = Number(menuHarga);
+    if (!Number.isFinite(hargaNum) || hargaNum < 500) {
+      showToast("Harga menu minimal Rp 500.", "warning");
+      return;
+    }
     setMenyimpanMenu(true);
     try {
       const payload = {
@@ -758,11 +763,11 @@ export default function Stok() {
               <input
                 id="form-menu-harga"
                 type="number"
-                min="0"
+                min="500"
                 step="500"
                 value={menuHarga}
                 onChange={(e) => setMenuHarga(e.target.value)}
-                placeholder="Contoh: 7000"
+                placeholder="Minimal 500 (contoh: 7000)"
                 required
               />
             </div>

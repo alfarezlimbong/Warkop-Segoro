@@ -23,7 +23,7 @@ export default function App() {
           {/* Halaman utama / beranda adalah Kasir agar pemilik langsung mudah memakainya */}
           <Route path="/pos" element={<ProtectedRoute roles={SEMUA}><POS /></ProtectedRoute>} />
           <Route path="/dashboard" element={<ProtectedRoute roles={PEMILIK}><Dashboard /></ProtectedRoute>} />
-          <Route path="/riwayat" element={<ProtectedRoute roles={PEMILIK}><Riwayat /></ProtectedRoute>} />
+          <Route path="/riwayat" element={<ProtectedRoute roles={SEMUA}><Riwayat /></ProtectedRoute>} />
           <Route path="/stok" element={<ProtectedRoute roles={PEMILIK}><Stok /></ProtectedRoute>} />
           <Route path="/omzet" element={<ProtectedRoute roles={PEMILIK}><Omzet /></ProtectedRoute>} />
           <Route path="/stock-advisor" element={<ProtectedRoute roles={PEMILIK}><StockAdvisor /></ProtectedRoute>} />

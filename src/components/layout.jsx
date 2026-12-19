@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { getRole } from "../services/auth";
 import BottomNav from "./BottomNav";
+import ProfileSidebar, { HamburgerButton } from "./ProfileSidebar";
 
 function CoffeeBrandIcon() {
   return (
@@ -22,12 +24,14 @@ function CoffeeBrandIcon() {
 
 export default function Layout({ title, subtitle, headerRight, children }) {
   const role = getRole();
+  const [sidebarBuka, setSidebarBuka] = useState(false);
 
   return (
     <div className="app-shell">
       <header className="compact-header">
         <div className="compact-header-inner">
           <div className="compact-brand-group">
+            <HamburgerButton onClick={() => setSidebarBuka(true)} />
             <div className="compact-brand-logo" aria-hidden="true">
               <CoffeeBrandIcon />
             </div>
@@ -56,6 +60,8 @@ export default function Layout({ title, subtitle, headerRight, children }) {
         )}
         {children}
       </main>
+
+      <ProfileSidebar open={sidebarBuka} onClose={() => setSidebarBuka(false)} />
 
       <BottomNav />
     </div>
