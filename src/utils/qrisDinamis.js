@@ -5,7 +5,7 @@ import jsQR from "jsqr";
  * Diadaptasi dari repositori: https://github.com/verssache/qris-dinamis
  */
 
-const STORAGE_KEY_STATIC_QRIS = "segoro401_qris_statis";
+const STORAGE_KEY_STATIC_QRIS = "segoro401_qris_statis_v2";
 
 const TAG_NAMES = {
   "00": "Payload Format Indicator",
@@ -156,8 +156,8 @@ export function parseQRIS(qrisString) {
     tipFixed: findTag("56")?.value,
     tipPercentage: findTag("57")?.value,
     countryCode: findTag("58")?.value ?? "ID",
-    merchantName: findTag("59")?.value ?? "WARUNG KOPI SEGORO 401",
-    merchantCity: findTag("60")?.value ?? "SURABAYA",
+    merchantName: findTag("59")?.value ?? "WARKOP SEGORO 401",
+    merchantCity: findTag("60")?.value ?? "Gresik (Kab)",
     postalCode: findTag("61")?.value ?? "",
     additionalData: findTag("62")?.children,
     crc: findTag("63")?.value ?? "",
@@ -283,28 +283,9 @@ export function convertQRIS(qrisString, options) {
   return crcInput + crc;
 }
 
-function buildDefaultStaticQRIS() {
-  const merchant26 = "0014ID.CO.QRIS.WWW01189360091530040100010215ID10260401004010303UMI";
-  const merchant51 = "0014ID.CO.QRIS.WWW0215ID10260401004010303UMI";
-  const merchantName = "WARUNG KOPI SEGORO 401";
-  const merchantCity = "SURABAYA";
-  const body =
-    "000201" +
-    "010211" +
-    `26${String(merchant26.length).padStart(2, "0")}${merchant26}` +
-    `51${String(merchant51.length).padStart(2, "0")}${merchant51}` +
-    "52045812" +
-    "5303360" +
-    "5802ID" +
-    `59${String(merchantName.length).padStart(2, "0")}${merchantName}` +
-    `60${String(merchantCity.length).padStart(2, "0")}${merchantCity}` +
-    "610560111" +
-    "62070703A01" +
-    "6304";
-  return body + calculateCRC16(body);
-}
-
-export const DEFAULT_STATIC_QRIS = buildDefaultStaticQRIS();
+// QRIS Statis resmi WARKOP SEGORO 401 (NMID: ID1026549320285, Gresik (Kab))
+export const DEFAULT_STATIC_QRIS =
+  "00020101021126690021ID.CO.BANKMANDIRI.WWW01189360000802167513510211721675135190303UMI51440014ID.CO.QRIS.WWW0215ID10265493202850303UMI5204549953033605802ID5917WARKOP SEGORO 4016012Gresik (Kab)61056117562070703A016304227F";
 
 export function getStoredStaticQRIS() {
   try {
