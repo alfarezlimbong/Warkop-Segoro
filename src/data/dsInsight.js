@@ -2,21 +2,21 @@
 // Sumber: contracts/ringkasan_insight_visualisasi_warkop_segoro401.json & docs/panduan_interpretasi_umkm.md
 
 export const JAM_SIBUK_SIMULASI_DS = [
-  { jam: "06:00", jumlah_transaksi: 1690, total_omzet: 16500000 },
-  { jam: "07:00", jumlah_transaksi: 2950, total_omzet: 28900000 },
-  { jam: "08:00", jumlah_transaksi: 3820, total_omzet: 37600000 },
-  { jam: "09:00", jumlah_transaksi: 4190, total_omzet: 41300000 },
-  { jam: "10:00", jumlah_transaksi: 4510, total_omzet: 44600000 },
-  { jam: "11:00", jumlah_transaksi: 3980, total_omzet: 39200000 },
-  { jam: "12:00", jumlah_transaksi: 3340, total_omzet: 33000000 },
-  { jam: "13:00", jumlah_transaksi: 3010, total_omzet: 29700000 },
-  { jam: "14:00", jumlah_transaksi: 2860, total_omzet: 28100000 },
-  { jam: "15:00", jumlah_transaksi: 2790, total_omzet: 27400000 },
-  { jam: "16:00", jumlah_transaksi: 2680, total_omzet: 26300000 },
-  { jam: "17:00", jumlah_transaksi: 2490, total_omzet: 24500000 },
-  { jam: "18:00", jumlah_transaksi: 2140, total_omzet: 21100000 },
-  { jam: "19:00", jumlah_transaksi: 1790, total_omzet: 17600000 },
-  { jam: "20:00", jumlah_transaksi: 1171, total_omzet: 11999000 },
+  { jam: "06:00", jumlah_transaksi: 2536, total_omzet: 25590000 },
+  { jam: "07:00", jumlah_transaksi: 5237, total_omzet: 52846000 },
+  { jam: "08:00", jumlah_transaksi: 5205, total_omzet: 51887000 },
+  { jam: "09:00", jumlah_transaksi: 5357, total_omzet: 53349000 },
+  { jam: "10:00", jumlah_transaksi: 5616, total_omzet: 56054000 },
+  { jam: "11:00", jumlah_transaksi: 2531, total_omzet: 24827000 },
+  { jam: "12:00", jumlah_transaksi: 2614, total_omzet: 25483000 },
+  { jam: "13:00", jumlah_transaksi: 2403, total_omzet: 22405000 },
+  { jam: "14:00", jumlah_transaksi: 2686, total_omzet: 26786000 },
+  { jam: "15:00", jumlah_transaksi: 2827, total_omzet: 27803000 },
+  { jam: "16:00", jumlah_transaksi: 2557, total_omzet: 24158000 },
+  { jam: "17:00", jumlah_transaksi: 2344, total_omzet: 22439000 },
+  { jam: "18:00", jumlah_transaksi: 1320, total_omzet: 12558000 },
+  { jam: "19:00", jumlah_transaksi: 103, total_omzet: 957000 },
+  { jam: "20:00", jumlah_transaksi: 75, total_omzet: 657000 },
 ];
 
 export const DS_INSIGHT_REFERENCE = {
